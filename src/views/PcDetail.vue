@@ -11,12 +11,12 @@
           @open-qr="qrOpen = true"
         />
 
-        <button class="back" type="button" @click="router.push('/pc/products')">
+        <el-button class="back" text @click="router.push('/pc/products')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M15 5l-7 7 7 7" />
           </svg>
           <span>返回列表</span>
-        </button>
+        </el-button>
 
         <div class="detail-photo">
           <img :src="product.photo" :alt="product.name" />
@@ -57,17 +57,17 @@
           </div>
 
           <div class="d-actions">
-            <button class="btn-primary" type="button" @click="orderApp">
+            <el-button class="btn-primary" @click="orderApp">
               请用 APP 下单
-            </button>
-            <button class="btn-secondary" type="button" @click="orderApp">
+            </el-button>
+            <el-button class="btn-secondary" @click="orderApp">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                 <path d="M6 6L18 18M6 18l12-12" />
                 <circle cx="6" cy="6" r="2" />
                 <circle cx="18" cy="18" r="2" />
               </svg>
               分享给 TA
-            </button>
+            </el-button>
           </div>
         </div>
 

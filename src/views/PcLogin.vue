@@ -24,28 +24,28 @@
             <p class="card-tip">使用手机号登录，PC 端暂不支持下单</p>
           </div>
 
-          <form class="form" @submit.prevent="doLogin">
+          <el-form class="form" @submit.prevent="doLogin">
             <label class="field">
               <span class="f-label">手机号</span>
-              <input v-model="phone" class="f-input" type="tel" maxlength="11" placeholder="请输入 11 位手机号" />
+              <el-input v-model="phone" class="f-input" type="tel" maxlength="11" placeholder="请输入 11 位手机号" />
             </label>
 
             <label class="field">
               <span class="f-label">验证码</span>
               <div class="f-row">
-                <input v-model="code" class="f-input f-input--row" type="text" maxlength="6" placeholder="请输入验证码" />
-                <button type="button" class="btn-code" :disabled="counting > 0" @click="sendCode">
+                <el-input v-model="code" class="f-input f-input--row" type="text" maxlength="6" placeholder="请输入验证码" />
+                <el-button class="btn-code" :disabled="counting > 0" @click="sendCode">
                   {{ counting > 0 ? `${counting}s 后重试` : '获取验证码' }}
-                </button>
+                </el-button>
               </div>
             </label>
 
-            <button type="submit" class="btn-submit" :disabled="loading">
+            <el-button class="btn-submit" native-type="submit" :disabled="loading">
               {{ loading ? '登录中…' : '登 录' }}
-            </button>
+            </el-button>
 
             <p class="agreement">登录即表示同意 <a href="#">《用户协议》</a> 和 <a href="#">《隐私政策》</a></p>
-          </form>
+          </el-form>
         </div>
 
         <FeatureBar :features="features" />

@@ -179,6 +179,12 @@
   font-size: 12px;
   cursor: pointer;
   transition: background 0.15s;
+  margin-left: 0;
 }
 
-.btn-logout:hover { background: #fde2dd; }
+.btn-logout:hover,
+.btn-logout:focus {
+  background: #fde2dd;
+  border-color: #ecd9c3;
+  color: #b0453a;
+}

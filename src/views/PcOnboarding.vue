@@ -27,7 +27,7 @@
             </div>
 
             <div class="ob-actions">
-              <button class="btn-ghost" type="button" @click="router.push('/pc')">跳过，直接进入</button>
+              <el-button class="btn-ghost" text @click="router.push('/pc')">跳过，直接进入</el-button>
             </div>
           </div>
 
@@ -35,33 +35,32 @@
             <div class="form-card">
               <template v-if="currentStep === 0">
                 <p class="fc-title">你好，请告诉我怎么称呼你</p>
-                <input v-model="nickname" class="fc-input" type="text" maxlength="12" placeholder="最多 12 个字" />
-                <button class="btn-primary" type="button" :disabled="!nickname.trim()" @click="nextStep">下一步</button>
+                <el-input v-model="nickname" class="fc-input" type="text" maxlength="12" placeholder="最多 12 个字" />
+                <el-button class="btn-primary" :disabled="!nickname.trim()" @click="nextStep">下一步</el-button>
               </template>
 
               <template v-else-if="currentStep === 1">
                 <p class="fc-title">你今天的心情是？</p>
                 <div class="emotion-grid">
-                  <button
+                  <el-button
                     v-for="e in emotions"
                     :key="e.label"
                     class="emo-btn"
                     :class="{ on: emotion === e.label }"
-                    type="button"
                     :style="{ '--emo-bg': e.bg }"
                     @click="emotion = e.label"
                   >
                     <span class="emo-ico" :style="{ background: e.bg }">{{ e.ico }}</span>
                     <span class="emo-lbl">{{ e.label }}</span>
-                  </button>
+                  </el-button>
                 </div>
-                <button class="btn-primary" type="button" :disabled="!emotion" @click="nextStep">下一步</button>
+                <el-button class="btn-primary" :disabled="!emotion" @click="nextStep">下一步</el-button>
               </template>
 
               <template v-else>
                 <p class="fc-title">建档完成 ✨</p>
                 <p class="fc-desc">你好，{{ nickname || '蜜语朋友' }}！<br />我会陪你度过每一个甜蜜的日子。</p>
-                <button class="btn-primary" type="button" @click="finish">开始体验</button>
+                <el-button class="btn-primary" @click="finish">开始体验</el-button>
               </template>
             </div>
           </div>

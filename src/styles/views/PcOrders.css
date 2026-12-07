@@ -191,6 +191,10 @@
   padding-top: 10px;
 }
 
+.o-foot .btn-o {
+  margin-left: 0;
+}
+
 .btn-o {
   height: 26px;
   padding: 0 14px;
@@ -202,9 +206,15 @@
   color: #8a5a48;
   cursor: pointer;
   transition: background 0.15s;
+  margin-left: 0;
 }
 
-.btn-o:hover { background: #f6e9d8; }
+.btn-o:hover,
+.btn-o:focus {
+  background: #f6e9d8;
+  border-color: #ecd9c3;
+  color: #8a5a48;
+}
 
 .empty {
   display: flex;

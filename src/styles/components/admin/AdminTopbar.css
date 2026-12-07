@@ -15,12 +15,13 @@
   border-radius: 18px; background: #f7ece0;
   color: #a08a76;
 }
-.adm-search input {
-  flex: 1; border: 0; background: transparent;
-  font-family: inherit; font-size: 13px; color: #3a2418;
-  outline: none;
+.adm-search :deep(.el-input) { flex: 1; height: 34px; --el-input-height: 34px; font-size: 13px; }
+.adm-search :deep(.el-input__wrapper) { padding: 0; background: transparent; box-shadow: none; height: 34px; }
+.adm-search :deep(.el-input__wrapper.is-focus) { box-shadow: none; }
+.adm-search :deep(.el-input__inner) {
+  height: 34px; font-family: inherit; font-size: 13px; color: #3a2418;
 }
-.adm-search input::placeholder { color: #c0a893; }
+.adm-search :deep(.el-input__inner::placeholder) { color: #c0a893; }
 
 .adm-top-right { display: flex; align-items: center; gap: 22px; }
 .bell-badge :deep(.el-badge__content) { background: #c9553f; border: none; }

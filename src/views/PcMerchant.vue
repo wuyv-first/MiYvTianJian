@@ -50,15 +50,15 @@
               <circle cx="9" cy="9" r="6" />
               <path d="M14 14l4 4" />
             </svg>
-            <input placeholder="搜索订单、商品、会员…" />
+            <el-input v-model="keyword" placeholder="搜索订单、商品、会员…" />
           </div>
-          <button class="mt-notify">
+          <el-button class="mt-notify">
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
               <path d="M6 15l8 0 0-7a4 4 0 10-8 0z" />
               <path d="M10 18a2 2 0 002-2H8a2 2 0 002 2z" />
             </svg>
             <em class="dot">3</em>
-          </button>
+          </el-button>
         </div>
       </header>
 
@@ -130,6 +130,7 @@
 import { ref } from 'vue'
 
 const active = ref('dashboard')
+const keyword = ref('')
 
 const menus = [
   { key: 'dashboard', label: '数据概览', badge: '', icon: '<rect x="2" y="2" width="7" height="7"/><rect x="11" y="2" width="7" height="7"/><rect x="2" y="11" width="7" height="7"/><rect x="11" y="11" width="7" height="7"/>' },

@@ -49,9 +49,9 @@
               </div>
             </div>
             <div class="o-foot">
-              <button v-if="o.status === 'done'" class="btn-o btn-ghost" @click="reorder(o)">再来一单</button>
-              <button v-if="o.status === 'paid'" class="btn-o btn-ghost" @click="refund(o)">申请退款</button>
-              <button v-if="o.status === 'done'" class="btn-o btn-ghost" @click="review(o)">发表评价</button>
+              <el-button v-if="o.status === 'done'" class="btn-o btn-ghost" @click="reorder(o)">再来一单</el-button>
+              <el-button v-if="o.status === 'paid'" class="btn-o btn-ghost" @click="refund(o)">申请退款</el-button>
+              <el-button v-if="o.status === 'done'" class="btn-o btn-ghost" @click="review(o)">发表评价</el-button>
             </div>
           </div>
 

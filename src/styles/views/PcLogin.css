@@ -105,22 +105,33 @@
 
 .f-input {
   height: 34px;
+  --el-input-height: 34px;
+}
+
+.f-input :deep(.el-input__wrapper) {
+  height: 34px;
   border-radius: 8px;
   border: 1px solid #ecd9c3;
   background: #fffdf8;
   padding: 0 12px;
-  font-family: inherit;
-  font-size: 13px;
-  color: #6b4436;
-  outline: none;
+  box-shadow: none;
   transition: border-color 0.15s;
 }
 
-.f-input:focus {
+.f-input :deep(.el-input__wrapper:hover),
+.f-input :deep(.el-input__wrapper.is-focus) {
   border-color: #c04a3b;
+  box-shadow: none;
 }
 
-.f-input::placeholder {
+.f-input :deep(.el-input__inner) {
+  height: 32px;
+  font-family: inherit;
+  font-size: 13px;
+  color: #6b4436;
+}
+
+.f-input :deep(.el-input__inner::placeholder) {
   color: #c7b7a8;
 }
 
@@ -145,20 +156,27 @@
   cursor: pointer;
   white-space: nowrap;
   transition: background 0.15s;
+  margin-left: 0;
 }
 
-.btn-code:disabled {
+.btn-code:hover,
+.btn-code:focus {
+  background: #f0ddc6;
+  border-color: #ecd9c3;
+  color: #8a5a48;
+}
+
+.btn-code.is-disabled,
+.btn-code.is-disabled:hover {
   background: #efe4d8;
+  border-color: #ecd9c3;
   color: #c7b7a8;
   cursor: not-allowed;
 }
 
-.btn-code:not(:disabled):hover {
-  background: #f0ddc6;
-}
-
 .btn-submit {
   height: 38px;
+  padding: 0;
   border: 0;
   border-radius: 19px;
   background: linear-gradient(180deg, #c54b3a 0%, #b94234 100%);
@@ -170,14 +188,24 @@
   box-shadow: 0 3px 6px rgba(150, 60, 40, 0.25);
   margin-top: 4px;
   transition: filter 0.15s;
+  width: 100%;
 }
 
-.btn-submit:hover:not(:disabled) {
+.btn-submit:hover,
+.btn-submit:focus {
+  background: linear-gradient(180deg, #c54b3a 0%, #b94234 100%);
+  border-color: transparent;
+  color: #fff6ee;
   filter: brightness(1.06);
 }
 
-.btn-submit:disabled {
+.btn-submit.is-disabled,
+.btn-submit.is-disabled:hover {
   opacity: 0.7;
+  background: linear-gradient(180deg, #c54b3a 0%, #b94234 100%);
+  border-color: transparent;
+  color: #fff6ee;
+  filter: none;
   cursor: not-allowed;
 }
 

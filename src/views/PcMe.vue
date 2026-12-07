@@ -58,7 +58,7 @@
         </div>
 
         <div class="logout-row">
-          <button class="btn-logout" type="button" @click="doLogout">退出登录</button>
+          <el-button class="btn-logout" @click="doLogout">退出登录</el-button>
         </div>
 
         <FeatureBar :features="features" />
