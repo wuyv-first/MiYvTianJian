@@ -1,0 +1,3005 @@
+openapi: 3.0.3
+info:
+  title: 蜜语甜间 开放接口
+  version: 1.2.0
+  description: 统一前缀 /api/v1，管理端 /api/v1/admin；响应信封 code/message/data；鉴权 Bearer 令牌，终端以令牌声明为准。
+servers:
+- url: https://api.miyutianjian.com
+  description: 生产
+- url: https://api-stg.miyutianjian.com
+  description: 预发
+tags:
+- name: 认证与账号
+  description: 'API-01 ~ API-07（7个）：短信验证码、手机号/微信登录免鉴权；刷新、退出、资料查询与修改需登录'
+- name: 首页与商品
+  description: 'API-08 ~ API-12（5个）：首页聚合、分类、商品列表与详情、按心情推荐，全部免鉴权'
+- name: 智能陪伴
+  description: 'API-13 ~ API-16（4个）：对话流（SSE）、会话列表与消息、会话删除，均需登录'
+- name: 评价
+  description: 'API-17 ~ API-20（4个）：评价列表（匿名）、发布（需幂等）、点赞与取消点赞，后三者需登录'
+- name: 订单与支付
+  description: 'API-21 ~ API-27（7个）：创建订单、订单列表与详情、取消、发起支付、支付结果、支付渠道回调（API-27 免鉴权）；下单与支付需签名+幂等'
+- name: 退款
+  description: 'API-28 ~ API-29（2个）：退款申请（需签名+幂等）与退款进度查询'
+- name: 地址
+  description: 'API-30 ~ API-33（4个）：地址增删改查'
+- name: 优惠券
+  description: 'API-34 ~ API-36（3个）：可领券列表、领取（需幂等）、我的优惠券'
+- name: 引流与核销
+  description: 'API-37 ~ API-38（2个）：PC 生成引导口令、APP 核销口令'
+- name: 商家管理
+  description: 'API-39 ~ API-51（13个）：订单看板、退款审核、商品管理、评价管理、危机工单、经营概览，均需商家角色'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: "Bearer 访问令牌，按令牌声明渠道判定终端；支付回调按渠道证书验签，不走 Bearer（见 POST /payments/callback/{channel} 的 security: []）"
+  parameters:
+    X-Timestamp:
+      name: X-Timestamp
+      in: header
+      required: true
+      description: 请求时间戳，毫秒级；用于防重放窗口校验
+      schema:
+        type: integer
+        format: int64
+    X-Nonce:
+      name: X-Nonce
+      in: header
+      required: true
+      description: 随机串，一次请求唯一；与时间戳、路径与 body 摘要参与签名
+      schema:
+        type: string
+    X-Sign:
+      name: X-Sign
+      in: header
+      required: true
+      description: 签名头，接口说明书 2.5 节定义（X-Sign 非 X-Signature）；算法为 HMAC-SHA256
+      schema:
+        type: string
+    Idempotency-Key:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: 幂等键，建议 UUID；重试须携带同一值，服务端据此去重
+      schema:
+        type: string
+  responses:
+    Unauthorized:
+      description: 未认证：令牌缺失、过期或已失效
+      content:
+        application/json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Envelope'
+            - properties:
+                code:
+                  type: integer
+                  enum:
+                  - 40101
+                  - 40102
+    Forbidden:
+      description: 无权限或终端不允许
+      content:
+        application/json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Envelope'
+            - properties:
+                code:
+                  type: integer
+                  enum:
+                  - 40301
+                  - 40302
+                  - 40303
+    NotFound:
+      description: 资源不存在或已删除
+      content:
+        application/json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Envelope'
+            - properties:
+                code:
+                  type: integer
+                  enum:
+                  - 40401
+    Conflict:
+      description: 状态冲突或重复提交
+      content:
+        application/json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Envelope'
+            - properties:
+                code:
+                  type: integer
+                  enum:
+                  - 40901
+                  - 40902
+                  - 40903
+                  - 40904
+                  - 40905
+                  - 40906
+                  - 40907
+                  - 40908
+                  - 40909
+    Unprocessable:
+      description: 参数校验或内容审核未通过
+      content:
+        application/json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Envelope'
+            - properties:
+                code:
+                  type: integer
+                  enum:
+                  - 40001
+                  - 40002
+                  - 40003
+                  - 40004
+                  - 42201
+    TooManyRequests:
+      description: 触发限流
+      content:
+        application/json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Envelope'
+            - properties:
+                code:
+                  type: integer
+                  enum:
+                  - 42901
+    ServerError:
+      description: 服务端内部错误
+      content:
+        application/json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Envelope'
+            - properties:
+                code:
+                  type: integer
+                  enum:
+                  - 50001
+    ServiceUnavailable:
+      description: 服务暂不可用
+      content:
+        application/json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Envelope'
+            - properties:
+                code:
+                  type: integer
+                  enum:
+                  - 50301
+  schemas:
+    Envelope:
+      type: object
+      required:
+      - code
+      - message
+      properties:
+        code:
+          type: integer
+          example: 200
+        message:
+          type: string
+          example: 成功
+        data:
+          type: object
+          nullable: true
+security:
+- bearerAuth: []
+paths:
+  # ==================== 认证与账号（API-01 ~ API-07） ====================
+  /api/v1/auth/sms-code:
+    post:
+      tags:
+      - 认证与账号
+      summary: 发送短信验证码
+      description: 按手机号下发6位验证码，同一手机号60秒内只允许一次，单日上限10次；发送前做异常IP与设备校验。
+      operationId: post_auth_sms-code
+      x-api-id: API-01
+      security: []
+      parameters: []
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      expire_seconds:
+                        type: integer
+                        format: int32
+                        description: 有效期，固定300
+                      retry_after:
+                        type: integer
+                        format: int32
+                        description: 可重发倒计时秒数
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - phone
+              - scene
+              properties:
+                phone:
+                  type: string
+                  description: 手机号，11位
+                scene:
+                  type: string
+                  description: 场景：LOGIN/REGISTER/BIND
+  /api/v1/auth/login:
+    post:
+      tags:
+      - 认证与账号
+      summary: 手机号验证码登录
+      description: 校验验证码后按手机号查询用户，不存在则创建；签发访问令牌与刷新令牌，令牌声明写入登录渠道（app/pc），后续终端判定以此为准。
+      operationId: post_auth_login
+      x-api-id: API-02
+      security: []
+      parameters: []
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      access_token:
+                        type: string
+                        description: 访问令牌，有效期2小时
+                      refresh_token:
+                        type: string
+                        description: 刷新令牌，有效期30天
+                      expires_in:
+                        type: integer
+                        format: int32
+                        description: 访问令牌剩余秒数
+                      user:
+                        type: object
+                        description: 用户概要：id、nickname、avatar、is_new
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - phone
+              - code
+              - source
+              properties:
+                phone:
+                  type: string
+                  description: 手机号
+                code:
+                  type: string
+                  description: 验证码6位
+                source:
+                  type: string
+                  description: app 或 pc
+  /api/v1/auth/login/wechat:
+    post:
+      tags:
+      - 认证与账号
+      summary: 微信扫码登录
+      description: PC端展示二维码，扫码后以临时凭证换取登录态；凭证一次性，5分钟过期，重复使用返回40003。
+      operationId: post_auth_login_wechat
+      x-api-id: API-03
+      security: []
+      parameters: []
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      access_token:
+                        type: string
+                        description: 访问令牌
+                      refresh_token:
+                        type: string
+                        description: 刷新令牌
+                      user:
+                        type: object
+                        description: 用户概要
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - ticket
+              properties:
+                ticket:
+                  type: string
+                  description: 微信返回的临时凭证
+  /api/v1/auth/refresh:
+    post:
+      tags:
+      - 认证与账号
+      summary: 刷新访问令牌
+      description: 刷新令牌换新访问令牌，旧访问令牌立即失效；刷新令牌轮换，旧刷新令牌进入黑名单。
+      operationId: post_auth_refresh
+      x-api-id: API-04
+      parameters: []
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      access_token:
+                        type: string
+                        description: 新访问令牌
+                      expires_in:
+                        type: integer
+                        format: int32
+                        description: 剩余秒数
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - refresh_token
+              properties:
+                refresh_token:
+                  type: string
+                  description: 刷新令牌
+  /api/v1/auth/logout:
+    post:
+      tags:
+      - 认证与账号
+      summary: 退出登录
+      description: 当前令牌加入黑名单，支持远程下线；同账号其他端不受影响。
+      operationId: post_auth_logout
+      x-api-id: API-05
+      parameters: []
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      success:
+                        type: boolean
+                        description: 是否成功
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /api/v1/users/me:
+    get:
+      tags:
+      - 认证与账号
+      summary: 获取当前用户
+      description: 返回脱敏手机号与个人设置，不返回密文与内部标识以外的敏感字段。
+      operationId: get_users_me
+      x-api-id: API-06
+      parameters: []
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        format: int64
+                        description: 用户标识
+                      nickname:
+                        type: string
+                        description: 昵称
+                      avatar:
+                        type: string
+                        description: 头像地址
+                      phone_masked:
+                        type: string
+                        description: 脱敏手机号，如138****8000
+                      member_level:
+                        type: integer
+                        format: int32
+                        description: 会员等级
+                      stats:
+                        type: object
+                        description: 杯数、蜜语数、券数、待评价数四项聚合
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+    patch:
+      tags:
+      - 认证与账号
+      summary: 更新个人设置
+      description: 仅允许修改昵称与头像；主题偏好属于本地设置，不入库。
+      operationId: patch_users_me
+      x-api-id: API-07
+      parameters: []
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      success:
+                        type: boolean
+                        description: 是否成功
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nickname:
+                  type: string
+                  description: 1至20字
+                avatar:
+                  type: string
+                  description: 头像地址
+              required: []
+  # ==================== 首页与商品（API-08 ~ API-12，匿名） ====================
+  /api/v1/home:
+    get:
+      tags:
+      - 首页与商品
+      summary: 首页聚合
+      description: 一次返回品牌问候、双入口配置、今日推荐与心情标签字典，避免首屏多次往返；PC 与 APP 同源返回，差异由前端按终端裁剪。
+      operationId: get_home
+      x-api-id: API-08
+      security: []
+      parameters:
+      - name: emotion_tag
+        in: query
+        required: false
+        description: 六类心情标签之一，为空取默认推荐
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      greeting:
+                        type: string
+                        description: 按时段生成的问候语
+                      entries:
+                        type: array
+                        items:
+                          type: object
+                        description: 双入口配置：点单、叙话
+                      recommend:
+                        type: object
+                        description: 今日推荐商品卡：id、name、price、cover、tagline
+                      emotion_tags:
+                        type: array
+                        items:
+                          type: object
+                        description: 心情标签字典：code、label
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /api/v1/categories:
+    get:
+      tags:
+      - 首页与商品
+      summary: 商品分类列表
+      description: 返回启用中的分类，按排序值升序。
+      operationId: get_categories
+      x-api-id: API-09
+      security: []
+      parameters: []
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        format: int64
+                        description: 分类标识
+                      name:
+                        type: string
+                        description: 分类名
+                      sort:
+                        type: integer
+                        format: int32
+                        description: 排序值
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /api/v1/products:
+    get:
+      tags:
+      - 首页与商品
+      summary: 商品列表
+      description: 支持分类、心情标签、关键词与分页；分页参数统一为 page_num 与 page_size，page_size 最大50。
+      operationId: get_products
+      x-api-id: API-10
+      security: []
+      parameters:
+      - name: category_id
+        in: query
+        required: false
+        description: 分类标识
+        schema:
+          type: integer
+          format: int64
+      - name: emotion_tag
+        in: query
+        required: false
+        description: 心情标签
+        schema:
+          type: string
+      - name: keyword
+        in: query
+        required: false
+        description: 商品名关键词，最长30字
+        schema:
+          type: string
+      - name: page_num
+        in: query
+        required: false
+        description: 页码，默认1
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: page_size
+        in: query
+        required: false
+        description: 每页条数
+        schema:
+          type: integer
+          format: int32
+          default: 10
+          maximum: 50
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      list:
+                        type: array
+                        items:
+                          type: object
+                        description: 商品卡数组：id、name、price、cover、tagline、avg_score
+                      total:
+                        type: integer
+                        format: int32
+                        description: 总条数
+                      page_num:
+                        type: integer
+                        format: int32
+                        description: 当前页码
+                      page_size:
+                        type: integer
+                        format: int32
+                        description: 每页条数
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /api/v1/products/{id}:
+    get:
+      tags:
+      - 首页与商品
+      summary: 商品详情
+      description: 返回商品主体、治愈文案、结构化规格选项、评分与评价总数；规格选项为数组，每项含规格名与可选值列表，规格不影响价格。
+      operationId: get_products_id
+      x-api-id: API-11
+      security: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: 路径参数
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        format: int64
+                        description: 商品标识
+                      name:
+                        type: string
+                        description: 商品名
+                      price:
+                        type: string
+                        description: 价格，元，两位小数
+                      cover:
+                        type: string
+                        description: 主图
+                      description:
+                        type: string
+                        description: 描述
+                      tagline:
+                        type: string
+                        description: 治愈文案
+                      specs:
+                        type: array
+                        items:
+                          type: object
+                        description: 规格组：key、title、options[{label,value}]
+                      avg_score:
+                        type: string
+                        description: 平均评分
+                      comment_count:
+                        type: integer
+                        format: int32
+                        description: 评价总数
+                      stock:
+                        type: integer
+                        format: int32
+                        description: 可售库存
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /api/v1/products/recommend:
+    get:
+      tags:
+      - 首页与商品
+      summary: 按心情推荐
+      description: 按心情标签从对应商品池取一条主推与两条备选，命中缓存直接返回；无匹配时回落到热销款并标记 fallback。
+      operationId: get_products_recommend
+      x-api-id: API-12
+      security: []
+      parameters:
+      - name: emotion_tag
+        in: query
+        required: false
+        description: 六类心情标签之一
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      primary:
+                        type: object
+                        description: 主推商品卡
+                      alternatives:
+                        type: array
+                        items:
+                          type: object
+                        description: 备选商品卡，最多2条
+                      fallback:
+                        type: boolean
+                        description: 是否回落到热销款
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  # ==================== 智能陪伴（API-13 ~ API-16，需登录；对话为 SSE 流） ====================
+  /api/v1/ai/chat:
+    post:
+      tags:
+      - 智能陪伴
+      summary: 发送对话消息（流式）
+      description: 以 SSE 逐段返回文本，流结束事件返回完整消息、推荐商品与安全标记。请求必须携带 Idempotency-Key，重试不得产生重复消息。请求体为普通 JSON，响应为 text/event-stream 流。
+      operationId: post_ai_chat
+      x-api-id: API-13
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      responses:
+        '200':
+          description: SSE 流，事件共五种：delta / product / done / retry / error
+          content:
+            text/event-stream:
+              schema:
+                type: string
+                description: |
+                  SSE 流，每行为 `event: <事件名>` 与 `data: <JSON 载荷>`，按 event 字段分发：
+                  - event: delta → {"text":"<文本片段>"}
+                  - event: product → {"products":[<推荐商品数组>]}
+                  - event: done → {"message_id":<long>,"full_text":"<完整回复>","finish_state":<int>,"safety_flag":<bool>}
+                  - event: retry → {"after_seq":12}（服务端要求重连，客户端需携带 after_seq 续传）
+                  - event: error → {"code":<int>,"retryable":<bool>}
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - session_id
+              - content
+              - source
+              properties:
+                session_id:
+                  type: integer
+                  format: int64
+                  description: 会话标识，新建传0，服务端创建后返回
+                content:
+                  type: string
+                  description: 用户消息，1至500字
+                source:
+                  type: string
+                  description: app 或 pc
+  /api/v1/ai/sessions:
+    get:
+      tags:
+      - 智能陪伴
+      summary: 会话列表
+      description: 按最近活跃倒序返回，游标分页；标题由首条消息摘要生成。
+      operationId: get_ai_sessions
+      x-api-id: API-14
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        description: 上页返回的 next_cursor，游标分页
+        schema:
+          type: string
+      - name: size
+        in: query
+        required: false
+        description: 每页条数，会话列表为游标分页，参数名为 size
+        schema:
+          type: integer
+          format: int32
+          default: 20
+          maximum: 50
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      list:
+                        type: array
+                        items:
+                          type: object
+                        description: 会话：id、title、last_message_at、message_count
+                      next_cursor:
+                        type: string
+                        description: 下一页游标，无更多时为空
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /api/v1/ai/sessions/{id}/messages:
+    get:
+      tags:
+      - 智能陪伴
+      summary: 会话消息
+      description: 按 seq 升序返回，仅本人可访问；seq 用于断线续传与去重。
+      operationId: get_ai_sessions_id_messages
+      x-api-id: API-15
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: 会话标识
+        schema:
+          type: string
+      - name: after_seq
+        in: query
+        required: false
+        description: 只取该序号之后的消息
+        schema:
+          type: integer
+          format: int64
+          default: 0
+      - name: limit
+        in: query
+        required: false
+        description: 每页条数
+        schema:
+          type: integer
+          format: int32
+          default: 50
+          maximum: 200
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      list:
+                        type: array
+                        items:
+                          type: object
+                        description: 消息：id、seq、role、content、finish_state、safety_flag、products、created_at
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /api/v1/ai/sessions/{id}:
+    delete:
+      tags:
+      - 智能陪伴
+      summary: 删除会话
+      description: 物理删除会话及其消息，二次确认后调用；删除不可恢复。
+      operationId: delete_ai_sessions_id
+      x-api-id: API-16
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: 会话标识
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      success:
+                        type: boolean
+                        description: 是否成功
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  # ==================== 评价（API-17 列表匿名；API-18 ~ API-20 需登录） ====================
+  /api/v1/comments:
+    get:
+      tags:
+      - 评价
+      summary: 评价列表（按心情筛选）
+      description: 按商品维度查询，支持心情标签与排序；不返回任何用户标识，匿名昵称由服务端生成。角色按说明书表4 标注为匿名，无需令牌。
+      operationId: get_comments
+      x-api-id: API-17
+      security: []
+      parameters:
+      - name: product_id
+        in: query
+        required: true
+        description: 商品标识
+        schema:
+          type: integer
+          format: int64
+      - name: emotion_tag
+        in: query
+        required: false
+        description: 心情标签，空为全部
+        schema:
+          type: string
+      - name: sort
+        in: query
+        required: false
+        description: latest 或 hot，默认 latest
+        schema:
+          type: string
+      - name: page_num
+        in: query
+        required: false
+        description: 页码
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: page_size
+        in: query
+        required: false
+        description: 每页条数
+        schema:
+          type: integer
+          format: int32
+          default: 10
+          maximum: 50
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      list:
+                        type: array
+                        items:
+                          type: object
+                        description: 评价：id、star、content、emotion_tag、images（按sort_no升序，最多6张）、nickname、like_count、liked、reply、reply_at
+                      total:
+                        type: integer
+                        format: int32
+                        description: 总数
+                      page_num:
+                        type: integer
+                        format: int32
+                        description: 当前页
+                      page_size:
+                        type: integer
+                        format: int32
+                        description: 每页条数
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+    post:
+      tags:
+      - 评价
+      summary: 发布评价
+      description: 必须为已完成订单的所属明细，一明细一评由唯一键 uk_order_item_del 兜底；文字与图片先过安全审核，命中风险返回42201；图片按数组顺序写入评价图片表，最多6张。
+      operationId: post_comments
+      x-api-id: API-18
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        format: int64
+                        description: 评价标识
+                      status:
+                        type: integer
+                        format: int32
+                        description: 0待审核
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - order_item_id
+              - star
+              - content
+              - emotion_tag
+              - is_anonymous
+              properties:
+                order_item_id:
+                  type: integer
+                  format: int64
+                  description: 订单明细标识
+                star:
+                  type: integer
+                  format: int32
+                  description: 1至5
+                content:
+                  type: string
+                  description: 1至200字，服务端严校验；库列 VARCHAR(1000) 仅为上限
+                emotion_tag:
+                  type: string
+                  description: 六类心情标签之一
+                is_anonymous:
+                  type: integer
+                  format: int32
+                  description: 1匿名 0不匿名
+                images:
+                  type: array
+                  items:
+                    type: string
+                  description: 图片地址，最多6张，按顺序展示
+  /api/v1/comments/{id}/like:
+    post:
+      tags:
+      - 评价
+      summary: 点赞评价
+      description: 重复点赞幂等返回当前计数，不报错。
+      operationId: post_comments_id_like
+      x-api-id: API-19
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: 评价标识
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      like_count:
+                        type: integer
+                        format: int32
+                        description: 最新点赞数
+                      liked:
+                        type: boolean
+                        description: 是否已赞
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+    delete:
+      tags:
+      - 评价
+      summary: 取消点赞
+      description: 未点赞时幂等返回。
+      operationId: delete_comments_id_like
+      x-api-id: API-20
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: 评价标识
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      like_count:
+                        type: integer
+                        format: int32
+                        description: 最新点赞数
+                      liked:
+                        type: boolean
+                        description: 固定false
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  # ==================== 订单与支付（API-21 ~ API-27，需登录；下单/支付需签名+幂等） ====================
+  /api/v1/orders:
+    post:
+      tags:
+      - 订单与支付
+      summary: 创建订单
+      description: APP端专属。服务端按商品行锁扣库存、写库存快照与订单，同步返回订单号与支付参数；PC端调用返回40301并附下载引导。
+      operationId: post_orders
+      x-api-id: API-21
+      parameters:
+      - $ref: '#/components/parameters/X-Timestamp'
+      - $ref: '#/components/parameters/X-Nonce'
+      - $ref: '#/components/parameters/X-Sign'
+      - $ref: '#/components/parameters/Idempotency-Key'
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      order_id:
+                        type: integer
+                        format: int64
+                        description: 订单标识
+                      order_no:
+                        type: string
+                        description: 订单号，含时间与基因位
+                      pay_amount:
+                        type: string
+                        description: 实付金额，元
+                      discount_amount:
+                        type: string
+                        description: 优惠金额，未用券为0
+                      payment:
+                        type: object
+                        description: 支付参数，客户端不得拼装
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - items
+              - delivery_type
+              properties:
+                items:
+                  type: array
+                  items:
+                    type: string
+                  description: 明细：product_id、spec{temperature,sugar,topping}、quantity
+                delivery_type:
+                  type: integer
+                  format: int32
+                  description: 1自取 2配送
+                address_id:
+                  type: integer
+                  format: int64
+                  description: 配送时必填
+                remark:
+                  type: string
+                  description: 最长100字，服务端严校验；库列 VARCHAR(200) 仅为上限
+                coupon_id:
+                  type: integer
+                  format: int64
+                  description: 用户券标识；服务端校验归属、状态与门槛，通过后锁定并写入优惠金额
+    get:
+      tags:
+      - 订单与支付
+      summary: 订单列表
+      description: 按状态分组分页，状态为空取全部；只返回本人订单。
+      operationId: get_orders
+      x-api-id: API-22
+      parameters:
+      - name: status
+        in: query
+        required: false
+        description: PENDING/PAID/MAKING/DELIVERING/DONE/CANCELLED/REFUNDED，空为全部
+        schema:
+          type: string
+      - name: page_num
+        in: query
+        required: false
+        description: 页码
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: page_size
+        in: query
+        required: false
+        description: 每页条数
+        schema:
+          type: integer
+          format: int32
+          default: 10
+          maximum: 50
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      list:
+                        type: array
+                        items:
+                          type: object
+                        description: 订单卡：id、order_no、status、shop_name、items摘要、pay_amount、created_at、expire_at
+                      total:
+                        type: integer
+                        format: int32
+                        description: 总数
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /api/v1/orders/{id}:
+    get:
+      tags:
+      - 订单与支付
+      summary: 订单详情
+      description: 含状态、取餐码、金额明细、履约时间轴；PC端仅可查看，不返回支付参数。
+      operationId: get_orders_id
+      x-api-id: API-23
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: 路径参数
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        format: int64
+                        description: 订单标识
+                      order_no:
+                        type: string
+                        description: 订单号
+                      status:
+                        type: string
+                        description: 订单状态
+                      pickup_code:
+                        type: string
+                        description: 取餐码：由订单号末四位派生，不落库；未支付为空
+                      coupon:
+                        type: object
+                        description: 券名与减免金额，未用券为空
+                      items:
+                        type: array
+                        items:
+                          type: object
+                        description: 明细：名称、规格、数量、单价、小计
+                      amount:
+                        type: object
+                        description: 商品小计、优惠、实付
+                      shop:
+                        type: object
+                        description: 门店名与地址
+                      timeline:
+                        type: array
+                        items:
+                          type: object
+                        description: 节点：状态、时间
+                      expire_at:
+                        type: string
+                        format: date-time
+                        example: '2026-11-27T12:00:00+08:00'
+                        description: 待支付超时时间
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /api/v1/orders/{id}/cancel:
+    post:
+      tags:
+      - 订单与支付
+      summary: 取消订单
+      description: 仅待支付可取消，同事务回补库存并置 stock_released；已支付需走退款。
+      operationId: post_orders_id_cancel
+      x-api-id: API-24
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: 订单标识
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      status:
+                        type: string
+                        description: CANCELLED
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason:
+                  type: string
+                  description: 取消原因
+              required: []
+  /api/v1/payments:
+    post:
+      tags:
+      - 订单与支付
+      summary: 发起支付
+      description: 为待支付订单创建支付单，返回渠道支付参数；同一订单重复发起会关闭旧支付单再建新单。
+      operationId: post_payments
+      x-api-id: API-25
+      parameters:
+      - $ref: '#/components/parameters/X-Timestamp'
+      - $ref: '#/components/parameters/X-Nonce'
+      - $ref: '#/components/parameters/X-Sign'
+      - $ref: '#/components/parameters/Idempotency-Key'
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      payment_id:
+                        type: integer
+                        format: int64
+                        description: 支付单标识
+                      pay_params:
+                        type: object
+                        description: 渠道支付参数
+                      expire_at:
+                        type: string
+                        format: date-time
+                        example: '2026-11-27T12:00:00+08:00'
+                        description: 支付超时时间
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - order_id
+              - channel
+              properties:
+                order_id:
+                  type: integer
+                  format: int64
+                  description: 订单标识
+                channel:
+                  type: string
+                  description: WECHAT 或 ALIPAY
+  /api/v1/payments/{id}:
+    get:
+      tags:
+      - 订单与支付
+      summary: 支付结果查询
+      description: 主动查单兜底回调丢失；返回支付单状态，不返回渠道原始报文。
+      operationId: get_payments_id
+      x-api-id: API-26
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: 路径参数
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      status:
+                        type: string
+                        description: INIT/PAYING/SUCCESS/CLOSED/FAILED
+                      pay_time:
+                        type: string
+                        format: date-time
+                        example: '2026-11-27T12:00:00+08:00'
+                        description: 支付时间
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /api/v1/payments/callback/{channel}:
+    post:
+      tags:
+      - 订单与支付
+      summary: 支付渠道回调
+      description: 服务端对服务端，无用户令牌，按渠道证书验签，不走 Bearer 鉴权；先落账支付单再判订单状态，重复回调幂等。
+      operationId: post_payments_callback_channel
+      x-api-id: API-27
+      security: []
+      parameters:
+      - name: channel
+        in: path
+        required: true
+        description: 渠道标识 wechat 或 alipay
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      code:
+                        type: string
+                        description: 固定 SUCCESS 或 FAIL
+                      message:
+                        type: string
+                        description: 渠道要求的应答文案
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                body:
+                  type: object
+                  description: 渠道原始报文，需验签
+              required:
+              - body
+  # ==================== 退款（API-28 ~ API-29，需登录；申请退款需签名+幂等） ====================
+  /api/v1/refunds:
+    post:
+      tags:
+      - 退款
+      summary: 申请退款
+      description: 按明细申请，非整单；可退上限为购买数量减已退与在途数量，服务端校验额度，超额返回40903。
+      operationId: post_refunds
+      x-api-id: API-28
+      parameters:
+      - $ref: '#/components/parameters/X-Timestamp'
+      - $ref: '#/components/parameters/X-Nonce'
+      - $ref: '#/components/parameters/X-Sign'
+      - $ref: '#/components/parameters/Idempotency-Key'
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      refund_id:
+                        type: integer
+                        format: int64
+                        description: 退款单标识
+                      refund_no:
+                        type: string
+                        description: 退款单号
+                      status:
+                        type: string
+                        description: APPLYING
+                      refund_amount:
+                        type: string
+                        description: 申请退款金额，元
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - order_id
+              - items
+              - reason
+              properties:
+                order_id:
+                  type: integer
+                  format: int64
+                  description: 订单标识
+                items:
+                  type: array
+                  items:
+                    type: string
+                  description: 明细：order_item_id、quantity
+                reason:
+                  type: string
+                  description: 最长100字
+  /api/v1/refunds/{id}:
+    get:
+      tags:
+      - 退款
+      summary: 退款进度
+      description: 返回退款单状态与审核结果；被驳回时返回原因，允许再次发起。
+      operationId: get_refunds_id
+      x-api-id: API-29
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: 退款单标识
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      status:
+                        type: string
+                        description: APPLYING/APPROVED/REJECTED/REFUNDING/SUCCESS/FAILED
+                      refund_amount:
+                        type: string
+                        description: 退款金额
+                      reject_reason:
+                        type: string
+                        description: 驳回原因
+                      success_time:
+                        type: string
+                        format: date-time
+                        example: '2026-11-27T12:00:00+08:00'
+                        description: 退款成功时间
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  # ==================== 地址（API-30 ~ API-33，需登录） ====================
+  /api/v1/addresses:
+    get:
+      tags:
+      - 地址
+      summary: 地址列表
+      description: 返回本人地址，手机号脱敏。
+      operationId: get_addresses
+      x-api-id: API-30
+      parameters: []
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      list:
+                        type: array
+                        items:
+                          type: object
+                        description: 地址：id、contact、phone_masked、region、detail、is_default
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+    post:
+      tags:
+      - 地址
+      summary: 新增地址
+      description: 同一用户最多20条，超出返回40001。
+      operationId: post_addresses
+      x-api-id: API-31
+      parameters: []
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        format: int64
+                        description: 地址标识
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - contact
+              - phone
+              - region
+              - detail
+              properties:
+                contact:
+                  type: string
+                  description: 联系人
+                phone:
+                  type: string
+                  description: 手机号
+                region:
+                  type: string
+                  description: 省市区
+                detail:
+                  type: string
+                  description: 详细地址
+                is_default:
+                  type: integer
+                  format: int32
+                  description: 1设默认
+  /api/v1/addresses/{id}:
+    put:
+      tags:
+      - 地址
+      summary: 修改地址
+      description: 仅本人可改，历史订单保留快照不受影响。
+      operationId: put_addresses_id
+      x-api-id: API-32
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: 地址标识
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      success:
+                        type: boolean
+                        description: 是否成功
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - contact
+              - phone
+              - region
+              - detail
+              properties:
+                contact:
+                  type: string
+                  description: 联系人
+                phone:
+                  type: string
+                  description: 手机号
+                region:
+                  type: string
+                  description: 省市区
+                detail:
+                  type: string
+                  description: 详细地址
+    delete:
+      tags:
+      - 地址
+      summary: 删除地址
+      description: 逻辑删除，不影响历史订单快照。
+      operationId: delete_addresses_id
+      x-api-id: API-33
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: 地址标识
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      success:
+                        type: boolean
+                        description: 是否成功
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  # ==================== 优惠券（API-34 ~ API-36，需登录） ====================
+  /api/v1/coupons:
+    get:
+      tags:
+      - 优惠券
+      summary: 可领券列表
+      description: 返回上架且未过期的券模板，标注当前用户是否已领与剩余库存；PC端仅展示，领取动作引导至APP。
+      operationId: get_coupons
+      x-api-id: API-34
+      parameters:
+      - name: page_num
+        in: query
+        required: false
+        description: 页码
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: page_size
+        in: query
+        required: false
+        description: 每页条数
+        schema:
+          type: integer
+          format: int32
+          default: 10
+          maximum: 50
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      list:
+                        type: array
+                        items:
+                          type: object
+                        description: 券：id、name、threshold_amount、reduce_amount、valid_to、received、stock_left
+                      total:
+                        type: integer
+                        format: int32
+                        description: 总数
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /api/v1/coupons/{id}/receive:
+    post:
+      tags:
+      - 优惠券
+      summary: 领取优惠券
+      description: 先对模板做库存条件更新、再插用户券，两句同事务；库存耗尽返回40907，重复领取返回40909（uk_user_coupon 兜底）。
+      operationId: post_coupons_id_receive
+      x-api-id: API-35
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: 券模板标识
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      user_coupon_id:
+                        type: integer
+                        format: int64
+                        description: 用户券标识
+                      status:
+                        type: integer
+                        format: int32
+                        description: 0未使用
+                      expire_time:
+                        type: string
+                        format: date-time
+                        example: '2026-11-27T12:00:00+08:00'
+                        description: 失效时间
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              required: []
+              nullable: true
+  /api/v1/users/me/coupons:
+    get:
+      tags:
+      - 优惠券
+      summary: 我的优惠券
+      description: 按状态筛选本人券，返回面额、门槛与失效时间；下单时把用户券标识作为 coupon_id 传入。
+      operationId: get_users_me_coupons
+      x-api-id: API-36
+      parameters:
+      - name: status
+        in: query
+        required: false
+        description: 0未使用 1已使用 2已过期；空为全部
+        schema:
+          type: integer
+          format: int32
+      - name: page_num
+        in: query
+        required: false
+        description: 页码
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: page_size
+        in: query
+        required: false
+        description: 每页条数
+        schema:
+          type: integer
+          format: int32
+          default: 10
+          maximum: 50
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      list:
+                        type: array
+                        items:
+                          type: object
+                        description: 券：id、coupon_id、name、threshold_amount、reduce_amount、status、expire_time
+                      total:
+                        type: integer
+                        format: int32
+                        description: 总数
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  # ==================== 引流与核销（API-37 ~ API-38：PC 生成口令，APP 核销） ====================
+  /api/v1/guide/token:
+    post:
+      tags:
+      - 引流与核销
+      summary: 生成引导口令
+      description: PC端为商品或店铺生成扫码下单口令，含用户标识、商品标识、有效期与一次性随机串并附签名。
+      operationId: post_guide_token
+      x-api-id: API-37
+      parameters: []
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      token:
+                        type: string
+                        description: 口令串
+                      qr_url:
+                        type: string
+                        description: 二维码图片地址
+                      expire_at:
+                        type: string
+                        format: date-time
+                        example: '2026-11-27T12:00:00+08:00'
+                        description: 过期时间，默认10分钟
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                product_id:
+                  type: integer
+                  format: int64
+                  description: 商品标识
+                scene:
+                  type: string
+                  description: PRODUCT 或 SHOP
+              required:
+              - scene
+  /api/v1/guide/verify:
+    post:
+      tags:
+      - 引流与核销
+      summary: 核销引导口令
+      description: 校验签名、有效期与一次性随机串，通过后返回可下单的商品；重放返回40906。
+      operationId: post_guide_verify
+      x-api-id: API-38
+      parameters: []
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      product_id:
+                        type: integer
+                        format: int64
+                        description: 商品标识
+                      scene:
+                        type: string
+                        description: 场景
+                      expire_at:
+                        type: string
+                        format: date-time
+                        example: '2026-11-27T12:00:00+08:00'
+                        description: 过期时间
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                token:
+                  type: string
+                  description: 口令串
+              required:
+              - token
+  # ==================== 商家管理（API-39 ~ API-51，需商家角色） ====================
+  /api/v1/admin/orders:
+    get:
+      tags:
+      - 商家管理
+      summary: 订单看板查询
+      description: 按状态分组返回订单，供工作台三列看板使用；支持门店维度过滤。
+      operationId: get_admin_orders
+      x-api-id: API-39
+      parameters:
+      - name: shop_id
+        in: query
+        required: false
+        description: 门店标识
+        schema:
+          type: integer
+          format: int64
+      - name: status
+        in: query
+        required: false
+        description: 状态，多个用逗号分隔
+        schema:
+          type: string
+      - name: page_num
+        in: query
+        required: false
+        description: 页码
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: page_size
+        in: query
+        required: false
+        description: 每页条数
+        schema:
+          type: integer
+          format: int32
+          default: 20
+          maximum: 100
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      list:
+                        type: array
+                        items:
+                          type: object
+                        description: 订单：id、order_no、pickup_code、status、items摘要、created_at
+                      total:
+                        type: integer
+                        format: int32
+                        description: 总数
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /api/v1/admin/orders/{id}/transition:
+    post:
+      tags:
+      - 商家管理
+      summary: 推进履约状态
+      description: 仅允许合法边：PAID→MAKING、MAKING→DELIVERING（配送）或 DONE（自取）、DELIVERING→DONE；非法流转返回40902。
+      operationId: post_admin_orders_id_transition
+      x-api-id: API-40
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: 订单标识
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      status:
+                        type: string
+                        description: 新状态
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                to_status:
+                  type: string
+                  description: 目标状态
+              required:
+              - to_status
+  /api/v1/admin/refunds:
+    get:
+      tags:
+      - 商家管理
+      summary: 退款待审列表
+      description: 返回待审核退款单，含商品摘要、金额与申请原因。
+      operationId: get_admin_refunds
+      x-api-id: API-41
+      parameters:
+      - name: shop_id
+        in: query
+        required: false
+        description: 门店标识
+        schema:
+          type: integer
+          format: int64
+      - name: status
+        in: query
+        required: false
+        description: 默认 APPLYING
+        schema:
+          type: string
+      - name: page_num
+        in: query
+        required: false
+        description: 页码
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: page_size
+        in: query
+        required: false
+        description: 每页条数
+        schema:
+          type: integer
+          format: int32
+          default: 20
+          maximum: 100
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      list:
+                        type: array
+                        items:
+                          type: object
+                        description: 退款单：id、refund_no、order_no、product_name、refund_amount、reason、created_at
+                      total:
+                        type: integer
+                        format: int32
+                        description: 总数
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /api/v1/admin/refunds/{id}/audit:
+    post:
+      tags:
+      - 商家管理
+      summary: 退款审核
+      description: 通过置 APPROVED 并触发渠道退款；驳回置 REJECTED 并释放在途额度与明细数量。重复审核返回40902。
+      operationId: post_admin_refunds_id_audit
+      x-api-id: API-42
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: 退款单标识
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      status:
+                        type: string
+                        description: APPROVED 或 REJECTED
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                pass:
+                  type: boolean
+                  description: true 通过 false 驳回
+                reason:
+                  type: string
+                  description: 驳回原因，驳回必填
+              required:
+              - pass
+  /api/v1/admin/products:
+    get:
+      tags:
+      - 商家管理
+      summary: 商品管理列表
+      description: 含上下架状态与库存，支持名称搜索。
+      operationId: get_admin_products
+      x-api-id: API-43
+      parameters:
+      - name: keyword
+        in: query
+        required: false
+        description: 商品名
+        schema:
+          type: string
+      - name: status
+        in: query
+        required: false
+        description: 1上架 0下架
+        schema:
+          type: integer
+          format: int32
+      - name: page_num
+        in: query
+        required: false
+        description: 页码
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: page_size
+        in: query
+        required: false
+        description: 每页条数
+        schema:
+          type: integer
+          format: int32
+          default: 20
+          maximum: 100
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      list:
+                        type: array
+                        items:
+                          type: object
+                        description: 商品：id、name、price、stock、status、sold_count
+                      total:
+                        type: integer
+                        format: int32
+                        description: 总数
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+    post:
+      tags:
+      - 商家管理
+      summary: 新增商品
+      description: 价格与库存必填，情绪标签从六类中选，可多选；规格沿用全局模板，不允许自定义价格差。
+      operationId: post_admin_products
+      x-api-id: API-44
+      parameters: []
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        format: int64
+                        description: 商品标识
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 商品名
+                category_id:
+                  type: integer
+                  format: int64
+                  description: 分类
+                price:
+                  type: string
+                  description: 元，两位小数
+                stock:
+                  type: integer
+                  format: int32
+                  description: 库存
+                cover:
+                  type: string
+                  description: 主图
+                tagline:
+                  type: string
+                  description: 治愈文案
+                emotion_tags:
+                  type: array
+                  items:
+                    type: string
+                  description: 六类标签多选
+              required:
+              - name
+              - category_id
+              - price
+              - stock
+              - cover
+              - emotion_tags
+  /api/v1/admin/products/{id}:
+    put:
+      tags:
+      - 商家管理
+      summary: 编辑商品
+      description: 仅允许修改名称、文案、主图、分类与上下架；价格与库存变更需二次确认并记审计。
+      operationId: put_admin_products_id
+      x-api-id: API-45
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: 商品标识
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      success:
+                        type: boolean
+                        description: 是否成功
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 商品名
+                status:
+                  type: integer
+                  format: int32
+                  description: 1上架 0下架
+                tagline:
+                  type: string
+                  description: 治愈文案
+                price:
+                  type: string
+                  description: 元
+                stock:
+                  type: integer
+                  format: int32
+                  description: 库存
+              required: []
+  /api/v1/admin/comments:
+    get:
+      tags:
+      - 商家管理
+      summary: 评价管理列表
+      description: 支持状态、星级、心情标签筛选，用于批量审核。
+      operationId: get_admin_comments
+      x-api-id: API-46
+      parameters:
+      - name: status
+        in: query
+        required: false
+        description: 0待审 1通过 2驳回 3隐藏
+        schema:
+          type: integer
+          format: int32
+      - name: star
+        in: query
+        required: false
+        description: 1至5
+        schema:
+          type: integer
+          format: int32
+      - name: emotion_tag
+        in: query
+        required: false
+        description: 心情标签
+        schema:
+          type: string
+      - name: page_num
+        in: query
+        required: false
+        description: 页码
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: page_size
+        in: query
+        required: false
+        description: 每页条数
+        schema:
+          type: integer
+          format: int32
+          default: 20
+          maximum: 100
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      list:
+                        type: array
+                        items:
+                          type: object
+                        description: 评价：id、star、content、emotion_tag、nickname、status、created_at
+                      total:
+                        type: integer
+                        format: int32
+                        description: 总数
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /api/v1/admin/comments/{id}/audit:
+    post:
+      tags:
+      - 商家管理
+      summary: 评价审核
+      description: 通过后触发缓存失效与统计更新；驳回或隐藏需填原因，操作二次确认。
+      operationId: post_admin_comments_id_audit
+      x-api-id: API-47
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: 评价标识
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      status:
+                        type: integer
+                        format: int32
+                        description: 新状态
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                result:
+                  type: integer
+                  format: int32
+                  description: 1通过 2驳回 3隐藏
+                reason:
+                  type: string
+                  description: 驳回或隐藏原因
+              required:
+              - result
+  /api/v1/admin/comments/{id}/reply:
+    post:
+      tags:
+      - 商家管理
+      summary: 商家回复
+      description: 一条评价仅允许一条回复，重复回复覆盖原内容；回复内容同样进入审核。
+      operationId: post_admin_comments_id_reply
+      x-api-id: API-48
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: 评价标识
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      reply:
+                        type: string
+                        description: 回复内容
+                      reply_at:
+                        type: string
+                        format: date-time
+                        example: '2026-11-27T12:00:00+08:00'
+                        description: 回复时间
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                content:
+                  type: string
+                  description: 1至200字
+              required:
+              - content
+  /api/v1/admin/crisis-events:
+    get:
+      tags:
+      - 商家管理
+      summary: 危机工单列表
+      description: 按状态与时间筛选，返回风险等级与摘要；5分钟内未受理的工单在列表中置顶标红。
+      operationId: get_admin_crisis-events
+      x-api-id: API-49
+      parameters:
+      - name: status
+        in: query
+        required: false
+        description: 0待接 1处理中 2已闭环 3误报
+        schema:
+          type: integer
+          format: int32
+      - name: page_num
+        in: query
+        required: false
+        description: 页码
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: page_size
+        in: query
+        required: false
+        description: 每页条数
+        schema:
+          type: integer
+          format: int32
+          default: 20
+          maximum: 100
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      list:
+                        type: array
+                        items:
+                          type: object
+                        description: 工单：id、level、summary、status、created_at、accepted_at
+                      total:
+                        type: integer
+                        format: int32
+                        description: 总数
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /api/v1/admin/crisis-events/{id}/handle:
+    post:
+      tags:
+      - 商家管理
+      summary: 处置危机工单
+      description: 受理置处理中并记录受理人；闭环需填写处置结论，30分钟未闭环升级告警。
+      operationId: post_admin_crisis-events_id_handle
+      x-api-id: API-50
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: 工单标识
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      status:
+                        type: integer
+                        format: int32
+                        description: 新状态
+                      accepted_at:
+                        type: string
+                        format: date-time
+                        example: '2026-11-27T12:00:00+08:00'
+                        description: 受理时间
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                action:
+                  type: string
+                  description: ACCEPT 或 CLOSE 或 FALSE_ALARM
+                note:
+                  type: string
+                  description: 处置结论，闭环必填
+              required:
+              - action
+  /api/v1/admin/stats/overview:
+    get:
+      tags:
+      - 商家管理
+      summary: 经营概览
+      description: 工作台顶部四张指标卡与营业趋势曲线数据，按门店与日期聚合。
+      operationId: get_admin_stats_overview
+      x-api-id: API-51
+      parameters:
+      - name: shop_id
+        in: query
+        required: false
+        description: 门店标识
+        schema:
+          type: integer
+          format: int64
+      - name: date
+        in: query
+        required: false
+        description: 默认今天，格式 yyyy-MM-dd
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 统一响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      order_count:
+                        type: integer
+                        format: int32
+                        description: 今日订单
+                      pending_count:
+                        type: integer
+                        format: int32
+                        description: 待处理
+                      revenue:
+                        type: string
+                        description: 今日营收，元
+                      pending_comment:
+                        type: integer
+                        format: int32
+                        description: 待审评价
+                      trend:
+                        type: array
+                        items:
+                          type: object
+                        description: 24小时营业额与订单量序列
+        '400':
+          description: 业务或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+#（注：内容由AI生成）

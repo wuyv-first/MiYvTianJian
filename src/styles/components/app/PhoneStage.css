@@ -1,0 +1,18 @@
+.phone-root {
+  width: 100%;
+  min-height: 100dvh;
+  background: #fcf2e6;
+  overflow-x: hidden;
+}
+.phone-wrap {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+.phone-stage {
+  width: 1152px;
+  transform-origin: top left;
+  position: relative;
+  font-family: 'Noto Serif SC', serif;
+  color: #6b4436;
+}

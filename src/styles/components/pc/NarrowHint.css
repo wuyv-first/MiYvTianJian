@@ -1,0 +1,18 @@
+.hint {
+  text-align: center;
+  padding: 24px;
+}
+
+.hint-title {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 30px;
+  color: #b0453a;
+  margin: 0 0 10px;
+}
+
+.hint-text {
+  font-size: 13px;
+  line-height: 1.9;
+  color: #8a5a48;
+  margin: 0;
+}

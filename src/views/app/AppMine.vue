@@ -1,0 +1,177 @@
+<template>
+  <div class="mp">
+    <div class="mp-bg"></div>
+
+    <div class="mp-card">
+      <div class="mp-card-tape"></div>
+      <div class="mp-gear" @click="toggleTheme"><van-icon name="setting-o" /></div>
+      <div class="mp-avatar-wrap">
+        <img class="mp-avatar" :src="deerAvatar" alt="" />
+      </div>
+      <div class="mp-name m-hand">{{ user?.nickname || "蜜友" }}</div>
+      <div class="mp-tag">陪你喝过的第 <b>{{ stats.cups }}</b> 杯 <span class="mp-tag-heart">♥</span></div>
+      <div class="mp-stats">
+        <div class="mp-stat" @click="go('/orders?tab=COMPLETED')"><div class="mp-stat-n m-num">{{ stats.cups }}</div><div class="mp-stat-l">杯饮过</div></div>
+        <div class="mp-stat" @click="go('/reviews')"><div class="mp-stat-n m-num">{{ stats.comments }}</div><div class="mp-stat-l">条蜜语</div></div>
+        <div class="mp-stat" @click="go('/coupons')"><div class="mp-stat-n m-num">{{ stats.coupons }}</div><div class="mp-stat-l">张券</div></div>
+        <div class="mp-stat" @click="go('/orders?tab=PENDING_COMMENT')"><div class="mp-stat-n m-num">{{ stats.pendingComments }}</div><div class="mp-stat-l">待评价</div></div>
+      </div>
+      <img class="mp-branch" :src="branch" alt="" />
+    </div>
+
+    <div class="mp-menu">
+      <div class="mp-menu-row">
+        <div class="mp-menu-item" @click="go('/orders')">
+          <span class="mp-ic i1">🥤</span><span>我的订单</span>
+        </div>
+        <div class="mp-menu-item" @click="go('/cart')">
+          <span class="mp-ic i2">🛒</span><span>购物车</span>
+        </div>
+      </div>
+      <div class="mp-menu-row">
+        <div class="mp-menu-item" @click="go('/coupons')">
+          <span class="mp-ic i2">🎟</span><span>优惠券</span>
+        </div>
+        <div class="mp-menu-item" @click="go('/address')">
+          <span class="mp-ic i3">📍</span><span>收货地址</span>
+        </div>
+      </div>
+      <div class="mp-menu-row">
+        <div class="mp-menu-item" @click="go('/reviews')">
+          <span class="mp-ic i4">📝</span><span>我的评价</span>
+        </div>
+        <div class="mp-menu-item" @click="go('/emotion')">
+          <span class="mp-ic i5">📅</span><span>情绪日历</span>
+        </div>
+      </div>
+      <div class="mp-menu-row">
+        <div class="mp-menu-item" @click="go('/service')">
+          <span class="mp-ic i6">🎧</span><span>联系管理员</span>
+        </div>
+        <div class="mp-menu-item" @click="go('/products')">
+          <span class="mp-ic i1">🧋</span><span>去挑一杯</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mp-mood">
+      <div class="mp-mood-head">
+        <span class="m-hand">本月情绪小结</span>
+        <span class="mp-mood-more" @click="go('/emotion')">查看更多 <van-icon name="arrow" /></span>
+      </div>
+      <div class="mp-mood-txt m-hand">偏甜的一个月 <span class="mp-pink">♥</span></div>
+      <svg class="mp-chart" viewBox="0 0 940 200" preserveAspectRatio="none">
+        <path d="M20 150 C 140 150, 180 90, 300 95 S 430 60, 520 52 S 660 34, 780 26"
+              fill="none" stroke="#d97a72" stroke-width="4" stroke-linecap="round" />
+        <circle cx="70" cy="146" r="9" fill="#f0a58f" />
+        <circle cx="330" cy="88" r="9" fill="#f0a58f" />
+        <circle cx="560" cy="48" r="9" fill="#e8917f" />
+      </svg>
+      <div class="mp-mood-lb l1">☺ 开心</div>
+      <div class="mp-mood-lb l2">🌿 治愈</div>
+      <div class="mp-mood-lb l3">甜蜜 <span class="mp-pink">♥</span></div>
+      <img class="mp-deer-sm" :src="deerSm" alt="" />
+      <div class="mp-mood-note m-hand">生活很甜<br />你也是 <span class="mp-pink">♥</span></div>
+    </div>
+
+    <div class="mp-banner">
+      <div class="mp-banner-txt m-hand">生活很甜，<br />你也是</div>
+      <img class="mp-cup" :src="cup" alt="" />
+      <div class="mp-banner-side m-hand">一口甜蜜，<br />收藏每一个温柔的日常 <span class="mp-pink">♥</span></div>
+      <div class="mp-banner-tape"></div>
+    </div>
+
+    <div class="mp-logout" @click="doLogout">
+      <span class="mp-logout-ic">⏻</span>
+      <span class="mp-logout-t">退出登录</span>
+    </div>
+
+    <div class="mp-homebar"></div>
+
+    <nav class="mp-tabbar">
+      <div class="mp-tab" @click="go('/home')">
+        <van-icon name="wap-home-o" /><span>首页</span>
+      </div>
+      <div class="mp-tab" @click="go('/chat')">
+        <van-icon name="chat-o" /><span>蜜语</span>
+      </div>
+      <div class="mp-tab" @click="go('/products')">
+        <van-icon name="shop-o" /><span>商品</span>
+      </div>
+      <div class="mp-tab" @click="go('/orders')">
+        <van-icon name="orders-o" /><span>订单</span>
+      </div>
+      <div class="mp-tab on">
+        <van-icon name="user-o" /><span>我的</span>
+      </div>
+    </nav>
+  </div>
+</template>
+
+<script setup>
+import { onMounted, ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { showConfirmDialog, showSuccessToast, showToast } from 'vant'
+
+import { useTheme } from '@/composables/useTheme'
+import { logout, getMe, getUserStats } from '@/api/auth'
+import { clearSession, getToken } from '@/api/http'
+
+import deerAvatar from '@/assets/deco/mine-deer.png'
+import deerSm from '@/assets/deco/mine-deer-sm.png'
+import cup from '@/assets/deco/mine-cup.png'
+import branch from '@/assets/deco/mine-branch.png'
+
+const router = useRouter()
+const { theme, setTheme } = useTheme()
+const user = ref(null)
+const stats = ref({ cups: 0, comments: 0, coupons: 0, pendingComments: 0 })
+
+onMounted(async () => {
+  if (!getToken()) return
+  try {
+    user.value = await getMe()
+  } catch (err) {
+    if (err?.code === 40101) {
+      clearSession()
+      router.push('/login')
+    }
+  }
+  try {
+    const s = await getUserStats()
+    stats.value = {
+      cups: Number(s?.cups ?? 0),
+      comments: Number(s?.comments ?? 0),
+      coupons: Number(s?.coupons ?? 0),
+      pendingComments: Number(s?.pending_comments ?? s?.pendingComments ?? 0),
+    }
+  } catch {
+    stats.value = { cups: 0, comments: 0, coupons: 0, pendingComments: 0 }
+  }
+})
+
+function go(path) { router.push(path) }
+function toggleTheme() {
+  setTheme(theme.value === 'day' ? 'night' : 'day')
+  showToast(theme.value === 'day' ? '已切换到白天' : '已切换到夜间')
+}
+
+async function doLogout() {
+  try {
+    await showConfirmDialog({
+      title: '提示',
+      message: '确定要退出登录吗？',
+      confirmButtonText: '退出',
+      cancelButtonText: '取消',
+    })
+  } catch {
+    return
+  }
+  try { await logout() } catch { clearSession() }
+  localStorage.removeItem('miyu_nickname')
+  showSuccessToast('已退出登录')
+  setTimeout(() => router.replace('/login'), 600)
+}
+</script>
+
+<style scoped src="../../styles/views/app/AppMine.css"></style>

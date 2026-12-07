@@ -1,0 +1,107 @@
+.ec {
+  position: relative;
+  width: 1152px;
+  height: 2047px;
+  overflow: hidden;
+  background-color: #fbf1e4;
+  --ec-sweet: #fbd9d4;
+  --ec-happy: #fbe7c4;
+  --ec-calm: #dfeede;
+  --ec-low: #e3e0f0;
+  background-image: url('@/assets/deco/paper-phone.png');
+  background-size: 1152px 2047px;
+  background-repeat: no-repeat;
+  font-family: 'Noto Serif SC', serif;
+  color: #6b4436;
+  user-select: none;
+}
+.ec-bg {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(40% 12% at 90% 6%, rgba(250, 226, 208, 0.6) 0%, rgba(250,226,208,0) 72%),
+    radial-gradient(34% 12% at 4% 48%, rgba(252, 236, 220, 0.55) 0%, rgba(252,236,220,0) 74%);
+}
+
+.ec-head { position: absolute; left: 56px; top: 128px; display: flex; align-items: center; gap: 26px; }
+.ec-back {
+  width: 92px; height: 92px; border-radius: 50%; background: #fdf8f1; color: #5c3a2b;
+  display: flex; align-items: center; justify-content: center; font-size: 42px; cursor: pointer;
+  box-shadow: 0 6px 14px rgba(150, 100, 60, 0.14);
+}
+.ec-title { font-size: 76px; line-height: 1; color: #8a3f22; }
+.ec-daytag {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 62px; padding: 0 24px; border-radius: 10px;
+  background: #f7ddc9; color: #8a4527; font-size: 30px;
+}
+.ec-daytag i { font-style: normal; color: #e2746a; }
+.ec-sakura {
+  position: absolute; right: -16px; top: 128px; width: 230px; height: 230px;
+  object-fit: contain; opacity: 0.85; pointer-events: none; z-index: 0;
+}
+
+.ec-month {
+  position: absolute; left: 48px; top: 290px; width: 1056px; z-index: 2;
+  display: flex; align-items: center; justify-content: center; gap: 40px;
+}
+.ec-arrow {
+  width: 76px; height: 76px; border-radius: 50%; background: #fdf8f1;
+  border: 2px solid #ecdcc9; color: #8a4527; font-size: 44px; line-height: 1;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  padding-bottom: 6px; box-sizing: border-box;
+}
+.ec-month-txt { font-size: 48px; color: #8a3f22; }
+
+.ec-week {
+  position: absolute; left: 48px; top: 400px; width: 1056px;
+  display: grid; grid-template-columns: repeat(7, 1fr);
+  font-size: 28px; color: #9a7059; text-align: center;
+}
+
+.ec-grid {
+  position: absolute; left: 48px; top: 458px; width: 1056px;
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px;
+}
+.ec-cell {
+  height: 118px; border-radius: 18px; background: #fdf8f1;
+  border: 2px solid #f0e3d5; box-sizing: border-box;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 6px; font-size: 28px; color: #8a5a42;
+}
+.ec-cell.empty { background: transparent; border-color: transparent; }
+.ec-cell.today { border-color: #d9665a; box-shadow: 0 0 0 3px rgba(217, 102, 90, 0.16); }
+.ec-cell.on { color: #6b4436; cursor: pointer; }
+.ec-mood { font-size: 32px; }
+
+.ec-legend {
+  position: absolute; left: 48px; top: 1180px; width: 1056px;
+  display: flex; gap: 36px;
+}
+.ec-lg { display: inline-flex; align-items: center; gap: 12px; font-size: 28px; color: #9a7059; }
+.ec-lg i {
+  width: 44px; height: 44px; border-radius: 12px; font-style: normal;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 24px;
+}
+
+.ec-sum {
+  position: absolute; left: 48px; top: 1280px; width: 1056px; height: 300px;
+  border-radius: 28px; background: #fdf8f1; border: 2px solid #ecdcc9;
+  box-shadow: 0 10px 24px rgba(150, 100, 60, 0.1);
+}
+.ec-sum-head {
+  position: absolute; left: 40px; right: 40px; top: 34px;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 44px; color: #7a3f27;
+}
+.ec-sum-tag { font-size: 30px; color: #a2472e; }
+.ec-sum-tag i { font-style: normal; color: #e2746a; }
+.ec-sum-txt {
+  position: absolute; left: 40px; right: 40px; top: 118px;
+  font-size: 32px; line-height: 1.7; color: #7a4630;
+}
+.ec-sum-txt b { color: #b0382c; }
+
+.ec-homebar {
+  position: absolute; left: 50%; bottom: 26px; width: 200px; height: 10px;
+  margin-left: -100px; border-radius: 999px; background: #c9a892;
+}

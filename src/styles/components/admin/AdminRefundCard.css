@@ -1,0 +1,51 @@
+.refund-card {
+  background: #fffaf4;
+  border: 1px solid #f4e8dc;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 4px 14px rgba(150, 105, 70, 0.06);
+}
+
+.card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.card-title { font-size: 16px; font-weight: 700; color: #3a2418; }
+.card-title b { color: #c9553f; font-size: 15px; margin-left: 4px; }
+.card-more { font-size: 12px; color: #a08a76; cursor: pointer; }
+
+.refund-body { display: flex; flex-direction: column; gap: 10px; }
+.refund-item {
+  display: flex; gap: 12px; padding: 10px;
+  border-radius: 12px; background: #fdf7f0;
+  border: 1px solid #f4e8dc;
+}
+.ri-thumb {
+  width: 52px; height: 52px; flex: none;
+  border-radius: 10px;
+  background-size: cover; background-position: center;
+}
+.ri-mid { flex: 1; min-width: 0; }
+.ri-name { font-size: 13px; font-weight: 600; color: #3a2418; }
+.ri-no { font-size: 10px; color: #b39b86; margin-top: 2px; }
+.ri-reason { font-size: 10px; color: #9a7256; margin-top: 4px; }
+.ri-right { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 8px; }
+.ri-amt { font-size: 15px; font-weight: 700; color: #c9553f; }
+.ri-btns { display: flex; gap: 6px; }
+.ri-ghost {
+  font-size: 11px; color: #8a6a4f; cursor: pointer;
+  padding: 3px 10px; border-radius: 9px;
+  background: #f7ece0;
+}
+.ri-solid {
+  font-size: 11px; color: #fff; cursor: pointer;
+  padding: 3px 10px; border-radius: 9px;
+  background: #c9553f;
+}
+.ri-solid.disabled {
+  background: #d9c7b8; color: #fbf3ea; cursor: not-allowed;
+}
+.refund-tip {
+  display: flex; align-items: center; gap: 8px;
+  margin-top: 12px; padding: 10px 14px;
+  border-radius: 10px; background: #fdf0e2;
+  font-size: 12px; color: #9a7256; cursor: pointer;
+}
+.tip-more { margin-left: auto; color: #c0975c; }

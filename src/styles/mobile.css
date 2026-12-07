@@ -1,0 +1,85 @@
+.m-page {
+  position: relative;
+  min-height: 100dvh;
+  font-family: var(--font-body);
+  color: var(--m-ink);
+  background-color: var(--m-cream);
+  background-image: url('@/assets/deco/paper-phone.png');
+  background-size: cover;
+  background-position: top center;
+  background-repeat: no-repeat;
+  font-size: calc(100vw / 576);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.m-hand {
+  font-family: var(--font-hand);
+  letter-spacing: 0.02em;
+}
+
+.m-card {
+  background: var(--m-card);
+  border: 1px solid var(--m-line);
+  border-radius: 18rem;
+  box-shadow: 0 8rem 24rem rgba(150, 100, 60, 0.1);
+}
+
+.m-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6rem;
+  height: 46rem;
+  padding: 0 20rem;
+  border-radius: 999rem;
+  border: 1px solid var(--m-line);
+  background: var(--m-card);
+  color: var(--m-ink-soft);
+  font-size: 20rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.m-chip.on {
+  background: linear-gradient(135deg, #b3593a, #8a4a2c);
+  border-color: transparent;
+  color: #fff8ef;
+}
+
+.m-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rem;
+  height: 52rem;
+  padding: 0 28rem;
+  border-radius: 999rem;
+  border: none;
+  font-size: 21rem;
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+.m-btn-red {
+  background: linear-gradient(135deg, #d9665a, #b8422f);
+  color: #fff;
+  box-shadow: 0 6rem 14rem rgba(184, 66, 47, 0.28);
+}
+
+.m-btn-ghost {
+  background: var(--m-card);
+  border: 1px solid var(--m-line);
+  color: var(--m-brown);
+}
+
+.m-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+}
+
+.m-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-variant-numeric: lining-nums;
+  color: var(--m-red);
+}

@@ -1,0 +1,35 @@
+.adm-top {
+  height: 64px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 26px;
+  background: #fffaf4;
+  border-bottom: 1px solid #f2e5d8;
+}
+
+.adm-search {
+  display: flex; align-items: center; gap: 8px;
+  width: 340px; height: 36px; padding: 0 14px;
+  border-radius: 18px; background: #f7ece0;
+  color: #a08a76;
+}
+.adm-search input {
+  flex: 1; border: 0; background: transparent;
+  font-family: inherit; font-size: 13px; color: #3a2418;
+  outline: none;
+}
+.adm-search input::placeholder { color: #c0a893; }
+
+.adm-top-right { display: flex; align-items: center; gap: 22px; }
+.bell-badge :deep(.el-badge__content) { background: #c9553f; border: none; }
+.bell { font-size: 20px; color: #6f3a20; cursor: pointer; }
+.adm-user { display: flex; align-items: center; gap: 9px; font-size: 13px; color: #4a2f20; cursor: pointer; }
+.adm-avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: linear-gradient(135deg, #e0697a, #c9553f);
+  color: #fff; font-size: 13px;
+  display: flex; align-items: center; justify-content: center;
+}
+.caret { font-size: 12px; color: #a08a76; }

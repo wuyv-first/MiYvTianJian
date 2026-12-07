@@ -1,0 +1,32 @@
+.pick {
+  position: absolute;
+  left: 401px;
+  top: 248px;
+  height: 40px;
+}
+
+.pick-title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 700;
+  color: #6b4436;
+  letter-spacing: 1px;
+}
+
+.pick-heart {
+  position: absolute;
+  left: 82px;
+  top: 6px;
+  width: 11px;
+  height: 11px;
+  color: #c9544a;
+}
+
+.pick-en {
+  margin: 0;
+  font-size: 7.5px;
+  line-height: 10px;
+  letter-spacing: 2px;
+  color: #b79c88;
+}

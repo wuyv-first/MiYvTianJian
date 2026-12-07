@@ -1,0 +1,32 @@
+.filters {
+  position: absolute;
+  left: 722px;
+  top: 256px;
+  width: 302px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter {
+  min-width: 40px;
+  height: 24px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 10.5px;
+  line-height: 24px;
+  text-align: center;
+  white-space: nowrap;
+  background: #f5e6d6;
+  color: #8a5a48;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.filter.on {
+  background: #c64c3c;
+  color: #fff7ef;
+  box-shadow: 0 1px 3px rgba(160, 60, 45, 0.2);
+}

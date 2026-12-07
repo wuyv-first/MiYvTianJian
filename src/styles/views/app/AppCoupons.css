@@ -1,0 +1,102 @@
+.cp {
+  position: relative;
+  width: 1152px;
+  height: 2047px;
+  overflow: hidden;
+  background-color: #fbf1e4;
+  background-image: url('@/assets/deco/paper-phone.png');
+  background-size: 1152px 2047px;
+  background-repeat: no-repeat;
+  font-family: 'Noto Serif SC', serif;
+  color: #6b4436;
+  user-select: none;
+}
+.cp-bg {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(40% 12% at 88% 6%, rgba(250, 226, 208, 0.62) 0%, rgba(250,226,208,0) 72%),
+    radial-gradient(34% 12% at 6% 56%, rgba(252, 236, 220, 0.55) 0%, rgba(252,236,220,0) 74%);
+}
+
+.cp-head { position: absolute; left: 56px; top: 128px; display: flex; align-items: center; gap: 26px; }
+.cp-back {
+  width: 92px; height: 92px; border-radius: 50%; background: #fdf8f1; color: #5c3a2b;
+  display: flex; align-items: center; justify-content: center; font-size: 42px; cursor: pointer;
+  box-shadow: 0 6px 14px rgba(150, 100, 60, 0.14);
+}
+.cp-title { font-size: 82px; line-height: 1; color: #8a3f22; }
+.cp-daytag {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 62px; padding: 0 24px; border-radius: 10px;
+  background: #fbe4d2; border: 2px solid #eed4bf;
+  font-size: 34px; color: #a2472e; transform: rotate(-4deg);
+}
+.cp-daytag i { font-style: normal; font-size: 24px; color: #d1785f; }
+.cp-peach { position: absolute; right: 24px; top: 118px; width: 185px; height: 195px; object-fit: contain; }
+
+.cp-tabs {
+  position: absolute; left: 56px; top: 300px; display: flex; gap: 54px; align-items: flex-end;
+  font-size: 42px; color: #9a7059;
+}
+.cp-tab { cursor: pointer; padding-bottom: 10px; position: relative; }
+.cp-tab.on { color: #b0382c; font-weight: 600; }
+.cp-tab.on::after {
+  content: ''; position: absolute; left: 50%; bottom: 0; width: 68px; height: 12px;
+  margin-left: -34px; border-radius: 50%; background: #e4a08a; opacity: 0.75;
+}
+
+.cp-card {
+  position: absolute; left: 56px; width: 1040px; height: 262px;
+  background: #fdfaf4; border-radius: 26px;
+  box-shadow: 0 10px 24px rgba(160, 116, 78, 0.13);
+  display: flex; align-items: center;
+  border: 2px solid #f2e3cf;
+}
+.cp-card.off { opacity: 0.55; }
+.cp-left {
+  width: 268px; height: 100%; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 6px;
+  background: linear-gradient(160deg, #fde2d6, #fbd3c3);
+  border-radius: 24px 0 0 24px;
+}
+.cp-amt { font-size: 96px; line-height: 1; color: #b0382c; }
+.cp-amt i { font-size: 44px; font-style: normal; margin-right: 4px; }
+.cp-min { font-size: 26px; color: #9a7059; }
+.cp-notch {
+  position: absolute; left: 252px; width: 32px; height: 32px; border-radius: 50%;
+  background: #fbf1e4;
+}
+.cp-notch.top { top: -16px; }
+.cp-notch.bot { bottom: -16px; }
+.cp-dash {
+  position: absolute; left: 267px; top: 24px; bottom: 24px; width: 2px;
+  background-image: linear-gradient(#e2cdb8 0 10px, transparent 10px 20px);
+  background-size: 2px 20px;
+}
+.cp-mid { flex: 1; padding: 0 40px; }
+.cp-name { font-size: 48px; color: #4b2f22; line-height: 1.2; }
+.cp-exp { margin-top: 16px; font-size: 26px; color: #9a7059; }
+.cp-tagline { margin-top: 10px; font-size: 24px; color: #bda08c; }
+.cp-right { width: 200px; display: flex; align-items: center; justify-content: center; }
+.cp-get {
+  width: 152px; height: 78px; border-radius: 999px;
+  background: linear-gradient(135deg, #d9665a, #b8422f); color: #fff6ec;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 32px; cursor: pointer;
+  box-shadow: 0 8px 16px rgba(184, 66, 47, 0.24);
+}
+.cp-get.done {
+  background: #fdfaf4; border: 2px solid #e0cbb6; color: #8a5a42; box-shadow: none;
+}
+
+.cp-tip {
+  position: absolute; left: 0; top: 1340px; width: 1152px;
+  display: flex; align-items: center; justify-content: center; gap: 18px;
+  font-size: 32px; color: #8a6a56;
+}
+.cp-post { width: 96px; height: 96px; object-fit: contain; }
+
+.cp-homebar {
+  position: absolute; left: 50%; bottom: 26px; width: 200px; height: 10px;
+  margin-left: -100px; border-radius: 999px; background: #c9a892;
+}

@@ -1,0 +1,190 @@
+.hp {
+  position: relative;
+  width: 1152px;
+  height: 2047px;
+  overflow: hidden;
+  background-color: #fbf1e4;
+  background-image: url('@/assets/deco/paper-phone.png');
+  background-size: 1152px 2047px;
+  background-repeat: no-repeat;
+  font-family: 'Noto Serif SC', serif;
+  color: #6b4436;
+  user-select: none;
+}
+.hp-bg {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(46% 20% at 82% 12%, rgba(250, 224, 206, 0.7) 0%, rgba(250,224,206,0) 72%),
+    radial-gradient(40% 12% at 8% 30%, rgba(252, 236, 220, 0.6) 0%, rgba(252,236,220,0) 74%);
+}
+
+/* ---------- header ---------- */
+.hp-logo { position: absolute; left: 53px; top: 124px; width: 143px; height: 126px; object-fit: contain; }
+.hp-brand { position: absolute; left: 179px; top: 124px; font-size: 89px; line-height: 1; color: #7a3f27; }
+.hp-brand-sub { position: absolute; left: 205px; top: 199px; font-size: 31px; color: #9a7059; letter-spacing: -0.11em; }
+.hp-tool {
+  position: absolute; width: 100px; height: 100px; border-radius: 50%;
+  background: #fdf8f1; border: 2px solid #e7d6c4;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 44px; color: #7a4a32;
+  box-shadow: 0 6px 14px rgba(150, 100, 60, 0.1);
+}
+.hp-tool.t1 { left: 848px; top: 124px; }
+.hp-tool.t2 { left: 984px; top: 124px; }
+
+/* ---------- hero ---------- */
+.hp-title { position: absolute; left: 53px; top: 290px; font-size: 128px; line-height: 1; color: #7d3f26; }
+.hp-title-l2 { margin-top: 9px; margin-left: -6px; font-size: 112px; }
+.hp-title-sub { position: absolute; left: 110px; top: 530px; font-size: 38px; color: #8a5a42; }
+.hp-heart { color: #d1785f; }
+.hp-squiggle {
+  position: absolute; left: 88px; top: 570px; width: 420px; height: 22px;
+  border-bottom: 3px solid rgba(200, 140, 110, 0.35);
+  border-radius: 0 0 50% 50%;
+}
+.hp-hero-art { position: absolute; left: 598px; top: 248px; width: 552px; height: 452px; object-fit: contain; }
+
+/* ---------- chips ---------- */
+.hp-chip {
+  position: absolute; display: inline-flex; align-items: center; justify-content: center; gap: 14px;
+  height: 90px; border-radius: 999px;
+  background: #fdf8f1; border: 2px solid #e8d7c5;
+  font-family: 'Noto Serif SC', serif; font-size: 44px; color: #7a4a32;
+  cursor: pointer; white-space: nowrap; padding: 0;
+  box-shadow: 0 6px 14px rgba(150, 100, 60, 0.08);
+}
+.hp-chip :deep(.van-icon) { font-size: 38px; color: #a8705a; }
+.hp-chip.on {
+  background: linear-gradient(135deg, #a9542f, #8a4527);
+  border-color: transparent; color: #fdf3e7;
+}
+.hp-chip.on :deep(.van-icon) { color: #fdf3e7; }
+.hp-chip.c0 { left: 57px;  top: 677px; width: 277px; height: 94px; }
+.hp-chip.c1 { left: 366px; top: 676px; width: 261px; height: 88px; }
+.hp-chip.c2 { left: 651px; top: 676px; width: 260px; height: 88px; }
+.hp-chip.c3 { left: 55px;  top: 786px; width: 256px; height: 88px; }
+.hp-chip.c4 { left: 334px; top: 786px; width: 252px; height: 88px; }
+.hp-chip.c5 { left: 609px; top: 786px; width: 252px; height: 88px; }
+
+.hp-note {
+  position: absolute; left: 838px; top: 786px;
+  width: 258px; height: 168px;
+  background: #f4dccd; border-radius: 3px; transform: rotate(-5deg);
+  box-shadow: 0 10px 22px rgba(150, 100, 60, 0.12);
+  display: flex; align-items: center; justify-content: center;
+}
+.hp-note::before {
+  content: ''; position: absolute; left: -34px; top: -22px;
+  width: 104px; height: 30px; background: rgba(214, 180, 150, 0.5);
+  transform: rotate(-16deg);
+}
+.hp-note-txt { font-size: 44px; line-height: 1.3; color: #a2472e; text-align: center; }
+
+/* ---------- section title ---------- */
+.hp-sec-title {
+  position: absolute; left: 56px; top: 908px; display: flex; align-items: center; gap: 16px;
+  font-size: 62px; color: #8a4527;
+}
+.hp-sec-leaf { font-size: 46px; color: #a8705a; display: inline-flex; }
+.hp-sec-squiggle {
+  width: 300px; height: 16px; margin-left: 10px;
+  border-top: 3px solid rgba(200, 140, 110, 0.38); border-radius: 50% 50% 0 0;
+}
+.hp-sec-title.hot { top: 1392px; left: 56px; width: 1040px; gap: 14px; }
+.hp-heart-sm { color: #d1785f; font-size: 34px; }
+.hp-hot-more { position: absolute; right: 0; top: 14px; font-size: 30px; color: #9a7059; font-family: 'Noto Serif SC', serif; }
+
+/* ---------- recommend ---------- */
+.hp-rec-card {
+  position: absolute; left: 51px; top: 980px;
+  width: 1038px; height: 376px;
+  background: #fdf8f1; border: 2px solid #ecdcc9; border-radius: 34px;
+  box-shadow: 0 12px 28px rgba(150, 100, 60, 0.1);
+  cursor: pointer;
+}
+.hp-rec-photo {
+  position: absolute; left: 16px; top: 43px;
+  width: 384px; height: 313px; border-radius: 26px; overflow: hidden;
+}
+.hp-rec-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hp-rec-name { position: absolute; left: 436px; top: 60px; font-size: 48px; font-weight: 600; color: #4b2f22; }
+.hp-rec-peach { font-size: 32px; }
+.hp-rec-desc { position: absolute; left: 437px; top: 132px; font-size: 30px; color: #9a7059; letter-spacing: -0.03em; }
+.hp-rec-line { position: absolute; left: 437px; top: 186px; font-size: 34px; color: #b0573a; }
+.hp-rec-price { position: absolute; left: 437px; top: 270px; font-size: 72px; line-height: 1; }
+.hp-rec-price i { font-size: 36px; font-style: normal; margin-right: 4px; }
+.hp-rec-btn {
+  position: absolute; right: 33px; top: 265px;
+  width: 212px; height: 75px; border: none; border-radius: 999px;
+  background: linear-gradient(135deg, #c94a38, #a83b28);
+  color: #fff6ec; font-size: 34px; font-family: 'Noto Serif SC', serif;
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  cursor: pointer; box-shadow: 0 8px 16px rgba(168, 59, 40, 0.25);
+}
+.hp-btn-heart { color: #ffd9cf; font-size: 28px; }
+.hp-rec-tape {
+  position: absolute; right: 186px; top: -18px; width: 140px; height: 36px;
+  background: rgba(226, 196, 168, 0.5); transform: rotate(-6deg);
+}
+.hp-rec-note {
+  position: absolute; left: 856px; top: 1030px;
+  width: 244px; height: 156px;
+  background: #f4dccd; border-radius: 3px; transform: rotate(5deg);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 42px; line-height: 1.3; color: #a2472e; text-align: center;
+  box-shadow: 0 10px 22px rgba(150, 100, 60, 0.1);
+}
+.hp-rec-sakura { position: absolute; left: 1040px; top: 986px; width: 110px; height: 110px; object-fit: contain; }
+
+/* ---------- hot ---------- */
+.hp-hot-card {
+  position: absolute; top: 1472px; width: 518px; height: 241px;
+  background: #fdf8f1; border: 2px solid #ecdcc9; border-radius: 30px;
+  box-shadow: 0 10px 22px rgba(150, 100, 60, 0.09); cursor: pointer;
+}
+.hp-hot-card.left { left: 44px; }
+.hp-hot-card.right { left: 574px; }
+.hp-hot-photo {
+  position: absolute; left: 14px; top: 14px;
+  width: 214px; height: 210px; border-radius: 22px; overflow: hidden;
+}
+.hp-hot-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hp-hot-name { position: absolute; left: 256px; top: 35px; font-size: 40px; line-height: 1.1; font-weight: 600; color: #4b2f22; }
+.hp-hot-desc { position: absolute; left: 259px; top: 89px; font-size: 25px; line-height: 1.2; color: #9a7059; }
+.hp-hot-price { position: absolute; left: 265px; top: 154px; font-size: 56px; line-height: 1; }
+.hp-hot-price i { font-size: 32px; font-style: normal; margin-right: 4px; }
+.hp-hot-btn {
+  position: absolute; right: 8px; top: 156px;
+  width: 128px; height: 59px; border-radius: 999px;
+  background: linear-gradient(135deg, #c94a38, #a83b28);
+  color: #fff6ec; font-size: 28px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.hp-hot-sakura {
+  position: absolute; left: 446px; top: -24px; width: 114px; height: 92px; object-fit: contain;
+}
+.hp-hot-heart {
+  position: absolute; left: 462px; top: -4px; width: 88px; height: 72px; object-fit: contain;
+}
+
+/* ---------- foot deco ---------- */
+.hp-rabbit { position: absolute; left: 18px; top: 1740px; width: 210px; height: 154px; object-fit: contain; }
+.hp-foot-sakura { position: absolute; left: 222px; top: 1803px; width: 152px; height: 91px; object-fit: contain; }
+.hp-foot-heart { position: absolute; left: 625px; top: 1779px; width: 34px; height: 34px; object-fit: contain; }
+.hp-foot-note { position: absolute; left: 658px; top: 1730px; width: 278px; height: 164px; object-fit: contain; }
+.hp-bear { position: absolute; left: 936px; top: 1786px; width: 216px; height: 108px; object-fit: contain; }
+
+/* ---------- tabbar ---------- */
+.hp-tabbar {
+  position: absolute; left: 0; bottom: 0; width: 1152px; height: 154px;
+  background: #fdf8f1; border-top-left-radius: 34px; border-top-right-radius: 34px;
+  display: flex; align-items: center;
+  box-shadow: 0 -8px 22px rgba(150, 100, 60, 0.08);
+}
+.hp-tab {
+  flex: 1; height: 100%; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 10px;
+  font-size: 28px; color: #9a7f6c; cursor: pointer;
+}
+.hp-tab :deep(.van-icon) { font-size: 56px; }
+.hp-tab.on { color: #8a4527; }

@@ -1,0 +1,162 @@
+.topbar {
+  position: absolute;
+  left: 88px;
+  top: 31px;
+  width: 870px;
+  height: 51px;
+  border-radius: 26px;
+  background: #fdf7ef;
+  border: 1px solid #f3e3d2;
+  box-shadow: 0 4px 14px rgba(160, 110, 80, 0.09);
+  box-sizing: border-box;
+  transition: top 0.28s ease;
+}
+
+.topbar.lifted {
+  top: 15px;
+}
+
+.logo {
+  position: absolute;
+  left: 16px;
+  top: 3px;
+  width: 45px;
+  height: 45px;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.brand {
+  position: absolute;
+  left: 67px;
+  top: 9px;
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #6b4436;
+}
+
+.brand-en {
+  margin-top: 1px;
+  font-size: 7px;
+  line-height: 9px;
+  letter-spacing: 2.4px;
+  color: #b79c88;
+}
+
+.nav {
+  position: absolute;
+  left: 307px;
+  top: 16px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.nav-item {
+  position: relative;
+  font-size: 12.5px;
+  line-height: 18px;
+  color: #6b4436;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+
+.nav-item.on {
+  color: #b0453a;
+  font-weight: 600;
+}
+
+.nav-line {
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 100%;
+  height: 1.5px;
+  border-radius: 1px;
+  background: #c04a3b;
+}
+
+.user {
+  position: absolute;
+  left: 675px;
+  top: 15px;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #6b4436;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.user:hover {
+  color: #b0453a;
+}
+
+.user :deep(svg) {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.qr {
+  position: absolute;
+  left: 711px;
+  top: 15px;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #6b4436;
+  cursor: pointer;
+}
+
+.qr :deep(svg) {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.download {
+  position: absolute;
+  left: 751px;
+  top: 9px;
+  width: 102px;
+  height: 31px;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #c54b3a 0%, #b94234 100%);
+  color: #fff6ee;
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 0.4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(150, 60, 40, 0.22);
+  padding: 0;
+  transition: filter 0.15s ease;
+}
+
+.download:hover {
+  filter: brightness(1.06);
+}
+
+.ico-arrow {
+  width: 13px;
+  height: 13px;
+}

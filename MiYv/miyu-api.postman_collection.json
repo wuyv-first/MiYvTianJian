@@ -1,0 +1,2712 @@
+{
+  "info": {
+    "name": "蜜语甜间 V1.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.miyutianjian.com"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "couponId",
+      "value": ""
+    },
+    {
+      "key": "userCouponId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "认证与账号",
+      "item": [
+        {
+          "name": "发送短信验证码",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/sms-code",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "sms-code"
+              ],
+              "query": [
+                {
+                  "key": "phone",
+                  "value": "",
+                  "description": "手机号，11位",
+                  "disabled": true
+                },
+                {
+                  "key": "scene",
+                  "value": "",
+                  "description": "场景：LOGIN/REGISTER/BIND",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "按手机号下发6位验证码，同一手机号60秒内只允许一次，单日上限10次；发送前做异常IP与设备校验。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"\",\n  \"scene\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "手机号验证码登录",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ],
+              "query": [
+                {
+                  "key": "phone",
+                  "value": "",
+                  "description": "手机号",
+                  "disabled": true
+                },
+                {
+                  "key": "code",
+                  "value": "",
+                  "description": "验证码6位",
+                  "disabled": true
+                },
+                {
+                  "key": "source",
+                  "value": "",
+                  "description": "app 或 pc",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "校验验证码后按手机号查询用户，不存在则创建；签发访问令牌与刷新令牌，令牌声明写入登录渠道（app/pc），后续终端判定以此为准。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"\",\n  \"code\": \"\",\n  \"source\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "微信扫码登录",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/login/wechat",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login",
+                "wechat"
+              ],
+              "query": [
+                {
+                  "key": "ticket",
+                  "value": "",
+                  "description": "微信返回的临时凭证",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "PC端展示二维码，扫码后以临时凭证换取登录态；凭证一次性，5分钟过期，重复使用返回40003。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ticket\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "刷新访问令牌",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/refresh",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "refresh"
+              ],
+              "query": [
+                {
+                  "key": "refresh_token",
+                  "value": "",
+                  "description": "刷新令牌",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "刷新令牌换新访问令牌，旧访问令牌立即失效；刷新令牌轮换，旧刷新令牌进入黑名单。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh_token\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "退出登录",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "logout"
+              ]
+            },
+            "description": "当前令牌加入黑名单，支持远程下线；同账号其他端不受影响。"
+          },
+          "response": []
+        },
+        {
+          "name": "获取当前用户",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "me"
+              ]
+            },
+            "description": "返回脱敏手机号与个人设置，不返回密文与内部标识以外的敏感字段。"
+          },
+          "response": []
+        },
+        {
+          "name": "更新个人设置",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "me"
+              ],
+              "query": [
+                {
+                  "key": "nickname",
+                  "value": "",
+                  "description": "1至20字",
+                  "disabled": true
+                },
+                {
+                  "key": "avatar",
+                  "value": "",
+                  "description": "头像地址",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "仅允许修改昵称与头像；主题偏好属于本地设置，不入库。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nickname\": \"\",\n  \"avatar\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "首页与商品",
+      "item": [
+        {
+          "name": "首页聚合",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/home",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "home"
+              ],
+              "query": [
+                {
+                  "key": "emotion_tag",
+                  "value": "",
+                  "description": "六类心情标签之一，为空取默认推荐",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "一次返回品牌问候、双入口配置、今日推荐与心情标签字典，避免首屏多次往返；PC 与 APP 同源返回，差异由前端按终端裁剪。"
+          },
+          "response": []
+        },
+        {
+          "name": "商品分类列表",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "categories"
+              ]
+            },
+            "description": "返回启用中的分类，按排序值升序。"
+          },
+          "response": []
+        },
+        {
+          "name": "商品列表",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "category_id",
+                  "value": "",
+                  "description": "分类标识",
+                  "disabled": true
+                },
+                {
+                  "key": "emotion_tag",
+                  "value": "",
+                  "description": "心情标签",
+                  "disabled": true
+                },
+                {
+                  "key": "keyword",
+                  "value": "",
+                  "description": "商品名关键词，最长30字",
+                  "disabled": true
+                },
+                {
+                  "key": "page_num",
+                  "value": "",
+                  "description": "页码，默认1",
+                  "disabled": true
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "description": "每页条数，默认10，最大50",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "支持分类、心情标签、关键词与分页；分页参数统一为 page_num 与 page_size，page_size 最大50。"
+          },
+          "response": []
+        },
+        {
+          "name": "商品详情",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/products/{id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "products",
+                "{id}"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "商品标识（路径参数）",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "返回商品主体、治愈文案、结构化规格选项、评分与评价总数；规格选项为数组，每项含规格名与可选值列表，规格不影响价格。"
+          },
+          "response": []
+        },
+        {
+          "name": "按心情推荐",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/products/recommend",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "products",
+                "recommend"
+              ],
+              "query": [
+                {
+                  "key": "emotion_tag",
+                  "value": "",
+                  "description": "六类心情标签之一",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "按心情标签从对应商品池取一条主推与两条备选，命中缓存直接返回；无匹配时回落到热销款并标记 fallback。"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "智能陪伴",
+      "item": [
+        {
+          "name": "发送对话消息（流式）",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/chat",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "chat"
+              ],
+              "query": [
+                {
+                  "key": "session_id",
+                  "value": "",
+                  "description": "会话标识，新建传0，服务端创建后返回",
+                  "disabled": true
+                },
+                {
+                  "key": "content",
+                  "value": "",
+                  "description": "用户消息，1至500字",
+                  "disabled": true
+                },
+                {
+                  "key": "source",
+                  "value": "",
+                  "description": "app 或 pc",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "以 SSE 逐段返回文本，流结束事件返回完整消息、推荐商品与安全标记。请求必须携带 Idempotency-Key，重试不得产生重复消息。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"session_id\": \"\",\n  \"content\": \"\",\n  \"source\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "会话列表",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/sessions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "sessions"
+              ],
+              "query": [
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "上页返回的 next_cursor",
+                  "disabled": true
+                },
+                {
+                  "key": "size",
+                  "value": "",
+                  "description": "默认20，最大50",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "按最近活跃倒序返回，游标分页；标题由首条消息摘要生成。"
+          },
+          "response": []
+        },
+        {
+          "name": "会话消息",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/sessions/{id}/messages",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "sessions",
+                "{id}",
+                "messages"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "会话标识",
+                  "disabled": true
+                },
+                {
+                  "key": "after_seq",
+                  "value": "",
+                  "description": "只取该序号之后的消息",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "description": "默认50，最大200",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "按 seq 升序返回，仅本人可访问；seq 用于断线续传与去重。"
+          },
+          "response": []
+        },
+        {
+          "name": "删除会话",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/sessions/{id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "sessions",
+                "{id}"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "会话标识",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "物理删除会话及其消息，二次确认后调用；删除不可恢复。"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "评价",
+      "item": [
+        {
+          "name": "评价列表（按心情筛选）",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/comments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "comments"
+              ],
+              "query": [
+                {
+                  "key": "product_id",
+                  "value": "",
+                  "description": "商品标识",
+                  "disabled": true
+                },
+                {
+                  "key": "emotion_tag",
+                  "value": "",
+                  "description": "心情标签，空为全部",
+                  "disabled": true
+                },
+                {
+                  "key": "sort",
+                  "value": "",
+                  "description": "latest 或 hot，默认 latest",
+                  "disabled": true
+                },
+                {
+                  "key": "page_num",
+                  "value": "",
+                  "description": "默认1",
+                  "disabled": true
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "description": "默认10，最大50",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "按商品维度查询，支持心情标签与排序；不返回任何用户标识，匿名昵称由服务端生成。"
+          },
+          "response": []
+        },
+        {
+          "name": "发布评价",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/comments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "comments"
+              ],
+              "query": [
+                {
+                  "key": "order_item_id",
+                  "value": "",
+                  "description": "订单明细标识",
+                  "disabled": true
+                },
+                {
+                  "key": "star",
+                  "value": "",
+                  "description": "1至5",
+                  "disabled": true
+                },
+                {
+                  "key": "content",
+                  "value": "",
+                  "description": "1至200字，服务端严校验；库列 VARCHAR(1000) 仅为上限",
+                  "disabled": true
+                },
+                {
+                  "key": "emotion_tag",
+                  "value": "",
+                  "description": "六类心情标签之一",
+                  "disabled": true
+                },
+                {
+                  "key": "is_anonymous",
+                  "value": "",
+                  "description": "1匿名 0不匿名",
+                  "disabled": true
+                },
+                {
+                  "key": "images",
+                  "value": "",
+                  "description": "图片地址，最多6张，按顺序展示",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "必须为已完成订单的所属明细，一明细一评由唯一键 uk_order_item_del 兜底；文字与图片先过安全审核，命中风险返回42201；图片按数组顺序写入评价图片表，最多6张。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"order_item_id\": \"\",\n  \"star\": \"\",\n  \"content\": \"\",\n  \"emotion_tag\": \"\",\n  \"is_anonymous\": \"\",\n  \"images\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "点赞评价",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/comments/{id}/like",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "comments",
+                "{id}",
+                "like"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "评价标识",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "重复点赞幂等返回当前计数，不报错。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "取消点赞",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/comments/{id}/like",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "comments",
+                "{id}",
+                "like"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "评价标识",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "未点赞时幂等返回。"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "订单与支付",
+      "item": [
+        {
+          "name": "创建订单",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders"
+              ],
+              "query": [
+                {
+                  "key": "items",
+                  "value": "",
+                  "description": "明细：product_id、spec{temperature,sugar,topping}、quantity",
+                  "disabled": true
+                },
+                {
+                  "key": "delivery_type",
+                  "value": "",
+                  "description": "1自取 2配送",
+                  "disabled": true
+                },
+                {
+                  "key": "address_id",
+                  "value": "",
+                  "description": "配送时必填",
+                  "disabled": true
+                },
+                {
+                  "key": "remark",
+                  "value": "",
+                  "description": "最长100字，服务端严校验；库列 VARCHAR(200) 仅为上限",
+                  "disabled": true
+                },
+                {
+                  "key": "coupon_id",
+                  "value": "",
+                  "description": "用户券标识；服务端校验归属、状态与门槛，通过后锁定并写入优惠金额",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "APP端专属。服务端按商品行锁扣库存、写库存快照与订单，同步返回订单号与支付参数；PC端调用返回40301并附下载引导。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": \"\",\n  \"delivery_type\": \"\",\n  \"address_id\": \"\",\n  \"remark\": \"\",\n  \"coupon_id\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "订单列表",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "",
+                  "description": "PENDING/PAID/MAKING/DELIVERING/DONE/CANCELLED/REFUNDED",
+                  "disabled": true
+                },
+                {
+                  "key": "page_num",
+                  "value": "",
+                  "description": "默认1",
+                  "disabled": true
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "description": "默认10，最大50",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "按状态分组分页，状态为空取全部；只返回本人订单。"
+          },
+          "response": []
+        },
+        {
+          "name": "订单详情",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/orders/{id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders",
+                "{id}"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "订单标识",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "含状态、取餐码、金额明细、履约时间轴；PC端仅可查看，不返回支付参数。"
+          },
+          "response": []
+        },
+        {
+          "name": "取消订单",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/orders/{id}/cancel",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders",
+                "{id}",
+                "cancel"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "订单标识",
+                  "disabled": true
+                },
+                {
+                  "key": "reason",
+                  "value": "",
+                  "description": "取消原因",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "仅待支付可取消，同事务回补库存并置 stock_released；已支付需走退款。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"\",\n  \"reason\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "发起支付",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/payments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "payments"
+              ],
+              "query": [
+                {
+                  "key": "order_id",
+                  "value": "",
+                  "description": "订单标识",
+                  "disabled": true
+                },
+                {
+                  "key": "channel",
+                  "value": "",
+                  "description": "WECHAT 或 ALIPAY",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "为待支付订单创建支付单，返回渠道支付参数；同一订单重复发起会关闭旧支付单再建新单。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"order_id\": \"\",\n  \"channel\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "支付结果查询",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/payments/{id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "payments",
+                "{id}"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "支付单标识",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "主动查单兜底回调丢失；返回支付单状态，不返回渠道原始报文。"
+          },
+          "response": []
+        },
+        {
+          "name": "支付渠道回调",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/payments/callback/{channel}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "payments",
+                "callback",
+                "{channel}"
+              ],
+              "query": [
+                {
+                  "key": "channel",
+                  "value": "",
+                  "description": "wechat 或 alipay（路径参数）",
+                  "disabled": true
+                },
+                {
+                  "key": "body",
+                  "value": "",
+                  "description": "渠道原始报文，需验签",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "服务端对服务端，无用户令牌，按渠道证书验签；先落账支付单再判订单状态，重复回调幂等。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"channel\": \"\",\n  \"body\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "退款",
+      "item": [
+        {
+          "name": "申请退款",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/refunds",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "refunds"
+              ],
+              "query": [
+                {
+                  "key": "order_id",
+                  "value": "",
+                  "description": "订单标识",
+                  "disabled": true
+                },
+                {
+                  "key": "items",
+                  "value": "",
+                  "description": "明细：order_item_id、quantity",
+                  "disabled": true
+                },
+                {
+                  "key": "reason",
+                  "value": "",
+                  "description": "最长100字",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "按明细申请，非整单；可退上限为购买数量减已退与在途数量，服务端校验额度，超额返回40903。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"order_id\": \"\",\n  \"items\": \"\",\n  \"reason\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "退款进度",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/refunds/{id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "refunds",
+                "{id}"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "退款单标识",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "返回退款单状态与审核结果；被驳回时返回原因，允许再次发起。"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "地址",
+      "item": [
+        {
+          "name": "地址列表",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/addresses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "addresses"
+              ]
+            },
+            "description": "返回本人地址，手机号脱敏。"
+          },
+          "response": []
+        },
+        {
+          "name": "新增地址",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/addresses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "addresses"
+              ],
+              "query": [
+                {
+                  "key": "contact",
+                  "value": "",
+                  "description": "联系人",
+                  "disabled": true
+                },
+                {
+                  "key": "phone",
+                  "value": "",
+                  "description": "手机号",
+                  "disabled": true
+                },
+                {
+                  "key": "region",
+                  "value": "",
+                  "description": "省市区",
+                  "disabled": true
+                },
+                {
+                  "key": "detail",
+                  "value": "",
+                  "description": "详细地址",
+                  "disabled": true
+                },
+                {
+                  "key": "is_default",
+                  "value": "",
+                  "description": "1设默认",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "同一用户最多20条，超出返回40001。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contact\": \"\",\n  \"phone\": \"\",\n  \"region\": \"\",\n  \"detail\": \"\",\n  \"is_default\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "修改地址",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/addresses/{id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "addresses",
+                "{id}"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "地址标识",
+                  "disabled": true
+                },
+                {
+                  "key": "contact",
+                  "value": "",
+                  "description": "联系人",
+                  "disabled": true
+                },
+                {
+                  "key": "phone",
+                  "value": "",
+                  "description": "手机号",
+                  "disabled": true
+                },
+                {
+                  "key": "region",
+                  "value": "",
+                  "description": "省市区",
+                  "disabled": true
+                },
+                {
+                  "key": "detail",
+                  "value": "",
+                  "description": "详细地址",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "仅本人可改，历史订单保留快照不受影响。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"\",\n  \"contact\": \"\",\n  \"phone\": \"\",\n  \"region\": \"\",\n  \"detail\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "删除地址",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/addresses/{id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "addresses",
+                "{id}"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "地址标识",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "逻辑删除，不影响历史订单快照。"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "优惠券",
+      "item": [
+        {
+          "name": "可领券列表",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/coupons",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "coupons"
+              ],
+              "query": [
+                {
+                  "key": "page_num",
+                  "value": "",
+                  "description": "页码",
+                  "disabled": true
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "description": "每页条数",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "返回上架且未过期的券模板，标注当前用户是否已领与剩余库存；PC端仅展示，领取动作引导至APP。"
+          },
+          "response": []
+        },
+        {
+          "name": "领取优惠券",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/coupons/{id}/receive",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "coupons",
+                "{id}",
+                "receive"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "券模板标识",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "先对模板做库存条件更新、再插用户券，两句同事务；库存耗尽返回40907，重复领取返回40909（uk_user_coupon 兜底）。"
+          },
+          "response": []
+        },
+        {
+          "name": "我的优惠券",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users/me/coupons",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "me",
+                "coupons"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "",
+                  "description": "0未使用 1已使用 2已过期；空为全部",
+                  "disabled": true
+                },
+                {
+                  "key": "page_num",
+                  "value": "",
+                  "description": "页码",
+                  "disabled": true
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "description": "每页条数",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "按状态筛选本人券，返回面额、门槛与失效时间；下单时把用户券标识作为 coupon_id 传入。"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "引流与核销",
+      "item": [
+        {
+          "name": "生成引导口令",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/guide/token",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "guide",
+                "token"
+              ],
+              "query": [
+                {
+                  "key": "product_id",
+                  "value": "",
+                  "description": "商品标识",
+                  "disabled": true
+                },
+                {
+                  "key": "scene",
+                  "value": "",
+                  "description": "PRODUCT 或 SHOP",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "PC端为商品或店铺生成扫码下单口令，含用户标识、商品标识、有效期与一次性随机串并附签名。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"product_id\": \"\",\n  \"scene\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "核销引导口令",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/guide/verify",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "guide",
+                "verify"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "description": "口令串",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "校验签名、有效期与一次性随机串，通过后返回可下单的商品；重放返回40906。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "商家管理",
+      "item": [
+        {
+          "name": "订单看板查询",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "orders"
+              ],
+              "query": [
+                {
+                  "key": "shop_id",
+                  "value": "",
+                  "description": "门店标识",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "",
+                  "description": "状态，多个用逗号分隔",
+                  "disabled": true
+                },
+                {
+                  "key": "page_num",
+                  "value": "",
+                  "description": "默认1",
+                  "disabled": true
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "description": "默认20，最大50",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "按状态分组返回订单，供工作台三列看板使用；支持门店维度过滤。"
+          },
+          "response": []
+        },
+        {
+          "name": "推进履约状态",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/orders/{id}/transition",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "orders",
+                "{id}",
+                "transition"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "订单标识",
+                  "disabled": true
+                },
+                {
+                  "key": "to_status",
+                  "value": "",
+                  "description": "目标状态",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "仅允许合法边：PAID→MAKING、MAKING→DELIVERING（配送）或 DONE（自取）、DELIVERING→DONE；非法流转返回40902。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"\",\n  \"to_status\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "退款待审列表",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/refunds",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "refunds"
+              ],
+              "query": [
+                {
+                  "key": "shop_id",
+                  "value": "",
+                  "description": "门店标识",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "",
+                  "description": "默认 APPLYING",
+                  "disabled": true
+                },
+                {
+                  "key": "page_num",
+                  "value": "",
+                  "description": "默认1",
+                  "disabled": true
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "description": "默认20",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "返回待审核退款单，含商品摘要、金额与申请原因。"
+          },
+          "response": []
+        },
+        {
+          "name": "退款审核",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/refunds/{id}/audit",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "refunds",
+                "{id}",
+                "audit"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "退款单标识",
+                  "disabled": true
+                },
+                {
+                  "key": "pass",
+                  "value": "",
+                  "description": "true 通过 false 驳回",
+                  "disabled": true
+                },
+                {
+                  "key": "reason",
+                  "value": "",
+                  "description": "驳回原因，驳回必填",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "通过置 APPROVED 并触发渠道退款；驳回置 REJECTED 并释放在途额度与明细数量。重复审核返回40902。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"\",\n  \"pass\": \"\",\n  \"reason\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "商品管理列表",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "keyword",
+                  "value": "",
+                  "description": "商品名",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "",
+                  "description": "1上架 0下架",
+                  "disabled": true
+                },
+                {
+                  "key": "page_num",
+                  "value": "",
+                  "description": "默认1",
+                  "disabled": true
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "description": "默认20",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "含上下架状态与库存，支持名称搜索。"
+          },
+          "response": []
+        },
+        {
+          "name": "新增商品",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "",
+                  "description": "商品名",
+                  "disabled": true
+                },
+                {
+                  "key": "category_id",
+                  "value": "",
+                  "description": "分类",
+                  "disabled": true
+                },
+                {
+                  "key": "price",
+                  "value": "",
+                  "description": "元，两位小数",
+                  "disabled": true
+                },
+                {
+                  "key": "stock",
+                  "value": "",
+                  "description": "库存",
+                  "disabled": true
+                },
+                {
+                  "key": "cover",
+                  "value": "",
+                  "description": "主图",
+                  "disabled": true
+                },
+                {
+                  "key": "tagline",
+                  "value": "",
+                  "description": "治愈文案",
+                  "disabled": true
+                },
+                {
+                  "key": "emotion_tags",
+                  "value": "",
+                  "description": "六类标签多选",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "价格与库存必填，情绪标签从六类中选，可多选；规格沿用全局模板，不允许自定义价格差。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"category_id\": \"\",\n  \"price\": \"\",\n  \"stock\": \"\",\n  \"cover\": \"\",\n  \"tagline\": \"\",\n  \"emotion_tags\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "编辑商品",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/products/{id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "products",
+                "{id}"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "商品标识",
+                  "disabled": true
+                },
+                {
+                  "key": "name",
+                  "value": "",
+                  "description": "商品名",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "",
+                  "description": "1上架 0下架",
+                  "disabled": true
+                },
+                {
+                  "key": "tagline",
+                  "value": "",
+                  "description": "治愈文案",
+                  "disabled": true
+                },
+                {
+                  "key": "price",
+                  "value": "",
+                  "description": "元",
+                  "disabled": true
+                },
+                {
+                  "key": "stock",
+                  "value": "",
+                  "description": "库存",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "仅允许修改名称、文案、主图、分类与上下架；价格与库存变更需二次确认并记审计。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"\",\n  \"name\": \"\",\n  \"status\": \"\",\n  \"tagline\": \"\",\n  \"price\": \"\",\n  \"stock\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "评价管理列表",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/comments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "comments"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "",
+                  "description": "0待审 1通过 2驳回 3隐藏",
+                  "disabled": true
+                },
+                {
+                  "key": "star",
+                  "value": "",
+                  "description": "1至5",
+                  "disabled": true
+                },
+                {
+                  "key": "emotion_tag",
+                  "value": "",
+                  "description": "心情标签",
+                  "disabled": true
+                },
+                {
+                  "key": "page_num",
+                  "value": "",
+                  "description": "默认1",
+                  "disabled": true
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "description": "默认20",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "支持状态、星级、心情标签筛选，用于批量审核。"
+          },
+          "response": []
+        },
+        {
+          "name": "评价审核",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/comments/{id}/audit",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "comments",
+                "{id}",
+                "audit"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "评价标识",
+                  "disabled": true
+                },
+                {
+                  "key": "result",
+                  "value": "",
+                  "description": "1通过 2驳回 3隐藏",
+                  "disabled": true
+                },
+                {
+                  "key": "reason",
+                  "value": "",
+                  "description": "驳回或隐藏原因",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "通过后触发缓存失效与统计更新；驳回或隐藏需填原因，操作二次确认。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"\",\n  \"result\": \"\",\n  \"reason\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "商家回复",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/comments/{id}/reply",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "comments",
+                "{id}",
+                "reply"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "评价标识",
+                  "disabled": true
+                },
+                {
+                  "key": "content",
+                  "value": "",
+                  "description": "1至200字",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "一条评价仅允许一条回复，重复回复覆盖原内容；回复内容同样进入审核。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"\",\n  \"content\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "危机工单列表",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/crisis-events",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "crisis-events"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "",
+                  "description": "0待接 1处理中 2已闭环 3误报",
+                  "disabled": true
+                },
+                {
+                  "key": "page_num",
+                  "value": "",
+                  "description": "默认1",
+                  "disabled": true
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "description": "默认20",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "按状态与时间筛选，返回风险等级与摘要；5分钟内未受理的工单在列表中置顶标红。"
+          },
+          "response": []
+        },
+        {
+          "name": "处置危机工单",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/crisis-events/{id}/handle",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "crisis-events",
+                "{id}",
+                "handle"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "工单标识",
+                  "disabled": true
+                },
+                {
+                  "key": "action",
+                  "value": "",
+                  "description": "ACCEPT 或 CLOSE 或 FALSE_ALARM",
+                  "disabled": true
+                },
+                {
+                  "key": "note",
+                  "value": "",
+                  "description": "处置结论，闭环必填",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "受理置处理中并记录受理人；闭环需填写处置结论，30分钟未闭环升级告警。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"\",\n  \"action\": \"\",\n  \"note\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "经营概览",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/stats/overview",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "stats",
+                "overview"
+              ],
+              "query": [
+                {
+                  "key": "shop_id",
+                  "value": "",
+                  "description": "门店标识",
+                  "disabled": true
+                },
+                {
+                  "key": "date",
+                  "value": "",
+                  "description": "默认今天，格式 yyyy-MM-dd",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "工作台顶部四张指标卡与营业趋势曲线数据，按门店与日期聚合。"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

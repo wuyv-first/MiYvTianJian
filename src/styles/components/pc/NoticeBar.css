@@ -1,0 +1,55 @@
+.notice {
+  position: absolute;
+  left: 320px;
+  top: 3px;
+  width: 390px;
+  height: 31px;
+  border-radius: 16px;
+  background: #fdf4ea;
+  border: 1px solid #f2e0cf;
+  box-shadow: 0 3px 10px rgba(150, 100, 70, 0.14);
+  box-sizing: border-box;
+  z-index: 6;
+}
+
+.ico-laptop {
+  position: absolute;
+  left: 18px;
+  top: 7px;
+  width: 18px;
+  height: 18px;
+  color: #a8705c;
+}
+
+.notice-text {
+  position: absolute;
+  left: 44px;
+  top: 10px;
+  font-size: 10.5px;
+  line-height: 12px;
+  color: #7d4b36;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.notice-close {
+  position: absolute;
+  right: 12px;
+  top: 9px;
+  width: 13px;
+  height: 13px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #9a6a55;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.notice-close :deep(svg) {
+  width: 10px;
+  height: 10px;
+  display: block;
+}

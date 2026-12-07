@@ -1,0 +1,55 @@
+.hero {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1024px;
+  height: 0;
+  transition: top 0.28s ease;
+}
+
+.hero.lifted {
+  top: -16px;
+}
+
+.hero-line {
+  position: absolute;
+  margin: 0;
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 46px;
+  line-height: 50px;
+  color: #9c5732;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.hero-heart {
+  position: absolute;
+  left: 449px;
+  top: 92px;
+  width: 15px;
+  height: 15px;
+  color: #c9544a;
+}
+
+.hero-sub {
+  position: absolute;
+  left: 144px;
+  top: 198px;
+  margin: 0;
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 19px;
+  line-height: 24px;
+  color: #a95f3a;
+  letter-spacing: 1.2px;
+  white-space: nowrap;
+}
+
+.hero-wave {
+  position: absolute;
+  left: 142px;
+  top: 228px;
+  width: 318px;
+  height: 10px;
+  color: #c07d5c;
+  opacity: 0.5;
+}

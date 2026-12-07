@@ -1,0 +1,849 @@
+@import '@fontsource/ma-shan-zheng/400.css';
+@import '@fontsource/noto-serif-sc/400.css';
+@import '@fontsource/noto-serif-sc/500.css';
+@import '@fontsource/noto-serif-sc/600.css';
+@import '@fontsource/noto-serif-sc/700.css';
+@import '@fontsource/cormorant-garamond/400.css';
+@import '@fontsource/cormorant-garamond/500.css';
+@import '@fontsource/cormorant-garamond/600.css';
+
+:root {
+  --radius-card: 16px;
+  --radius-chip: 999px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --font-hand: 'Ma Shan Zheng', 'ZCOOL KuaiLe', serif;
+  --font-body: 'Noto Serif SC', -apple-system, 'PingFang SC', sans-serif;
+}
+
+:root,
+:root[data-theme='day'] {
+  --bg: #f6efe4;
+  --bg-card: #fffdf8;
+  --text-1: #221a14;
+  --text-2: #7a6754;
+  --brand: #6b4226;
+  --accent: #c9553f;
+  --line: #e3d6c4;
+  --chip-bg: #fffdf8;
+  --bubble-ai: #fffdf8;
+  --bubble-user: #6b4226;
+  --bubble-user-text: #ffffff;
+  --shadow: 0 6px 18px rgba(107, 66, 38, 0.08);
+}
+
+:root[data-theme='night'] {
+  --bg: #1c1512;
+  --bg-card: #241a16;
+  --text-1: #f3e9dc;
+  --text-2: #a79a8c;
+  --brand: #e8a96b;
+  --accent: #e8a96b;
+  --line: #3a2c25;
+  --chip-bg: #2a201b;
+  --bubble-ai: #241a16;
+  --bubble-user: #e8a96b;
+  --bubble-user-text: #2a1c14;
+  --shadow: none;
+}
+
+:root {
+  --m-ink: #6b4436;
+  --m-ink-soft: #8a5a48;
+  --m-red: #b0453a;
+  --m-red-deep: #be4738;
+  --m-brown: #8a4a2c;
+  --m-page: #fcf2e6;
+  --m-notice: #f7e9db;
+  --m-card: #fdf7f0;
+  --m-card-warm: #faeee0;
+  --m-input: #fdfbf9;
+  --m-chip: #faf2eb;
+  --m-pill-idle: #e8d7c5;
+  --m-btn-disabled: #e4d8cf;
+  --m-line: #e6d3c1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-1);
+  background: var(--bg);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+.page-wrap {
+  min-height: 100dvh;
+  background: var(--bg);
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+:root[data-theme='night'] {
+  --n-bg: #1a1310;
+  --n-card: #2a211b;
+  --n-card-2: #332720;
+  --n-line: #3d2e25;
+  --n-line-soft: #32261f;
+  --n-ink: #f2e7d8;
+  --n-ink-2: #c9b5a1;
+  --n-ink-3: #a2907f;
+  --n-gold: #eab076;
+  --n-gold-2: #d1904d;
+  --n-gold-ink: #2a1b11;
+  --n-note: #3a2b21;
+  --n-chip: #2c221b;
+  --n-tabbar: #241c16;
+  --n-bar: #4d3c2f;
+  --n-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  --n-shadow-sm: 0 6px 14px rgba(0, 0, 0, 0.38);
+  --n-tab-shadow: 0 -8px 22px rgba(0, 0, 0, 0.5);
+  --n-tape: rgba(226, 196, 168, 0.2);
+  --n-glow: radial-gradient(58% 30% at 80% 16%, rgba(150, 92, 52, 0.34) 0%, rgba(150, 92, 52, 0) 72%),
+    radial-gradient(52% 26% at 8% 68%, rgba(120, 74, 44, 0.22) 0%, rgba(120, 74, 44, 0) 74%);
+}
+
+:root[data-theme='night'] .phone-root {
+  background: var(--n-bg);
+}
+:root[data-theme='night'] .phone-stage {
+  color: var(--n-ink);
+}
+
+:root[data-theme='night'] .ad,
+:root[data-theme='night'] .cp,
+:root[data-theme='night'] .ec,
+:root[data-theme='night'] .hp,
+:root[data-theme='night'] .lg,
+:root[data-theme='night'] .mp,
+:root[data-theme='night'] .op,
+:root[data-theme='night'] .pp,
+:root[data-theme='night'] .pr,
+:root[data-theme='night'] .rv,
+:root[data-theme='night'] .sv,
+:root[data-theme='night'] .dp {
+  background-color: var(--n-bg);
+  background-image: var(--n-glow);
+  background-size: cover;
+  color: var(--n-ink);
+}
+
+:root[data-theme='night'] .ad-bg,
+:root[data-theme='night'] .cp-bg,
+:root[data-theme='night'] .ec-bg,
+:root[data-theme='night'] .hp-bg,
+:root[data-theme='night'] .mp-bg,
+:root[data-theme='night'] .op-bg,
+:root[data-theme='night'] .pp-bg,
+:root[data-theme='night'] .pr-bg,
+:root[data-theme='night'] .rv-bg,
+:root[data-theme='night'] .sv-bg,
+:root[data-theme='night'] .dp-bg {
+  background: none;
+}
+
+:root[data-theme='night'] .ad-back,
+:root[data-theme='night'] .ec-back,
+:root[data-theme='night'] .ec-arrow,
+:root[data-theme='night'] .pr-back,
+:root[data-theme='night'] .rv-back,
+:root[data-theme='night'] .sv-back,
+:root[data-theme='night'] .pp-back,
+:root[data-theme='night'] .pp-share,
+:root[data-theme='night'] .hp-tool,
+:root[data-theme='night'] .cp-plus {
+  background: var(--n-card);
+  border-color: var(--n-line);
+  color: var(--n-ink-2);
+  box-shadow: var(--n-shadow-sm);
+}
+:root[data-theme='night'] .cp-back,
+:root[data-theme='night'] .dp-back,
+:root[data-theme='night'] .mp-gear {
+  color: var(--n-ink-2);
+}
+
+:root[data-theme='night'] .ad-title,
+:root[data-theme='night'] .cp-title,
+:root[data-theme='night'] .ec-title,
+:root[data-theme='night'] .ec-month-txt,
+:root[data-theme='night'] .ec-sum-head,
+:root[data-theme='night'] .hp-brand,
+:root[data-theme='night'] .hp-title,
+:root[data-theme='night'] .hp-sec-title,
+:root[data-theme='night'] .mp-name,
+:root[data-theme='night'] .mp-banner-txt,
+:root[data-theme='night'] .mp-mood-head,
+:root[data-theme='night'] .mp-stat-n,
+:root[data-theme='night'] .op-title,
+:root[data-theme='night'] .op-shop,
+:root[data-theme='night'] .dp-title,
+:root[data-theme='night'] .dp-make-t,
+:root[data-theme='night'] .dp-items-head,
+:root[data-theme='night'] .dp-info-head,
+:root[data-theme='night'] .pr-title,
+:root[data-theme='night'] .rv-title,
+:root[data-theme='night'] .sv-title,
+:root[data-theme='night'] .sv-admin-name,
+:root[data-theme='night'] .ad-name,
+:root[data-theme='night'] .ad-detail {
+  color: var(--n-ink);
+}
+
+:root[data-theme='night'] .hp-brand-sub,
+:root[data-theme='night'] .hp-title-sub,
+:root[data-theme='night'] .hp-chip,
+:root[data-theme='night'] .hp-rec-name,
+:root[data-theme='night'] .hp-rec-desc,
+:root[data-theme='night'] .hp-rec-line,
+:root[data-theme='night'] .hp-hot-name,
+:root[data-theme='night'] .hp-hot-desc,
+:root[data-theme='night'] .hp-hot-more,
+:root[data-theme='night'] .cp-chip,
+:root[data-theme='night'] .cp-bubble,
+:root[data-theme='night'] .cp-prod-name,
+:root[data-theme='night'] .cp-prod-note,
+:root[data-theme='night'] .cp-input,
+:root[data-theme='night'] .cp-tools,
+:root[data-theme='night'] .mp-menu-item,
+:root[data-theme='night'] .mp-mood-note,
+:root[data-theme='night'] .mp-mood-more,
+:root[data-theme='night'] .mp-tag,
+:root[data-theme='night'] .mp-banner-side,
+:root[data-theme='night'] .op-item,
+:root[data-theme='night'] .op-pay,
+:root[data-theme='night'] .op-sub,
+:root[data-theme='night'] .op-state,
+:root[data-theme='night'] .op-tabs,
+:root[data-theme='night'] .cp-tabs,
+:root[data-theme='night'] .dp-item-name,
+:root[data-theme='night'] .dp-item-sub,
+:root[data-theme='night'] .dp-line,
+:root[data-theme='night'] .dp-line.total,
+:root[data-theme='night'] .dp-info-v,
+:root[data-theme='night'] .dp-info-row,
+:root[data-theme='night'] .dp-qty,
+:root[data-theme='night'] .dp-make-s,
+:root[data-theme='night'] .dp-step em,
+:root[data-theme='night'] .dp-code-lb,
+:root[data-theme='night'] .pp-name,
+:root[data-theme='night'] .pp-g-head,
+:root[data-theme='night'] .pp-tagline,
+:root[data-theme='night'] .pp-opt,
+:root[data-theme='night'] .pr-name,
+:root[data-theme='night'] .pr-desc,
+:root[data-theme='night'] .pr-sub,
+:root[data-theme='night'] .pr-empty,
+:root[data-theme='night'] .pr-sparse-txt,
+:root[data-theme='night'] .pr-tip,
+:root[data-theme='night'] .rv-product,
+:root[data-theme='night'] .rv-text,
+:root[data-theme='night'] .rv-sum-sub,
+:root[data-theme='night'] .rv-tag,
+:root[data-theme='night'] .rv-card-foot,
+:root[data-theme='night'] .ec-sum-txt,
+:root[data-theme='night'] .ec-cell,
+:root[data-theme='night'] .ec-lg,
+:root[data-theme='night'] .ec-week,
+:root[data-theme='night'] .sv-admin-sub,
+:root[data-theme='night'] .sv-chip,
+:root[data-theme='night'] .sv-bubble,
+:root[data-theme='night'] .sv-input,
+:root[data-theme='night'] .sv-empty,
+:root[data-theme='night'] .ad-phone,
+:root[data-theme='night'] .ad-ops,
+:root[data-theme='night'] .ad-empty,
+:root[data-theme='night'] .lg-prefix,
+:root[data-theme='night'] .lg-input,
+:root[data-theme='night'] .lg-code,
+:root[data-theme='night'] .lg-wx-t {
+  color: var(--n-ink-2);
+}
+
+:root[data-theme='night'] .rv-time,
+:root[data-theme='night'] .rv-empty-sub,
+:root[data-theme='night'] .ad-empty-sub,
+:root[data-theme='night'] .pr-empty-sub,
+:root[data-theme='night'] .sv-empty-sub,
+:root[data-theme='night'] .sv-tip,
+:root[data-theme='night'] .sv-time,
+:root[data-theme='night'] .pr-remark-foot,
+:root[data-theme='night'] .pp-remark-foot,
+:root[data-theme='night'] .pr-tab em,
+:root[data-theme='night'] .op-tag,
+:root[data-theme='night'] .dp-items-more,
+:root[data-theme='night'] .cp-min,
+:root[data-theme='night'] .cp-exp,
+:root[data-theme='night'] .cp-tagline,
+:root[data-theme='night'] .cp-tip,
+:root[data-theme='night'] .lg-note,
+:root[data-theme='night'] .lg-agree-t,
+:root[data-theme='night'] .mp-stat-l,
+:root[data-theme='night'] .mp-mood-lb {
+  color: var(--n-ink-3);
+}
+
+:root[data-theme='night'] .cp-input::placeholder,
+:root[data-theme='night'] .sv-input::placeholder,
+:root[data-theme='night'] .pp-remark-input::placeholder,
+:root[data-theme='night'] .lg-input::placeholder {
+  color: rgba(162, 144, 127, 0.7);
+}
+
+:root[data-theme='night'] .cp-input,
+:root[data-theme='night'] .sv-input,
+:root[data-theme='night'] .lg-input,
+:root[data-theme='night'] .lg-code,
+:root[data-theme='night'] .cp-plus {
+  background: var(--n-card-2);
+  border-color: var(--n-line);
+  color: var(--n-ink-2);
+}
+:root[data-theme='night'] .cp-tools em {
+  color: var(--n-ink-3);
+}
+
+:root[data-theme='night'] .ad-card,
+:root[data-theme='night'] .cp-banner,
+:root[data-theme='night'] .cp-bubble,
+:root[data-theme='night'] .cp-prod,
+:root[data-theme='night'] .ec-sum,
+:root[data-theme='night'] .ec-cell,
+:root[data-theme='night'] .hp-rec-card,
+:root[data-theme='night'] .hp-hot-card,
+:root[data-theme='night'] .mp-menu,
+:root[data-theme='night'] .mp-mood,
+:root[data-theme='night'] .op-card,
+:root[data-theme='night'] .pp-sheet,
+:root[data-theme='night'] .pr-card,
+:root[data-theme='night'] .pr-tip,
+:root[data-theme='night'] .rv-sum,
+:root[data-theme='night'] .rv-card,
+:root[data-theme='night'] .sv-admin,
+:root[data-theme='night'] .sv-bubble,
+:root[data-theme='night'] .dp-make,
+:root[data-theme='night'] .dp-code,
+:root[data-theme='night'] .dp-items,
+:root[data-theme='night'] .dp-info,
+:root[data-theme='night'] .lg-card {
+  background: var(--n-card);
+  border-color: var(--n-line);
+  box-shadow: var(--n-shadow);
+}
+
+:root[data-theme='night'] .ad-card.on {
+  background: var(--n-card-2);
+  border-color: rgba(234, 176, 118, 0.55);
+}
+
+:root[data-theme='night'] .ad-card-tape,
+:root[data-theme='night'] .mp-card-tape,
+:root[data-theme='night'] .mp-banner-tape,
+:root[data-theme='night'] .rv-card-tape {
+  background: repeating-linear-gradient(45deg, var(--n-tape) 0 12px, rgba(226, 196, 168, 0.1) 12px 24px);
+}
+
+:root[data-theme='night'] .mp-card,
+:root[data-theme='night'] .mp-banner {
+  background: linear-gradient(150deg, #2f241d 0%, #281e18 55%, #221a14 100%);
+  box-shadow: var(--n-shadow);
+}
+:root[data-theme='night'] .mp-avatar-wrap {
+  background: var(--n-card-2);
+  border-color: var(--n-card-2);
+  box-shadow: var(--n-shadow-sm);
+}
+:root[data-theme='night'] .mp-tag,
+:root[data-theme='night'] .mp-mood-note {
+  background: var(--n-card-2);
+  border-color: var(--n-line);
+}
+:root[data-theme='night'] .mp-menu-row + .mp-menu-row {
+  border-top-color: var(--n-line-soft);
+}
+:root[data-theme='night'] .mp-ic.i1,
+:root[data-theme='night'] .mp-ic.i2,
+:root[data-theme='night'] .mp-ic.i3,
+:root[data-theme='night'] .mp-ic.i4,
+:root[data-theme='night'] .mp-ic.i5,
+:root[data-theme='night'] .mp-ic.i6,
+:root[data-theme='night'] .pp-g-ic.g1,
+:root[data-theme='night'] .pp-g-ic.g2,
+:root[data-theme='night'] .pp-g-ic.g3,
+:root[data-theme='night'] .pp-g-ic.g4,
+:root[data-theme='night'] .dp-make-ic {
+  background: rgba(234, 176, 118, 0.14);
+}
+
+:root[data-theme='night'] .hp-note,
+:root[data-theme='night'] .hp-rec-note,
+:root[data-theme='night'] .pr-foot-note,
+:root[data-theme='night'] .op-timetag,
+:root[data-theme='night'] .ad-daytag,
+:root[data-theme='night'] .cp-daytag,
+:root[data-theme='night'] .ec-daytag,
+:root[data-theme='night'] .op-daytag,
+:root[data-theme='night'] .pr-daytag,
+:root[data-theme='night'] .rv-daytag,
+:root[data-theme='night'] .sv-daytag,
+:root[data-theme='night'] .sv-admin-tag,
+:root[data-theme='night'] .ad-badge {
+  background: var(--n-note);
+  border-color: var(--n-line);
+  color: var(--n-gold);
+  box-shadow: var(--n-shadow-sm);
+}
+:root[data-theme='night'] .hp-note::before {
+  background: rgba(234, 176, 118, 0.22);
+}
+:root[data-theme='night'] .hp-rec-tape,
+:root[data-theme='night'] .dp-tape {
+  background: var(--n-tape);
+}
+
+:root[data-theme='night'] .hp-chip,
+:root[data-theme='night'] .cp-chip,
+:root[data-theme='night'] .rv-tag,
+:root[data-theme='night'] .sv-chip,
+:root[data-theme='night'] .pp-opt,
+:root[data-theme='night'] .pr-tab,
+:root[data-theme='night'] .op-tag,
+:root[data-theme='night'] .dp-btn.ghost,
+:root[data-theme='night'] .pp-btn.ghost,
+:root[data-theme='night'] .op-btn.ghost,
+:root[data-theme='night'] .cp-get.done {
+  background: var(--n-chip);
+  border-color: var(--n-line);
+  box-shadow: var(--n-shadow-sm);
+}
+:root[data-theme='night'] .cp-get.done {
+  box-shadow: none;
+}
+:root[data-theme='night'] .cp-get.done,
+:root[data-theme='night'] .pp-btn.ghost,
+:root[data-theme='night'] .dp-btn.ghost,
+:root[data-theme='night'] .op-btn.ghost {
+  color: var(--n-ink-2);
+}
+
+:root[data-theme='night'] .hp-chip.on,
+:root[data-theme='night'] .cp-chip.on,
+:root[data-theme='night'] .rv-tag.on,
+:root[data-theme='night'] .pp-opt.on,
+:root[data-theme='night'] .pr-tab.on {
+  background: rgba(234, 176, 118, 0.16);
+  border-color: rgba(234, 176, 118, 0.5);
+  color: var(--n-gold);
+}
+:root[data-theme='night'] .hp-chip.on .van-icon {
+  color: var(--n-gold);
+}
+:root[data-theme='night'] .pr-tab.on em {
+  color: rgba(234, 176, 118, 0.75);
+}
+
+:root[data-theme='night'] .hp-rec-btn,
+:root[data-theme='night'] .hp-hot-btn,
+:root[data-theme='night'] .pr-add,
+:root[data-theme='night'] .pr-badge,
+:root[data-theme='night'] .cp-get,
+:root[data-theme='night'] .cp-send,
+:root[data-theme='night'] .cp-more,
+:root[data-theme='night'] .sv-send,
+:root[data-theme='night'] .ad-add,
+:root[data-theme='night'] .dp-btn.solid,
+:root[data-theme='night'] .pp-btn.solid,
+:root[data-theme='night'] .op-btn.solid,
+:root[data-theme='night'] .op-btn.pay,
+:root[data-theme='night'] .cp-prod-cart {
+  background: linear-gradient(135deg, #eab375, #d1904d);
+  border-color: transparent;
+  color: var(--n-gold-ink);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.42);
+}
+:root[data-theme='night'] .hp-btn-heart,
+:root[data-theme='night'] .pr-badge {
+  color: rgba(42, 27, 17, 0.72);
+}
+:root[data-theme='night'] .cp-more {
+  background: var(--n-chip);
+  color: var(--n-gold);
+  box-shadow: none;
+}
+
+:root[data-theme='night'] .cp-bubble.user,
+:root[data-theme='night'] .sv-msg.me .sv-bubble {
+  background: linear-gradient(135deg, #e0a469, #c07f3f);
+  border-color: transparent;
+  color: var(--n-gold-ink);
+}
+:root[data-theme='night'] .cp-bubble.user .cp-heart {
+  color: rgba(42, 27, 17, 0.7);
+}
+
+:root[data-theme='night'] .dp-price,
+:root[data-theme='night'] .dp-total,
+:root[data-theme='night'] .dp-code-num,
+:root[data-theme='night'] .dp-coupon,
+:root[data-theme='night'] .dp-minus,
+:root[data-theme='night'] .dp-make-s b,
+:root[data-theme='night'] .ec-sum-txt b,
+:root[data-theme='night'] .mp-tag b,
+:root[data-theme='night'] .pp-price,
+:root[data-theme='night'] .cp-amt,
+:root[data-theme='night'] .cp-prod-price,
+:root[data-theme='night'] .rv-score,
+:root[data-theme='night'] .rv-sum-sub b,
+:root[data-theme='night'] .op-state.red,
+:root[data-theme='night'] .ad-badge {
+  color: var(--n-gold);
+}
+:root[data-theme='night'] .dp-coupon {
+  background: rgba(234, 176, 118, 0.16);
+}
+
+:root[data-theme='night'] .op-tab.on,
+:root[data-theme='night'] .cp-tab.on,
+:root[data-theme='night'] .hp-tab.on,
+:root[data-theme='night'] .mp-tab.on,
+:root[data-theme='night'] .op-tabitem.on,
+:root[data-theme='night'] .pr-tabitem.on,
+:root[data-theme='night'] .cp-tabitem.on,
+:root[data-theme='night'] .hp-tab.on {
+  color: var(--n-gold);
+}
+:root[data-theme='night'] .op-tab.on::after,
+:root[data-theme='night'] .cp-tab.on::after {
+  background: var(--n-gold);
+}
+
+:root[data-theme='night'] .hp-tab,
+:root[data-theme='night'] .mp-tab,
+:root[data-theme='night'] .op-tabitem,
+:root[data-theme='night'] .pr-tabitem,
+:root[data-theme='night'] .cp-tabitem {
+  color: var(--n-ink-3);
+}
+
+:root[data-theme='night'] .hp-tabbar,
+:root[data-theme='night'] .mp-tabbar,
+:root[data-theme='night'] .op-tabbar,
+:root[data-theme='night'] .pr-tabbar,
+:root[data-theme='night'] .cp-tabbar {
+  background: var(--n-tabbar);
+  box-shadow: var(--n-tab-shadow);
+}
+
+:root[data-theme='night'] .ad-homebar,
+:root[data-theme='night'] .ec-homebar,
+:root[data-theme='night'] .hp-homebar,
+:root[data-theme='night'] .lg-homebar,
+:root[data-theme='night'] .mp-homebar,
+:root[data-theme='night'] .op-homebar,
+:root[data-theme='night'] .pp-homebar,
+:root[data-theme='night'] .pr-homebar,
+:root[data-theme='night'] .rv-homebar,
+:root[data-theme='night'] .sv-homebar,
+:root[data-theme='night'] .dp-homebar,
+:root[data-theme='night'] .cp-homebar {
+  background: var(--n-bar);
+}
+
+:root[data-theme='night'] .pp-divider,
+:root[data-theme='night'] .dp-split,
+:root[data-theme='night'] .dp-step-line,
+:root[data-theme='night'] .lg-sep,
+:root[data-theme='night'] .lg-line,
+:root[data-theme='night'] .lg-wx-line,
+:root[data-theme='night'] .lg-guest-underline,
+:root[data-theme='night'] .hp-squiggle,
+:root[data-theme='night'] .hp-sec-squiggle {
+  border-color: var(--n-line);
+  background: var(--n-line);
+}
+:root[data-theme='night'] .pp-divider {
+  border: 0;
+}
+
+:root[data-theme='night'] .pp-remark-input,
+:root[data-theme='night'] .pp-bar {
+  background: var(--n-card-2);
+  border-color: var(--n-line);
+  color: var(--n-ink-2);
+}
+:root[data-theme='night'] .pp-bar {
+  box-shadow: var(--n-tab-shadow);
+}
+:root[data-theme='night'] .pp-cart {
+  color: var(--n-ink-2);
+}
+:root[data-theme='night'] .pp-cart b {
+  color: var(--n-ink-3);
+}
+
+:root[data-theme='night'] .pr-photo,
+:root[data-theme='night'] .pr-sparse {
+  background: var(--n-card-2);
+  border-color: var(--n-line);
+}
+:root[data-theme='night'] .pr-photo-emo {
+  background: linear-gradient(150deg, #3a2c22, #2e231b);
+}
+
+:root[data-theme='night'] .ec-cell {
+  background: var(--n-card);
+  border-color: var(--n-line-soft);
+}
+:root[data-theme='night'] .ec-cell.empty {
+  background: transparent;
+  border-color: transparent;
+}
+:root[data-theme='night'] .ec-cell.today {
+  border-color: var(--n-gold);
+  box-shadow: 0 0 0 3px rgba(234, 176, 118, 0.16);
+}
+:root[data-theme='night'] .ec-cell.on {
+  color: var(--n-ink);
+}
+
+:root[data-theme='night'] .rv-star {
+  color: #4a3a2e;
+}
+:root[data-theme='night'] .rv-star.on {
+  color: var(--n-gold);
+}
+
+:root[data-theme='night'] .ec {
+  --ec-sweet: #5a332f;
+  --ec-happy: #55432b;
+  --ec-calm: #2f4436;
+  --ec-low: #363250;
+}
+:root[data-theme='night'] .ec-cell.on {
+  border-color: rgba(234, 176, 118, 0.3);
+}
+:root[data-theme='night'] .ec-mood {
+  filter: brightness(1.5) saturate(1.2);
+}
+:root[data-theme='night'] .ec-lg i {
+  filter: brightness(1.25);
+}
+
+:root[data-theme='night'] .ad-radio {
+  background: var(--n-card-2);
+  border-color: var(--n-line);
+}
+:root[data-theme='night'] .ad-radio.on {
+  border-color: var(--n-gold);
+  background: radial-gradient(circle, var(--n-gold) 0 42%, var(--n-card-2) 43%);
+}
+
+:root[data-theme='night'] .lg-main {
+  background: linear-gradient(180deg, #eab375 0%, #d1904d 55%, #c07c3c 100%);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42);
+}
+:root[data-theme='night'] .lg-main-t {
+  color: var(--n-gold-ink);
+}
+:root[data-theme='night'] .lg-main-h {
+  color: rgba(42, 27, 17, 0.7);
+}
+:root[data-theme='night'] .lg-check {
+  background: var(--n-card-2);
+  border-color: var(--n-line);
+}
+:root[data-theme='night'] .lg-check.on {
+  background: var(--n-gold);
+  border-color: var(--n-gold);
+}
+:root[data-theme='night'] .lg-link,
+:root[data-theme='night'] .lg-heart {
+  color: var(--n-gold);
+}
+
+:root[data-theme='night'] .cp-card {
+  background: var(--n-card);
+  border-color: var(--n-line);
+  box-shadow: var(--n-shadow);
+}
+:root[data-theme='night'] .cp-name {
+  color: var(--n-ink);
+}
+:root[data-theme='night'] .cp-left {
+  background: linear-gradient(160deg, #3d2b21, #33231a);
+}
+:root[data-theme='night'] .cp-notch {
+  background: var(--n-bg);
+}
+:root[data-theme='night'] .cp-dash {
+  background-image: linear-gradient(var(--n-line) 0 10px, transparent 10px 20px);
+}
+
+:root[data-theme='night'] .hp-note-txt,
+:root[data-theme='night'] .hp-rec-note,
+:root[data-theme='night'] .pr-foot-note,
+:root[data-theme='night'] .mp-mood-txt,
+:root[data-theme='night'] .sv-tip {
+  color: var(--n-gold);
+}
+
+:root[data-theme='night'] .hp-heart,
+:root[data-theme='night'] .hp-heart-sm,
+:root[data-theme='night'] .hp-sec-leaf,
+:root[data-theme='night'] .hp-rec-peach,
+:root[data-theme='night'] .hp-rec-sakura,
+:root[data-theme='night'] .hp-foot-heart,
+:root[data-theme='night'] .cp-heart,
+:root[data-theme='night'] .cp-banner-ic,
+:root[data-theme='night'] .cp-banner-heart,
+:root[data-theme='night'] .cp-title-heart,
+:root[data-theme='night'] .dp-title i,
+:root[data-theme='night'] .dp-make-t i,
+:root[data-theme='night'] .dp-code-heart,
+:root[data-theme='night'] .pr-heart,
+:root[data-theme='night'] .pr-tip-ic,
+:root[data-theme='night'] .pr-tip-heart,
+:root[data-theme='night'] .rv-sakura,
+:root[data-theme='night'] .mp-pink,
+:root[data-theme='night'] .mp-tag-heart,
+:root[data-theme='night'] .pp-tag-ic,
+:root[data-theme='night'] .pp-tag-heart,
+:root[data-theme='night'] .dp-code-ic,
+:root[data-theme='night'] .dp-info-ic,
+:root[data-theme='night'] .dp-dot b,
+:root[data-theme='night'] .dp-heart,
+:root[data-theme='night'] .dp-addr-ic,
+:root[data-theme='night'] .dp-remark-ic,
+:root[data-theme='night'] .ec-heart,
+:root[data-theme='night'] .ec-sum-heart,
+:root[data-theme='night'] .hp-sec-heart,
+:root[data-theme='night'] .hp-rec-heart,
+:root[data-theme='night'] .hp-hot-heart,
+:root[data-theme='night'] .pr-remark-ic,
+:root[data-theme='night'] .pp-tag-heart,
+:root[data-theme='night'] .cp-input-ic,
+:root[data-theme='night'] .sv-heart {
+  color: var(--n-gold);
+}
+:root[data-theme='night'] .mp-pink {
+  color: #e9a882;
+}
+:root[data-theme='night'] .hp-btn-heart,
+:root[data-theme='night'] .pp-btn-heart {
+  color: rgba(42, 27, 17, 0.7);
+}
+
+:root[data-theme='night'] .ct {
+  background-color: var(--n-bg);
+  background-image: var(--n-glow);
+  background-size: cover;
+  color: var(--n-ink);
+}
+:root[data-theme='night'] .ct-bg {
+  background: none;
+}
+:root[data-theme='night'] .ct-back,
+:root[data-theme='night'] .pr-cart {
+  background: var(--n-card);
+  border-color: var(--n-line);
+  color: var(--n-ink-2);
+  box-shadow: var(--n-shadow-sm);
+}
+:root[data-theme='night'] .ct-title,
+:root[data-theme='night'] .ct-name,
+:root[data-theme='night'] .ct-num,
+:root[data-theme='night'] .ct-empty-t {
+  color: var(--n-ink);
+}
+:root[data-theme='night'] .ct-spec,
+:root[data-theme='night'] .ct-empty-sub,
+:root[data-theme='night'] .ct-total-lb,
+:root[data-theme='night'] .ct-all {
+  color: var(--n-ink-3);
+}
+:root[data-theme='night'] .ct-card,
+:root[data-theme='night'] .ct-empty,
+:root[data-theme='night'] .ct-bar {
+  background: var(--n-card);
+  border-color: var(--n-line);
+  box-shadow: var(--n-shadow);
+}
+:root[data-theme='night'] .ct-photo {
+  background: var(--n-card-2);
+}
+:root[data-theme='night'] .ct-photo-emo {
+  background: linear-gradient(150deg, #3a2c22, #2e231b);
+}
+:root[data-theme='night'] .ct-check {
+  background: var(--n-card-2);
+  border-color: var(--n-line);
+}
+:root[data-theme='night'] .ct-check.on {
+  background: var(--n-gold);
+  border-color: var(--n-gold);
+  color: var(--n-gold-ink);
+}
+:root[data-theme='night'] .ct-step {
+  background: var(--n-chip);
+  border-color: var(--n-line);
+  color: var(--n-ink-2);
+}
+:root[data-theme='night'] .ct-del,
+:root[data-theme='night'] .ct-tip,
+:root[data-theme='night'] .ct-tip-heart {
+  color: var(--n-ink-3);
+}
+:root[data-theme='night'] .ct-price,
+:root[data-theme='night'] .ct-total-v {
+  color: var(--n-gold);
+}
+:root[data-theme='night'] .ct-daytag {
+  background: var(--n-note);
+  border-color: var(--n-line);
+  color: var(--n-gold);
+}
+:root[data-theme='night'] .ct-daytag i {
+  color: var(--n-gold);
+}
+:root[data-theme='night'] .ct-pay,
+:root[data-theme='night'] .ct-empty-btn {
+  background: linear-gradient(135deg, #eab375, #d1904d);
+  color: var(--n-gold-ink);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.42);
+}
+:root[data-theme='night'] .ct-pay.off {
+  background: var(--n-btn-disabled, #3a2c25);
+  color: var(--n-ink-3);
+  box-shadow: none;
+}
+:root[data-theme='night'] .ct-homebar {
+  background: var(--n-bar);
+}
+:root[data-theme='night'] .mp-logout {
+  background: var(--n-card);
+  border-color: var(--n-line);
+  box-shadow: var(--n-shadow);
+}
+:root[data-theme='night'] .mp-logout-t,
+:root[data-theme='night'] .mp-logout-ic {
+  color: #e08c7a;
+}

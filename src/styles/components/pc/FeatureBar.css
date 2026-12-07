@@ -1,0 +1,53 @@
+.feature-bar {
+  position: absolute;
+  left: 88px;
+  top: 501px;
+  width: 656px;
+  height: 70px;
+  border-radius: 35px;
+  background: #fdf6ec;
+  border: 1px solid #f2e2d1;
+  box-shadow: 0 4px 14px rgba(160, 110, 80, 0.08);
+  box-sizing: border-box;
+}
+
+.feature {
+  position: absolute;
+  top: 15px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.feature-ico {
+  display: block;
+  height: 34px;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.feature-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.feature-title {
+  margin: 0;
+  font-size: 12px;
+  line-height: 14px;
+  font-weight: 600;
+  color: #6b4436;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+}
+
+.feature-desc {
+  margin: 0;
+  font-size: 9px;
+  line-height: 12px;
+  color: #a08e82;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}

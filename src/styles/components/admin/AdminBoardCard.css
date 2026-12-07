@@ -1,0 +1,66 @@
+.board-card {
+  background: #fffaf4;
+  border: 1px solid #f4e8dc;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 4px 14px rgba(150, 105, 70, 0.06);
+}
+
+.card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.card-title { font-size: 16px; font-weight: 700; color: #3a2418; }
+.card-title b { color: #c9553f; font-size: 15px; margin-left: 4px; }
+.card-pill {
+  font-size: 12px; color: #8a6a4f;
+  padding: 3px 10px; border-radius: 10px;
+  background: #f7ece0; cursor: pointer;
+}
+.card-more { font-size: 12px; color: #a08a76; cursor: pointer; }
+
+.board-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.board-col {
+  display: flex; flex-direction: column;
+  border-radius: 14px; padding: 12px;
+  min-height: 300px; max-height: 460px;
+}
+.board-col.amber { background: #fdf2e3; }
+.board-col.peach { background: #fdeee6; }
+.board-col.rose { background: #fde9ec; }
+.col-head { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; flex: none; }
+.col-ic { font-size: 14px; }
+.col-title { font-size: 13px; font-weight: 600; color: #7a4a2c; }
+
+.col-body {
+  display: flex; flex-direction: column; gap: 9px;
+  flex: 1 1 auto; min-height: 0;
+  overflow-y: auto; overflow-x: hidden;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: #e6cfb8 transparent;
+}
+.col-body::-webkit-scrollbar { width: 6px; }
+.col-body::-webkit-scrollbar-thumb { background: #e6cfb8; border-radius: 3px; }
+.col-body::-webkit-scrollbar-thumb:hover { background: #d8b799; }
+.col-body::-webkit-scrollbar-track { background: transparent; }
+.col-empty { padding: 26px 0; text-align: center; font-size: 12px; color: #c0a893; }
+.order-chip {
+  padding: 10px 12px; border-radius: 10px;
+  background: #fffaf4; border: 1px solid #f4e8dc;
+  cursor: pointer; transition: all 0.18s;
+  flex: none;
+}
+.order-chip:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(150, 105, 70, 0.12); }
+.chip-top { display: flex; align-items: center; justify-content: space-between; }
+.chip-code { font-size: 14px; font-weight: 700; color: #3a2418; letter-spacing: 0.5px; }
+.chip-tag {
+  font-size: 10px; color: #c0763c;
+  padding: 2px 7px; border-radius: 8px;
+  background: #fbe8d4;
+}
+.chip-name { font-size: 12px; color: #4a2f20; margin-top: 6px; }
+.chip-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+.chip-spec {
+  font-size: 10px; color: #8a6a4f;
+  padding: 2px 7px; border-radius: 8px;
+  background: #f7ece0;
+}
+.chip-time { font-size: 10px; color: #a08a76; }

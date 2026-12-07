@@ -37,3 +37,12 @@ __screenshots__/
 
 # Vite
 *.timestamp-*-*.mjs
+
+# 本地工具配置（含 API Key，不上传）
+.spring-api-helper.json
+
+# 设计参考与交付物素材（体积大，非运行代码）
+.ref/
+MiYv/**/*.png
+MiYv/*.docx
+MiYv/*.zip

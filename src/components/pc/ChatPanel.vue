@@ -1,0 +1,94 @@
+<template>
+  <div class="chat" :class="{ full, enterable }" @click="onClick">
+    <img class="chat-peach" :src="chatPeach" alt="" />
+    <img class="chat-flower" :src="chatFlower" alt="" />
+
+    <h2 class="chat-title">蜜语</h2>
+    <IconHeart class="chat-heart" />
+    <p class="chat-sub">和我聊聊吧，关于甜，关于生活</p>
+
+    <div ref="listRef" class="msgs">
+      <div
+        v-for="(m, i) in messages"
+        :key="i"
+        class="bubble"
+        :class="m.from === 'bot' ? 'b1' : 'b2'"
+      >
+        <span>{{ m.text }}</span>
+        <IconHeart v-if="m.heart" class="ico-heart" />
+      </div>
+    </div>
+
+    <div class="input">
+      <input
+        :value="modelValue"
+        class="inp"
+        type="text"
+        :readonly="enterable"
+        placeholder="输入你的问题..."
+        @input="$emit('update:modelValue', $event.target.value)"
+        @keyup.enter="$emit('send')"
+      />
+      <button class="send" type="button" @click="onAction()">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M21 3L2.5 10.2l7.1 2.9L12.4 21z" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="chips">
+      <button
+        v-for="c in chips"
+        :key="c"
+        class="chip"
+        type="button"
+        @click="onAction(c)"
+      >
+        {{ c }}
+      </button>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { nextTick, ref, watch } from 'vue'
+import IconHeart from '@/components/icons/IconHeart.vue'
+import chatPeach from '@/assets/bg/chat-peach.png'
+import chatFlower from '@/assets/bg/chat-flower.png'
+
+const props = defineProps({
+  messages: { type: Array, required: true },
+  chips: { type: Array, required: true },
+  modelValue: { type: String, default: '' },
+  full: { type: Boolean, default: false },
+  enterable: { type: Boolean, default: false },
+})
+
+const emit = defineEmits(['update:modelValue', 'send', 'enter'])
+
+const listRef = ref(null)
+
+function onClick() {
+  if (props.enterable) emit('enter')
+}
+
+function onAction(chip) {
+  if (props.enterable) {
+    emit('enter')
+    return
+  }
+  emit('send', chip)
+}
+
+watch(
+  () => props.messages.length,
+  () => {
+    nextTick(() => {
+      const el = listRef.value
+      if (el) el.scrollTop = el.scrollHeight
+    })
+  },
+)
+</script>
+
+<style scoped src="../../styles/components/pc/ChatPanel.css"></style>
