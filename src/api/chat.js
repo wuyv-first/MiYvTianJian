@@ -1,4 +1,4 @@
-import { ApiError, errorText, getToken, newIdempotencyKey } from './http'
+import { ApiError, errorText, getToken, newIdempotencyKey, parseJson, request } from './http'
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api/v1'
 
@@ -14,7 +14,7 @@ function parseEventChunk(raw) {
   if (!dataLines.length) return null
   let data = null
   try {
-    data = JSON.parse(dataLines.join('\n'))
+    data = parseJson(dataLines.join('\n'))
   } catch {
     return null
   }
@@ -77,7 +77,10 @@ async function streamOnce({ sessionId, content, source, afterSeq, idempotencyKey
     if (parsed.event === 'error') {
       failure = { code: parsed.data?.code, retryable: Boolean(parsed.data?.retryable) }
     }
-    if (parsed.data?.session_id) sessionIdValue = parsed.data.session_id
+    if (parsed.event === 'session' && parsed.data?.id != null) {
+      sessionIdValue = String(parsed.data.id)
+    }
+    if (parsed.data?.session_id != null) sessionIdValue = String(parsed.data.session_id)
     onEvent?.(parsed.event, parsed.data, lastSeq)
   }
 
@@ -149,4 +152,12 @@ export async function sendChatMessage({
   }
 
   return { sessionId }
+}
+
+export function listChatMessages(sessionId) {
+  return request(`/ai/sessions/${sessionId}/messages`)
+}
+
+export function listChatSessions({ pageNum = 1, pageSize = 20 } = {}) {
+  return request('/ai/sessions', { query: { pageNum, pageSize } })
 }

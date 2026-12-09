@@ -116,7 +116,7 @@ export function buildQuery(query) {
   return text ? `?${text}` : ''
 }
 
-function parseJson(text) {
+export function parseJson(text) {
   return JSON.parse(
     text.replace(/([:,\[])\s*(-?\d{16,})(?=[,}\]\s])/g, (m, pre, num) => pre + "\u0022" + num + "\u0022"),
   )

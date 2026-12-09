@@ -50,13 +50,14 @@
 
 <script setup>
 import { ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { showToast } from 'vant'
 
 import { sendSmsCode, login } from '@/api/auth'
 import hero from '@/assets/deco/lg-hero.png'
 
 const router = useRouter()
+const route = useRoute()
 const phone = ref('')
 const code = ref('')
 const agreed = ref(false)
@@ -91,7 +92,8 @@ async function doLogin() {
   try {
     await login({ phone: phone.value, code: code.value, source: 'app' })
     showToast('登录成功')
-    setTimeout(() => router.replace('/home'), 400)
+    const redirect = route.query.redirect
+    setTimeout(() => router.replace(typeof redirect === 'string' && redirect ? redirect : '/home'), 400)
   } catch (err) {
     showToast(err?.message || '登录失败，请重试')
   } finally {

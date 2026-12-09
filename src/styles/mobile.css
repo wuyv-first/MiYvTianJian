@@ -83,3 +83,11 @@
   font-variant-numeric: lining-nums;
   color: var(--m-red);
 }
+
+.van-toast.van-popup {
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+}
+.van-toast.van-popup .van-toast__text {
+  color: #fff;
+}

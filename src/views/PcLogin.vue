@@ -27,13 +27,27 @@
           <el-form class="form" @submit.prevent="doLogin">
             <label class="field">
               <span class="f-label">手机号</span>
-              <el-input v-model="phone" class="f-input" type="tel" maxlength="11" placeholder="请输入 11 位手机号" />
+              <el-input
+                v-model="phone"
+                class="f-input"
+                type="tel"
+                inputmode="numeric"
+                placeholder="请输入 11 位手机号"
+                clearable
+                @input="onPhoneInput"
+              />
             </label>
 
             <label class="field">
               <span class="f-label">验证码</span>
               <div class="f-row">
-                <el-input v-model="code" class="f-input f-input--row" type="text" maxlength="6" placeholder="请输入验证码" />
+                <el-input
+                  v-model="code"
+                  class="f-input f-input--row"
+                  type="text"
+                  maxlength="6"
+                  placeholder="请输入验证码"
+                />
                 <el-button class="btn-code" :disabled="counting > 0" @click="sendCode">
                   {{ counting > 0 ? `${counting}s 后重试` : '获取验证码' }}
                 </el-button>
@@ -81,6 +95,14 @@ const phone = ref('')
 const code = ref('')
 const loading = ref(false)
 const counting = ref(0)
+
+function onPhoneInput(value) {
+  const raw = String(value ?? '')
+  if (/[^\d]/.test(raw)) {
+    ElMessage.warning({ message: '手机号只能输入数字，已移除非法字符', grouping: true })
+  }
+  phone.value = raw.replace(/[^\d]/g, '').slice(0, 11)
+}
 
 function goNav(path) {
   router.push(path)

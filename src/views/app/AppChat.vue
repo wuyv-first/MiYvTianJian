@@ -17,7 +17,10 @@
       <div v-for="(m, i) in messages" :key="i" class="cp-msg" :class="m.from === 'bot' ? 'bot' : 'me'">
         <img v-if="m.from === 'bot'" class="cp-av" :src="girl" alt="" />
         <div class="cp-msg-main">
-          <div class="cp-bubble" :class="m.from === 'bot' ? 'ai' : 'user'">
+          <div v-if="m.image" class="cp-img" @click="preview(m.image)">
+            <img :src="m.image" alt="" @error="onImgError($event)" />
+          </div>
+          <div v-if="m.text || m.from === 'bot'" class="cp-bubble" :class="m.from === 'bot' ? 'ai' : 'user'">
             <span v-if="m.text">{{ m.text }}</span>
             <span v-else class="cp-typing"><i></i><i></i><i></i></span>
             <span v-if="m.from === 'bot' && m.heart" class="cp-heart"> ♥</span>
@@ -44,10 +47,10 @@
       </div>
     </div>
 
-    <div class="cp-quick r1">
+    <div v-if="!pending" class="cp-quick r1">
       <span v-for="c in chips" :key="c" class="cp-chip" @click="quick(c)">{{ c }}</span>
     </div>
-    <div class="cp-quick r2">
+    <div v-if="!pending" class="cp-quick r2">
       <span
         v-for="e in emotions"
         :key="e"
@@ -57,14 +60,46 @@
       >{{ e }}</span>
     </div>
 
+    <div v-if="pending" class="cp-attach">
+      <div class="cp-attach-item">
+        <img :src="pending.url" alt="" @error="onImgError($event)" />
+        <span v-if="pending.status === 'uploading'" class="cp-attach-mask">
+          <van-loading size="30" color="#fdf3e7" />
+        </span>
+        <span v-else class="cp-attach-del" @click="clearPending">×</span>
+      </div>
+      <div class="cp-attach-tip">
+        {{ pending.status === 'uploading' ? '图片上传中，稍等一下…' : '图片准备好了，发送时会一起发出' }}
+      </div>
+    </div>
+
     <div class="cp-inputbar">
       <span class="cp-plus" @click="tool('更多')"><van-icon name="plus" /></span>
-      <input v-model="draft" class="cp-input" placeholder="说点什么..." @keydown.enter="send()" />
-      <span class="cp-send" :class="{ busy: sending }" @click="send()"><van-icon name="guide-o" /></span>
+      <input
+        v-model="draft"
+        class="cp-input"
+        :placeholder="pending ? '说说这张图片…' : '说点什么...'"
+        @keydown.enter="submit()"
+      />
+      <span class="cp-send" :class="{ busy: sending }" @click="submit()"><van-icon name="guide-o" /></span>
     </div>
 
     <div class="cp-tools">
-      <span @click="tool('相册')"><van-icon name="photo-o" /><em>相册</em></span>
+      <van-uploader
+        class="cp-uploader"
+        :after-read="afterRead"
+        :max-size="10 * 1024 * 1024"
+        :preview-image="false"
+        :disabled="uploading"
+        accept="image/*"
+        @oversize="onOversize"
+      >
+        <span class="cp-tool-btn" :class="{ busy: uploading }">
+          <van-loading v-if="uploading" size="36" />
+          <van-icon v-else name="photo-o" />
+          <em>{{ uploading ? '上传中' : '相册' }}</em>
+        </span>
+      </van-uploader>
       <span @click="tool('语音')"><van-icon name="volume-o" /><em>语音</em></span>
       <span @click="tool('推荐')"><van-icon name="like-o" /><em>推荐</em></span>
       <span @click="tool('表情')"><van-icon name="smile-o" /><em>表情</em></span>
@@ -83,9 +118,10 @@
 <script setup>
 import { nextTick, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import { showToast } from 'vant'
+import { showToast, showImagePreview } from 'vant'
 
 import { useChat } from '@/composables/useChat'
+import { uploadFile, getToken, clearSession } from '@/api/http'
 
 import deer from '@/assets/deco/chat-deer.png'
 import bearHead from '@/assets/deco/chat-bearheart.png'
@@ -94,14 +130,29 @@ import user from '@/assets/deco/chat-user.png'
 import drink from '@/assets/deco/chat-drink.png'
 
 const router = useRouter()
-const { messages, draft, chips, send, sending } = useChat({
+const { messages, draft, chips, send, sending, restore } = useChat({
   source: 'app',
+  requireAuth: true,
+  persist: true,
   notify: (message) => showToast(message),
+  onUnauthorized: () => requireLogin(),
 })
 
 const chatBox = ref(null)
+const uploading = ref(false)
+const pending = ref(null)
 const pick = ref('')
 const emotions = ['治愈低落', '缓解压力', '抚平烦躁', '不想说话']
+
+let loginTimer = null
+function requireLogin() {
+  showToast('请先登录后再聊')
+  if (loginTimer) return
+  loginTimer = setTimeout(() => {
+    loginTimer = null
+    router.push({ path: '/login', query: { redirect: '/chat' } })
+  }, 900)
+}
 
 function scrollBottom() {
   const el = chatBox.value
@@ -126,8 +177,120 @@ watch(
 
 async function quick(text) {
   pick.value = text
+  if (pending.value) {
+    showToast('图片请点发送按钮一起发出')
+    return
+  }
   await send(text)
 }
+
+function preview(url) {
+  if (url) showImagePreview([url])
+}
+
+function onImgError(e) {
+  const el = e?.target
+  if (el) el.src = drink
+}
+
+function onOversize() {
+  showToast('图片大小不能超过 10MB')
+}
+
+function clearPending() {
+  if (pending.value?.status === 'uploading') return
+  pending.value = null
+}
+
+async function afterRead(item) {
+  if (sending.value) {
+    showToast('小蜜正在回复，稍等一下再发吧')
+    return
+  }
+  if (pending.value) {
+    showToast('一次先发一张图片吧')
+    return
+  }
+  const first = Array.isArray(item) ? item[0] : item
+  if (!first?.file) return
+
+  const type = first.file.type || ''
+  if (type && !type.startsWith('image/')) {
+    showToast('只能选择图片文件哦')
+    return
+  }
+
+  const dataUrl = await readAsDataUrl(first.file)
+  if (!dataUrl) {
+    showToast('这张图片读不出来，换一张试试吧')
+    return
+  }
+
+  pending.value = {
+    file: first.file,
+    url: dataUrl,
+    serverUrl: '',
+    status: 'ready',
+  }
+
+  const el = document.querySelector('.cp-uploader input[type=file]')
+  if (el) el.value = ''
+}
+
+function readAsDataUrl(file) {
+  return new Promise((resolve) => {
+    const reader = new FileReader()
+    reader.onload = () => resolve(String(reader.result || ''))
+    reader.onerror = () => resolve('')
+    reader.readAsDataURL(file)
+  })
+}
+
+async function submit() {
+  if (sending.value) return
+  if (!getToken()) {
+    requireLogin()
+    return
+  }
+  const text = draft.value.trim()
+  const attach = pending.value
+  if (!text && !attach) {
+    showToast('先输入想问的内容吧')
+    return
+  }
+
+  let image = attach?.serverUrl || ''
+  if (attach?.file && !image) {
+    uploading.value = true
+    attach.status = 'uploading'
+    let data = null
+    try {
+      data = await uploadFile('/upload/image', attach.file)
+    } catch (err) {
+      attach.status = 'ready'
+      uploading.value = false
+      if (err?.code === 40101 || err?.code === 40102) {
+        clearSession()
+        requireLogin()
+      } else {
+        showToast(err?.message || '图片上传失败，请重试')
+      }
+      return
+    }
+    uploading.value = false
+    attach.status = 'ready'
+    if (!data?.url) {
+      showToast('图片上传失败，请重试')
+      return
+    }
+    image = data.url
+    attach.serverUrl = image
+  }
+
+  const ok = await send(text, { image })
+  if (ok || image) pending.value = null
+}
+
 function tool(name) {
   showToast(`${name}功能开发中`)
 }
@@ -138,7 +301,12 @@ function goProduct(id) {
   router.push(`/product/${id}`)
 }
 
-onMounted(scrollBottom)
+onMounted(async () => {
+  scrollBottom()
+  await restore()
+  await nextTick()
+  scrollBottom()
+})
 </script>
 
 <style scoped src="../../styles/views/app/AppChat.css"></style>

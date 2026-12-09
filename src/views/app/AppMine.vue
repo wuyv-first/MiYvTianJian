@@ -114,6 +114,7 @@ import { useRouter } from 'vue-router'
 import { showConfirmDialog, showSuccessToast, showToast } from 'vant'
 
 import { useTheme } from '@/composables/useTheme'
+import { clearChatState } from '@/composables/useChat'
 import { logout, getMe, getUserStats } from '@/api/auth'
 import { clearSession, getToken } from '@/api/http'
 
@@ -169,6 +170,7 @@ async function doLogout() {
   }
   try { await logout() } catch { clearSession() }
   localStorage.removeItem('miyu_nickname')
+  clearChatState('app')
   showSuccessToast('已退出登录')
   setTimeout(() => router.replace('/login'), 600)
 }
