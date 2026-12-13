@@ -65,6 +65,84 @@
           </div>
         </div>
       </div>
+
+      <div class="pp-comments">
+        <div class="pp-c-head">
+          <div class="pp-c-title m-hand">商品评价</div>
+          <div class="pp-c-sum" v-if="summary.total">
+            <div class="pp-c-score m-num">{{ summary.avgStar }}</div>
+            <div class="pp-c-score-box">
+              <div class="pp-c-stars">
+                <span v-for="n in 5" :key="n" class="pp-c-star" :class="{ on: n <= Math.round(summary.avgStar) }">★</span>
+              </div>
+              <div class="pp-c-total">共 <b>{{ summary.total }}</b> 条评价</div>
+            </div>
+          </div>
+        </div>
+
+        <div v-if="summary.total" class="pp-c-dist">
+          <div v-for="s in starDist" :key="s.star" class="pp-c-dist-row">
+            <span class="pp-c-dist-label">{{ s.star }}星</span>
+            <div class="pp-c-dist-bar">
+              <i :style="{ width: s.percent + '%' }"></i>
+            </div>
+            <span class="pp-c-dist-num">{{ s.count }}</span>
+          </div>
+        </div>
+
+        <div v-for="c in comments" :key="c.id" class="pp-c-card">
+          <div class="pp-c-top">
+            <div class="pp-c-user">
+              <img v-if="c.avatar" class="pp-c-avatar" :src="c.avatar" alt="" />
+              <span v-else class="pp-c-avatar pp-c-avatar-default">{{ (c.nickname || '顾')[0] }}</span>
+              <div class="pp-c-user-meta">
+                <div class="pp-c-nick">{{ c.nickname }}</div>
+                <div class="pp-c-time">{{ c.time }}</div>
+              </div>
+            </div>
+            <div class="pp-c-stars">
+              <span v-for="n in 5" :key="n" class="pp-c-star" :class="{ on: n <= c.star }">★</span>
+            </div>
+          </div>
+
+          <div v-if="c.text" class="pp-c-text">{{ c.text }}</div>
+
+          <div v-if="c.imgs.length" class="pp-c-imgs">
+            <img v-for="(p, k) in c.imgs" :key="k" class="pp-c-img" :src="p" alt="" />
+          </div>
+
+          <div v-if="c.appends.length" class="pp-c-appends">
+            <div v-for="(a, k) in c.appends" :key="a.id || k" class="pp-c-append">
+              <div class="pp-c-append-head">
+                <span class="pp-c-append-tag">追评</span>
+                <span class="pp-c-append-time">{{ a.time }}</span>
+              </div>
+              <div v-if="a.text" class="pp-c-append-text">{{ a.text }}</div>
+              <div v-if="a.imgs.length" class="pp-c-imgs">
+                <img v-for="(p, n) in a.imgs" :key="n" class="pp-c-img" :src="p" alt="" />
+              </div>
+            </div>
+          </div>
+
+          <div v-if="c.reply" class="pp-c-reply">
+            <div class="pp-c-reply-head">
+              <span class="pp-c-reply-tag">商家回复</span>
+              <span class="pp-c-reply-time">{{ c.replyTime }}</span>
+            </div>
+            <div class="pp-c-reply-text">{{ c.reply }}</div>
+          </div>
+        </div>
+
+        <div v-if="!summary.total" class="pp-c-empty">
+          <div class="pp-c-empty-ic">✦</div>
+          <div class="m-hand">还没有人留下评价</div>
+          <div class="pp-c-empty-sub">喝过之后，来告诉小蜜味道如何吧</div>
+        </div>
+
+        <div v-if="hasMore" class="pp-c-more" @click="loadMore">
+          {{ loading ? '加载中…' : '查看更多评价' }}
+        </div>
+      </div>
     </div>
 
     <div class="pp-bar">
@@ -82,12 +160,13 @@
 </template>
 
 <script setup>
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { showSuccessToast, showToast } from 'vant'
 
 import { useCart } from '@/composables/useCart'
 import { getProduct } from '@/api/products'
+import { getComments, getCommentSummary } from '@/api/comments'
 
 import hero from '@/assets/deco/dp-hero-clean.png'
 
@@ -105,6 +184,96 @@ const temps = ['热', '温', '冰']
 const sugars = ['全糖', '三分糖', '无糖']
 const adds = ['奶盖', '小芋圆']
 
+const comments = ref([])
+const summary = ref({ total: 0, avgStar: 0, starCounts: {} })
+const pageNum = ref(1)
+const pageSize = 5
+const loading = ref(false)
+const hasMore = computed(() => comments.value.length < summary.value.total)
+
+const starDist = computed(() => {
+  const counts = summary.value.starCounts || {}
+  const total = summary.value.total || 0
+  return [5, 4, 3, 2, 1].map((star) => {
+    const cnt = Number(counts[star] || counts[String(star)] || 0)
+    return { star, count: cnt, percent: total ? Math.round((cnt / total) * 100) : 0 }
+  })
+})
+
+function formatTime(t) {
+  if (!t) return ''
+  const d = new Date(String(t).replace(' ', 'T'))
+  if (Number.isNaN(d.getTime())) return String(t)
+  const m = String(d.getMonth() + 1).padStart(2, '0')
+  const day = String(d.getDate()).padStart(2, '0')
+  const hh = String(d.getHours()).padStart(2, '0')
+  const mm = String(d.getMinutes()).padStart(2, '0')
+  return `${m}月${day}日 ${hh}:${mm}`
+}
+
+function splitImgs(v) {
+  return (v || '').split(',').filter(Boolean)
+}
+
+function normalizeAppend(a) {
+  return {
+    id: a.id,
+    text: a.content || '',
+    time: formatTime(a.created_time || a.createdTime),
+    imgs: splitImgs(a.images),
+  }
+}
+
+function normalizeComment(c) {
+  return {
+    id: c.id,
+    nickname: c.nickname || '顾客',
+    avatar: c.avatar || '',
+    star: c.star || 5,
+    text: c.content || '',
+    time: formatTime(c.created_time || c.createdTime),
+    imgs: splitImgs(c.images),
+    reply: c.merchant_reply || c.merchantReply || '',
+    replyTime: formatTime(c.reply_time || c.replyTime),
+    appends: (Array.isArray(c.appends) ? c.appends : []).map(normalizeAppend),
+  }
+}
+
+async function loadSummary(productId) {
+  try {
+    const data = await getCommentSummary(productId)
+    if (data) {
+      summary.value = {
+        total: Number(data.total || 0),
+        avgStar: Number(data.avgStar || data.avg_star || 0),
+        starCounts: data.starCounts || data.star_counts || {},
+      }
+    }
+  } catch {
+    summary.value = { total: 0, avgStar: 0, starCounts: {} }
+  }
+}
+
+async function loadComments(productId, page = 1, append = false) {
+  loading.value = true
+  try {
+    const data = await getComments({ productId, pageNum: page, pageSize })
+    const rows = Array.isArray(data?.list) ? data.list : Array.isArray(data) ? data : []
+    const mapped = rows.map(normalizeComment)
+    comments.value = append ? [...comments.value, ...mapped] : mapped
+    pageNum.value = page
+  } catch {
+    if (!append) comments.value = []
+  } finally {
+    loading.value = false
+  }
+}
+
+function loadMore() {
+  if (loading.value || !hasMore.value) return
+  loadComments(product.value.id, pageNum.value + 1, true)
+}
+
 onMounted(async () => {
   try {
     const data = await getProduct(route.params.id)
@@ -116,6 +285,8 @@ onMounted(async () => {
       image: data.image || '',
       desc: data.healing_desc || data.description || '',
     }
+    loadSummary(data.id)
+    loadComments(data.id)
   } catch {
     showToast('商品不存在')
     router.replace('/products')

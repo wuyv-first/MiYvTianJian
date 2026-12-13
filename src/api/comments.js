@@ -6,6 +6,12 @@ export function getComments({ productId, pageNum = 1, pageSize = 10 } = {}) {
   })
 }
 
+export function getCommentSummary(productId) {
+  return request('/comments/summary', {
+    query: { productId },
+  })
+}
+
 export function getMyComments({ pageNum = 1, pageSize = 10 } = {}) {
   return request('/comments/mine', {
     query: { page_num: pageNum, page_size: pageSize },

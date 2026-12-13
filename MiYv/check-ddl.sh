@@ -6,7 +6,7 @@ SQL_FILE="${1:-schema.sql}"
 DB=miyu
 PASS=root
 MYSQL_VERSION="${MYSQL_VERSION:-8.0.36}"
-EXPECT_TABLES=27
+EXPECT_TABLES=28
 BAD_DIR="${BAD_DDL_DIR:-tests/bad_ddl}"
 
 BASELINE=$(mktemp); NEG=$(mktemp)

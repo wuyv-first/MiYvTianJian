@@ -3,7 +3,7 @@
 -- 约定：表名统一 t_ 前缀；主键雪花，无自增；时间 DATETIME(3)；金额 DECIMAL；
 --       逻辑删除使用 BIGINT，未删为 0、已删为本行 id（保证唯一键可复用）
 --       分片：MVP 单库单表，user_id 为预留分片键，订单号保留基因位
--- 结构：第1段 建库基线（27表，可整段执行）；第2段 关键DML（含MyBatis占位符，禁止source）
+-- 结构：第1段 建库基线（28表，可整段执行）；第2段 关键DML（含MyBatis占位符，禁止source）
 --       MVP 未上线、无存量库，故不设升级脚本；上线后从 V1 基线重起 Flyway 版本链
 
 -- >>> BASELINE 以下为建库基线，新环境执行本段（到 BASELINE END 为止）
@@ -551,6 +551,28 @@ CREATE TABLE `t_user_coupon` (
   KEY `idx_coupon` (`coupon_id`),
   KEY `idx_order` (`order_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT '用户优惠券表（券实例，不物理删除）';
+
+CREATE TABLE `t_user_memory` (
+  `id`             BIGINT UNSIGNED NOT NULL                COMMENT '记忆ID，雪花算法',
+  `user_id`        BIGINT UNSIGNED NOT NULL                COMMENT '用户ID，跨会话记忆归属，预留分片键',
+  `memory_key`     VARCHAR(64)     NOT NULL                 COMMENT '记忆键，同一用户内唯一，如 sweet_pref/favorite_product',
+  `memory_value`   VARCHAR(500)    NOT NULL                 COMMENT '记忆值，自然语言事实，供总控模型注入提示词',
+  `memory_type`    VARCHAR(20)     NOT NULL DEFAULT 'PREF'  COMMENT 'PREF偏好/FACT事实/EVENT事件',
+  `confidence`     DECIMAL(3,2)    NOT NULL DEFAULT 0.80   COMMENT '置信度 0.00-1.00，低于阈值不注入',
+  `source_session_id` BIGINT UNSIGNED DEFAULT NULL          COMMENT '产生该记忆的会话ID，NULL为系统写入',
+  `hit_count`      INT UNSIGNED    NOT NULL DEFAULT 0       COMMENT '被注入次数，用于热度排序',
+  `last_hit_time`  DATETIME(3)     DEFAULT NULL             COMMENT '最近一次注入时间',
+  `status`         TINYINT         NOT NULL DEFAULT 1       COMMENT '1有效 0失效',
+  `version`        INT UNSIGNED    NOT NULL DEFAULT 0       COMMENT '乐观锁版本',
+  `deleted`        BIGINT UNSIGNED NOT NULL DEFAULT 0       COMMENT '逻辑删除 0未删，已删时为本行id',
+  `created_time`   DATETIME(3)     NOT NULL DEFAULT CURRENT_TIMESTAMP(3) COMMENT '创建时间',
+  `updated_time`   DATETIME(3)     NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3) COMMENT '更新时间',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_user_key_del` (`user_id`, `memory_key`, `deleted`),
+  KEY `idx_user_status_hit` (`user_id`, `status`, `deleted`, `hit_count`),
+  CONSTRAINT `ck_memory_type` CHECK (`memory_type` IN ('PREF','FACT','EVENT')),
+  CONSTRAINT `ck_memory_conf` CHECK (`confidence` >= 0.00 AND `confidence` <= 1.00)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT '用户长期记忆表（跨会话，供总控模型注入）';
 
 -- <<< BASELINE END
 
