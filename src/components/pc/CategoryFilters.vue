@@ -1,5 +1,5 @@
 <template>
-  <div class="filters">
+  <div class="filters" :class="{ inline: inline }">
     <button
       v-for="f in filters"
       :key="f.label"
@@ -16,6 +16,7 @@
 <script setup>
 defineProps({
   filters: { type: Array, required: true },
+  inline: { type: Boolean, default: false },
 })
 
 defineEmits(['pick'])

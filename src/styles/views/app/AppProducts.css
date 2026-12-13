@@ -51,14 +51,24 @@
 }
 
 .pr-tabs {
-  position: absolute; left: 44px; top: 300px; display: flex; gap: 18px; align-items: center;
+  position: absolute; left: 44px; top: 300px; right: 44px;
+  display: flex; gap: 14px; align-items: center;
+  overflow-x: auto; overflow-y: hidden;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
 }
+.pr-tabs::-webkit-scrollbar { display: none; }
 .pr-tab {
-  height: 84px; padding: 0 34px; border-radius: 999px;
+  flex: 0 0 auto; white-space: nowrap;
+  height: 84px; padding: 0 30px; border-radius: 999px;
   background: #fdf8f1; border: 2px solid #e8d7c5;
   display: inline-flex; align-items: center; gap: 8px;
-  font-size: 34px; color: #7a4a32; cursor: pointer;
+  font-size: 32px; color: #7a4a32; cursor: pointer;
   box-shadow: 0 5px 12px rgba(150, 100, 60, 0.08);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease,
+    color 0.16s ease, border-color 0.16s ease;
+}
+.pr-tab:active {
+  transform: scale(0.95);
 }
 .pr-tab em {
   font-style: normal; font-size: 24px; color: #b99a86;
@@ -66,6 +76,7 @@
 .pr-tab.on {
   background: linear-gradient(135deg, #a9542f, #8a4527);
   border-color: transparent; color: #fdf3e7;
+  box-shadow: 0 8px 18px rgba(138, 69, 39, 0.26);
 }
 .pr-tab.on em { color: #f0d3c1; }
 
@@ -74,6 +85,12 @@
   background: #fdf8f1; border: 2px solid #ecdcc9; border-radius: 28px;
   box-shadow: 0 10px 22px rgba(150, 100, 60, 0.09);
   cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.pr-card:active {
+  transform: scale(0.985);
+  box-shadow: 0 4px 12px rgba(150, 100, 60, 0.12);
+  border-color: #e2cdb8;
 }
 .pr-photo {
   position: absolute; left: 12px; top: 12px; width: 208px; height: 208px;
@@ -111,12 +128,17 @@
   color: #fff6ec; font-size: 40px;
   display: flex; align-items: center; justify-content: center;
   box-shadow: 0 6px 14px rgba(168, 59, 40, 0.24);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.pr-add:active {
+  transform: scale(0.9);
+  box-shadow: 0 3px 8px rgba(168, 59, 40, 0.3);
 }
 
 .pr-empty { position: absolute; left: 0; top: 640px; width: 1152px; text-align: center; }
-.pr-empty-ic { width: 260px; height: auto; object-fit: contain; }
-.pr-empty { font-size: 44px; color: #8a5a42; }
-.pr-empty-sub { margin-top: 12px; font-size: 28px; color: #a98b78; }
+.pr-empty-ic { width: 260px; height: auto; object-fit: contain; display: block; margin: 0 auto 18px; }
+.pr-empty .m-hand { font-size: 44px; color: #8a5a42; line-height: 1.35; }
+.pr-empty-sub { font-size: 26px; color: #b3937e; margin-top: 12px; line-height: 1.4; }
 
 .pr-sparse {
   position: absolute; left: 44px; top: 950px; width: 1064px; height: 400px;

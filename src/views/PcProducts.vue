@@ -16,7 +16,9 @@
           <p class="pt-sub">严选好味，等你挑选</p>
         </div>
 
-        <CategoryFilters :filters="filters" @pick="pickFilter" />
+        <div class="list-filters">
+          <CategoryFilters :filters="filters" inline @pick="pickFilter" />
+        </div>
 
         <div class="list-grid">
           <ProductCard
@@ -81,7 +83,7 @@ function colLeft(i) {
 
 function rowTop(i) {
   const row = Math.floor(i / cols)
-  return 170 + row * 230
+  return 208 + row * 230
 }
 
 function goNav(path) {

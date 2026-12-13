@@ -60,6 +60,11 @@
   cursor: pointer;
   border-bottom: 2px solid transparent;
   letter-spacing: 0.3px;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.tab:hover {
+  color: #b0453a;
 }
 
 .tab.on {
@@ -78,13 +83,19 @@
 }
 
 .order-card {
-  border-radius: 10px;
+  border-radius: 12px;
   background: #fdf8f2;
   border: 1px solid #f0e3d6;
   box-shadow: 0 4px 14px rgba(160, 110, 80, 0.08);
   box-sizing: border-box;
   padding: 14px 18px;
   margin-bottom: 12px;
+  transition: box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.order-card:hover {
+  box-shadow: 0 8px 22px rgba(160, 110, 80, 0.14);
+  border-color: #ecd7c4;
 }
 
 .o-head {
@@ -205,7 +216,7 @@
   font-size: 11px;
   color: #8a5a48;
   cursor: pointer;
-  transition: background 0.15s;
+  transition: background 0.15s, transform 0.16s ease, border-color 0.16s ease;
   margin-left: 0;
 }
 
@@ -216,14 +227,25 @@
   color: #8a5a48;
 }
 
+.btn-o:active {
+  transform: scale(0.95);
+}
+
 .empty {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 60px 0;
-  color: #c7b7a8;
+  gap: 12px;
+  padding: 64px 0;
+  color: #a98a76;
 }
 
-.empty svg { width: 56px; height: 56px; margin-bottom: 10px; }
-.empty p { margin: 0; font-size: 13px; }
+.empty svg {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 4px;
+  color: #d3b39a;
+  opacity: 0.9;
+}
+.empty p { margin: 0; font-size: 13px; line-height: 20px; }

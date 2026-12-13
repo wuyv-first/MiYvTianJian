@@ -28,6 +28,9 @@ coverage
 
 .eslintcache
 
+# Local UI audit screenshots
+shots/
+
 # Cypress
 /cypress/videos/
 /cypress/screenshots/

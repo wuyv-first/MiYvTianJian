@@ -2,6 +2,7 @@ import './styles/theme.css'
 import './styles/mobile.css'
 import 'element-plus/dist/index.css'
 import 'vant/lib/index.css'
+import './styles/element-theme.css'
 
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'

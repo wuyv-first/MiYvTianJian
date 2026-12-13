@@ -105,8 +105,14 @@
   gap: 14px;
   padding: 14px;
   border-radius: 12px;
-  background: #fff;
+  background: #fffdf9;
   border: 1px solid #f2e3d5;
+  transition: box-shadow 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.review-item:hover {
+  box-shadow: 0 6px 18px rgba(160, 110, 70, 0.1);
+  border-color: #ecd9c8;
 }
 
 .review-cover {

@@ -273,13 +273,17 @@
 .bar {
   width: 100%;
   max-width: 36px;
-  background: linear-gradient(180deg, #e67a64 0%, #c04a3b 100%);
+  background: linear-gradient(180deg, #e08b62 0%, #b8503c 100%);
   border-radius: 6px 6px 2px 2px;
   position: relative;
-  transition: filter 0.15s;
+  box-shadow: 0 4px 10px rgba(184, 80, 60, 0.18);
+  transition: filter 0.15s, box-shadow 0.15s;
 }
 
-.bar:hover { filter: brightness(1.08); }
+.bar:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 6px 14px rgba(184, 80, 60, 0.26);
+}
 
 .bar-val {
   position: absolute;

@@ -52,11 +52,17 @@
   font-family: 'Noto Serif SC', serif; font-size: 44px; color: #7a4a32;
   cursor: pointer; white-space: nowrap; padding: 0;
   box-shadow: 0 6px 14px rgba(150, 100, 60, 0.08);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease,
+    color 0.16s ease, border-color 0.16s ease;
+}
+.hp-chip:active {
+  transform: scale(0.95);
 }
 .hp-chip :deep(.van-icon) { font-size: 38px; color: #a8705a; }
 .hp-chip.on {
   background: linear-gradient(135deg, #a9542f, #8a4527);
   border-color: transparent; color: #fdf3e7;
+  box-shadow: 0 8px 18px rgba(138, 69, 39, 0.24);
 }
 .hp-chip.on :deep(.van-icon) { color: #fdf3e7; }
 .hp-chip.c0 { left: 57px;  top: 677px; width: 277px; height: 94px; }
@@ -101,6 +107,11 @@
   background: #fdf8f1; border: 2px solid #ecdcc9; border-radius: 34px;
   box-shadow: 0 12px 28px rgba(150, 100, 60, 0.1);
   cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.hp-rec-card:active {
+  transform: scale(0.99);
+  box-shadow: 0 6px 18px rgba(150, 100, 60, 0.14);
 }
 .hp-rec-photo {
   position: absolute; left: 16px; top: 43px;
@@ -120,6 +131,11 @@
   color: #fff6ec; font-size: 34px; font-family: 'Noto Serif SC', serif;
   display: inline-flex; align-items: center; justify-content: center; gap: 12px;
   cursor: pointer; box-shadow: 0 8px 16px rgba(168, 59, 40, 0.25);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.hp-rec-btn:active {
+  transform: scale(0.94);
+  box-shadow: 0 4px 10px rgba(168, 59, 40, 0.3);
 }
 .hp-btn-heart { color: #ffd9cf; font-size: 28px; }
 .hp-rec-tape {
@@ -141,6 +157,11 @@
   position: absolute; top: 1472px; width: 518px; height: 241px;
   background: #fdf8f1; border: 2px solid #ecdcc9; border-radius: 30px;
   box-shadow: 0 10px 22px rgba(150, 100, 60, 0.09); cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.hp-hot-card:active {
+  transform: scale(0.98);
+  box-shadow: 0 5px 14px rgba(150, 100, 60, 0.14);
 }
 .hp-hot-card.left { left: 44px; }
 .hp-hot-card.right { left: 574px; }
@@ -149,22 +170,33 @@
   width: 214px; height: 210px; border-radius: 22px; overflow: hidden;
 }
 .hp-hot-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.hp-hot-name { position: absolute; left: 256px; top: 35px; font-size: 40px; line-height: 1.1; font-weight: 600; color: #4b2f22; }
-.hp-hot-desc { position: absolute; left: 259px; top: 89px; font-size: 25px; line-height: 1.2; color: #9a7059; }
-.hp-hot-price { position: absolute; left: 265px; top: 154px; font-size: 56px; line-height: 1; }
-.hp-hot-price i { font-size: 32px; font-style: normal; margin-right: 4px; }
+.hp-hot-name {
+  position: absolute; left: 250px; top: 36px; max-width: 250px;
+  font-size: 36px; line-height: 1.18; font-weight: 600; color: #4b2f22;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.hp-hot-desc {
+  position: absolute; left: 252px; top: 92px; max-width: 246px;
+  font-size: 24px; line-height: 1.3; color: #9a7059;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.hp-hot-price { position: absolute; left: 256px; top: 152px; font-size: 54px; line-height: 1; }
+.hp-hot-price i { font-size: 31px; font-style: normal; margin-right: 4px; }
 .hp-hot-btn {
-  position: absolute; right: 8px; top: 156px;
-  width: 128px; height: 59px; border-radius: 999px;
+  position: absolute; right: 16px; bottom: 20px;
+  width: 126px; height: 58px; border-radius: 999px;
   background: linear-gradient(135deg, #c94a38, #a83b28);
-  color: #fff6ec; font-size: 28px;
+  color: #fff6ec; font-size: 27px;
   display: inline-flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 14px rgba(168, 59, 40, 0.22);
 }
 .hp-hot-sakura {
-  position: absolute; left: 446px; top: -24px; width: 114px; height: 92px; object-fit: contain;
+  position: absolute; right: -18px; top: -52px; width: 106px; height: 86px;
+  object-fit: contain; pointer-events: none;
 }
 .hp-hot-heart {
-  position: absolute; left: 462px; top: -4px; width: 88px; height: 72px; object-fit: contain;
+  position: absolute; right: -14px; top: -40px; width: 80px; height: 66px;
+  object-fit: contain; pointer-events: none;
 }
 
 /* ---------- foot deco ---------- */

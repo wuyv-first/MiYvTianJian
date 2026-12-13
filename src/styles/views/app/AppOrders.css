@@ -33,7 +33,10 @@
   position: absolute; left: 56px; top: 302px; display: flex; gap: 40px; align-items: flex-end;
   font-size: 42px; color: #9a7059;
 }
-.op-tab { cursor: pointer; padding-bottom: 10px; position: relative; }
+.op-tab {
+  cursor: pointer; padding-bottom: 10px; position: relative;
+  transition: color 0.16s ease;
+}
 .op-tab.on { color: #b0382c; font-weight: 600; }
 .op-tab.on::after {
   content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
@@ -73,7 +76,9 @@
   height: 66px; padding: 0 28px; border-radius: 999px;
   display: inline-flex; align-items: center; justify-content: center;
   font-size: 28px; cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
 }
+.op-btn:active { transform: scale(0.95); }
 .op-btn.ghost { border: 2px solid #e0cbb6; color: #8a5a42; background: #fdf8f1; }
 .op-btn.solid { background: linear-gradient(135deg, #d99a5c, #b97b3f); color: #fff6ec; }
 .op-btn.pay { background: linear-gradient(135deg, #d9665a, #b8422f); color: #fff6ec; }

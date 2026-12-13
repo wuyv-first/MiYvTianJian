@@ -151,12 +151,15 @@
 .rv-ap-submit.disabled { opacity: 0.6; pointer-events: none; }
 
 .rv-empty {
-  position: absolute; left: 48px; top: 700px; width: 1056px;
-  display: flex; flex-direction: column; align-items: center; gap: 18px;
-  font-size: 46px; color: #8a5a42;
+  position: absolute; left: 48px; top: 660px; width: 1056px;
+  display: flex; flex-direction: column; align-items: center; gap: 24px;
 }
-.rv-empty-ic { width: 240px; height: 240px; object-fit: contain; opacity: 0.85; }
-.rv-empty-sub { font-size: 28px; color: #a98a76; }
+.rv-empty-ic {
+  width: 258px; height: auto; object-fit: contain;
+  opacity: 0.9; display: block; margin-bottom: 4px;
+}
+.rv-empty .m-hand { font-size: 46px; line-height: 1.35; color: #8a5a42; }
+.rv-empty-sub { font-size: 28px; line-height: 1.4; color: #a98a76; }
 
 .rv-homebar {
   position: absolute; left: 50%; bottom: 26px; width: 200px; height: 10px;

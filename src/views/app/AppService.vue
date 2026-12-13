@@ -38,7 +38,8 @@
       </div>
 
       <div v-if="!messages.length" class="sv-empty">
-        <div class="m-hand">还没有对话哦</div>
+        <div class="sv-empty-ic">✉</div>
+        <div class="sv-empty-t m-hand">还没有对话哦</div>
         <div class="sv-empty-sub">有问题随时找店长，我们都在</div>
       </div>
     </div>

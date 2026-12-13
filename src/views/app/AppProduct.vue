@@ -1,76 +1,116 @@
 <template>
   <div class="pp">
-    <div class="pp-bg"></div>
+    <div class="pp-hero-wrap">
+      <img class="pp-hero" :src="hero" alt="" />
+      <div class="pp-hero-mask"></div>
+    </div>
 
-    <img class="pp-hero" :src="hero" alt="" />
-    <span class="pp-back" @click="router.back()"><van-icon name="arrow-left" /></span>
-    <span class="pp-share" @click="share"><van-icon name="share-o" /></span>
+    <span class="pp-icon-btn pp-back" @click="router.back()"><van-icon name="arrow-left" /></span>
+    <span class="pp-icon-btn pp-share" @click="share"><van-icon name="share-o" /></span>
 
     <div class="pp-sheet">
       <div class="pp-title-row">
         <div class="pp-name m-hand">{{ product.name }}</div>
-        <div class="pp-price m-price"><i>¥</i>{{ product.price }}</div>
+        <div class="pp-price"><i>¥</i>{{ product.price }}</div>
       </div>
-      <div class="pp-tagline">
-        <span class="pp-tag-ic">❀</span> 情绪标签：添甜开心 · 治愈低落 <span class="pp-tag-heart">♥</span>
-      </div>
-      <div class="pp-divider"></div>
+      <p class="pp-desc">{{ product.desc || '现点现做，热饮暖胃，冷饮清甜，随你心情挑一杯。' }}</p>
 
-      <div class="pp-group">
-        <div class="pp-g-head"><span class="pp-g-ic g1">🌡</span>温度</div>
-        <div class="pp-opts">
-          <span
-            v-for="o in temps"
-            :key="o"
-            class="pp-opt"
-            :class="{ on: temp === o }"
-            @click="temp = o"
-          >{{ o }}</span>
+      <div class="pp-tags">
+        <span class="pp-tag"><van-icon name="flower-o" />添甜开心</span>
+        <span class="pp-tag"><van-icon name="good-job-o" />治愈低落</span>
+        <span class="pp-tag"><van-icon name="fire-o" />现煮茶底</span>
+      </div>
+
+      <div class="pp-block">
+        <div class="pp-block-head">
+          <div class="pp-block-title">选规格</div>
+          <div class="pp-block-sub">口味随心意，一步就好</div>
         </div>
-      </div>
+        <div class="pp-block-line"></div>
 
-      <div class="pp-group">
-        <div class="pp-g-head"><span class="pp-g-ic g2">🧋</span>甜度</div>
-        <div class="pp-opts">
-          <span
-            v-for="o in sugars"
-            :key="o"
-            class="pp-opt"
-            :class="{ on: sugar === o }"
-            @click="sugar = o"
-          >{{ o }}</span>
-        </div>
-      </div>
-
-      <div class="pp-group">
-        <div class="pp-g-head"><span class="pp-g-ic g3">🍧</span>加料</div>
-        <div class="pp-opts">
-          <span
-            v-for="o in adds"
-            :key="o"
-            class="pp-opt"
-            :class="{ on: add === o }"
-            @click="add = o"
-          >{{ o }}</span>
-        </div>
-      </div>
-
-      <div class="pp-group">
-        <div class="pp-g-head"><span class="pp-g-ic g4">🧺</span>备注</div>
-        <div class="pp-remark">
-          <input v-model="remark" class="pp-remark-input" maxlength="100" placeholder="想对店里说点什么…" />
-          <div class="pp-remark-foot">
-            <span>如少冰、少糖、过敏提醒等</span>
-            <span>{{ remark.length }}/100</span>
+        <div class="pp-group">
+          <div class="pp-g-head">
+            <span class="pp-g-ic g1"><van-icon name="hot-o" /></span>
+            <span class="pp-g-label">温度</span>
+            <span class="pp-g-hint">单选</span>
+          </div>
+          <div class="pp-opts">
+            <span
+              v-for="o in temps"
+              :key="o"
+              class="pp-opt"
+              :class="{ on: temp === o }"
+              @click="temp = o"
+            >{{ o }}</span>
           </div>
         </div>
+
+        <div class="pp-group">
+          <div class="pp-g-head">
+            <span class="pp-g-ic g2"><van-icon name="smile-o" /></span>
+            <span class="pp-g-label">甜度</span>
+            <span class="pp-g-hint">单选</span>
+          </div>
+          <div class="pp-opts">
+            <span
+              v-for="o in sugars"
+              :key="o"
+              class="pp-opt"
+              :class="{ on: sugar === o }"
+              @click="sugar = o"
+            >{{ o }}</span>
+          </div>
+        </div>
+
+        <div class="pp-group">
+          <div class="pp-g-head">
+            <span class="pp-g-ic g3"><van-icon name="gift-o" /></span>
+            <span class="pp-g-label">加料</span>
+            <span class="pp-g-hint">单选</span>
+          </div>
+          <div class="pp-opts">
+            <span
+              v-for="o in adds"
+              :key="o"
+              class="pp-opt"
+              :class="{ on: add === o }"
+              @click="add = o"
+            >{{ o }}</span>
+          </div>
+        </div>
+
+        <div class="pp-group">
+          <div class="pp-g-head">
+            <span class="pp-g-ic g4"><van-icon name="edit" /></span>
+            <span class="pp-g-label">备注</span>
+            <span class="pp-g-hint">选填</span>
+          </div>
+          <div class="pp-remark">
+            <div class="pp-remark-box">
+              <input v-model="remark" class="pp-remark-input" maxlength="100" placeholder="想对店里说点什么…" />
+              <div class="pp-remark-foot">
+                <span>如少冰、少糖、过敏提醒等</span>
+                <em>{{ remark.length }}/100</em>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pp-sel">
+          <span class="pp-sel-label">已选</span>
+          <span class="pp-sel-val">{{ temp }}</span>
+          <span class="pp-sel-dot">·</span>
+          <span class="pp-sel-val">{{ sugar }}</span>
+          <span class="pp-sel-dot">·</span>
+          <span class="pp-sel-val">{{ add }}</span>
+        </div>
       </div>
 
-      <div class="pp-comments">
+      <div class="pp-block pp-comments">
         <div class="pp-c-head">
           <div class="pp-c-title m-hand">商品评价</div>
           <div class="pp-c-sum" v-if="summary.total">
-            <div class="pp-c-score m-num">{{ summary.avgStar }}</div>
+            <div class="pp-c-score">{{ summary.avgStar }}</div>
             <div class="pp-c-score-box">
               <div class="pp-c-stars">
                 <span v-for="n in 5" :key="n" class="pp-c-star" :class="{ on: n <= Math.round(summary.avgStar) }">★</span>
@@ -94,7 +134,7 @@
           <div class="pp-c-top">
             <div class="pp-c-user">
               <img v-if="c.avatar" class="pp-c-avatar" :src="c.avatar" alt="" />
-              <span v-else class="pp-c-avatar pp-c-avatar-default">{{ (c.nickname || '顾')[0] }}</span>
+              <span v-else class="pp-c-avatar pp-c-avatar-default"><van-icon name="user-o" /></span>
               <div class="pp-c-user-meta">
                 <div class="pp-c-nick">{{ c.nickname }}</div>
                 <div class="pp-c-time">{{ c.time }}</div>
@@ -135,15 +175,18 @@
 
         <div v-if="!summary.total" class="pp-c-empty">
           <div class="pp-c-empty-ic">✦</div>
-          <div class="m-hand">还没有人留下评价</div>
+          <div class="pp-c-empty-title m-hand">还没有人留下评价</div>
           <div class="pp-c-empty-sub">喝过之后，来告诉小蜜味道如何吧</div>
         </div>
 
-        <div v-if="hasMore" class="pp-c-more" @click="loadMore">
+        <div v-if="hasMore" class="pp-c-more" :class="{ off: loading }" @click="loadMore">
+          <van-icon :name="loading ? 'replay' : 'arrow-down'" />
           {{ loading ? '加载中…' : '查看更多评价' }}
         </div>
       </div>
     </div>
+
+    <div class="pp-sheet-fade"></div>
 
     <div class="pp-bar">
       <span class="pp-cart" @click="router.push('/cart')">

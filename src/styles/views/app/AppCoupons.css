@@ -23,6 +23,11 @@
   width: 92px; height: 92px; border-radius: 50%; background: #fdf8f1; color: #5c3a2b;
   display: flex; align-items: center; justify-content: center; font-size: 42px; cursor: pointer;
   box-shadow: 0 6px 14px rgba(150, 100, 60, 0.14);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.cp-back:active {
+  transform: scale(0.92);
+  box-shadow: 0 3px 8px rgba(150, 100, 60, 0.2);
 }
 .cp-title { font-size: 82px; line-height: 1; color: #8a3f22; }
 .cp-daytag {
@@ -38,7 +43,10 @@
   position: absolute; left: 56px; top: 300px; display: flex; gap: 54px; align-items: flex-end;
   font-size: 42px; color: #9a7059;
 }
-.cp-tab { cursor: pointer; padding-bottom: 10px; position: relative; }
+.cp-tab {
+  cursor: pointer; padding-bottom: 10px; position: relative;
+  transition: color 0.16s ease;
+}
 .cp-tab.on { color: #b0382c; font-weight: 600; }
 .cp-tab.on::after {
   content: ''; position: absolute; left: 50%; bottom: 0; width: 68px; height: 12px;
@@ -51,6 +59,11 @@
   box-shadow: 0 10px 24px rgba(160, 116, 78, 0.13);
   display: flex; align-items: center;
   border: 2px solid #f2e3cf;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.cp-card:active {
+  transform: scale(0.985);
+  box-shadow: 0 6px 16px rgba(160, 116, 78, 0.16);
 }
 .cp-card.off { opacity: 0.55; }
 .cp-left {
@@ -84,6 +97,11 @@
   display: inline-flex; align-items: center; justify-content: center;
   font-size: 32px; cursor: pointer;
   box-shadow: 0 8px 16px rgba(184, 66, 47, 0.24);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.cp-get:active {
+  transform: scale(0.93);
+  box-shadow: 0 4px 10px rgba(184, 66, 47, 0.3);
 }
 .cp-get.done {
   background: #fdfaf4; border: 2px solid #e0cbb6; color: #8a5a42; box-shadow: none;

@@ -136,10 +136,14 @@
   font-size: 32px; color: #8a5a42; white-space: nowrap;
   box-shadow: 0 5px 12px rgba(150, 100, 60, 0.09);
   cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease,
+    color 0.16s ease, border-color 0.16s ease;
 }
+.cp-chip:active { transform: scale(0.95); }
 .cp-chip.on {
   background: linear-gradient(135deg, #d9665a, #b8422f);
   border-color: transparent; color: #fff3ea;
+  box-shadow: 0 8px 16px rgba(184, 66, 47, 0.24);
 }
 
 .cp-attach {
@@ -172,7 +176,7 @@
 .cp-attach-tip { font-size: 30px; line-height: 1.5; color: #8a5a42; }
 
 .cp-inputbar {
-  position: absolute; left: 44px; top: 1704px; width: 1064px; height: 108px;
+  position: absolute; left: 44px; top: 1672px; width: 1064px; height: 108px;
   display: flex; align-items: center; gap: 20px;
   z-index: 6;
 }
@@ -183,6 +187,11 @@
   font-size: 48px; color: #a2472e;
   box-shadow: 0 6px 14px rgba(150, 100, 60, 0.12);
   cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+.cp-plus:active {
+  transform: scale(0.92);
+  box-shadow: 0 3px 8px rgba(150, 100, 60, 0.18);
 }
 .cp-input {
   flex: 1; height: 100px; border-radius: 999px; border: 2px solid #eedcc8;
@@ -196,17 +205,26 @@
   color: #fff; font-size: 46px;
   display: flex; align-items: center; justify-content: center;
   cursor: pointer; box-shadow: 0 8px 16px rgba(184, 66, 47, 0.28);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.cp-send:active {
+  transform: scale(0.92);
+  box-shadow: 0 4px 10px rgba(184, 66, 47, 0.32);
 }
 .cp-send.busy { opacity: 0.6; }
 
 .cp-tools {
-  position: absolute; left: 0; top: 1816px; width: 1152px;
-  display: flex; justify-content: space-around; padding: 0 140px;
+  position: absolute; left: 0; top: 1800px; width: 1152px;
+  display: flex; justify-content: space-around; padding: 0 150px;
   font-size: 30px; color: #8a5a42;
   z-index: 6;
 }
-.cp-tools span { display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
-.cp-tools em { font-style: normal; font-size: 22px; color: #9a7059; }
+.cp-tools span {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  cursor: pointer; transition: transform 0.16s ease, color 0.16s ease;
+}
+.cp-tools span:active { transform: scale(0.92); }
+.cp-tools em { font-style: normal; font-size: 22px; color: #9a7059; line-height: 1.2; }
 
 .cp-uploader { display: inline-flex; }
 .cp-uploader :deep(.van-uploader__input-wrapper) { display: flex; }

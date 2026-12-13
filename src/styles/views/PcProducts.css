@@ -50,6 +50,16 @@
   pointer-events: none;
 }
 
+.list-filters {
+  position: absolute;
+  left: 88px;
+  right: auto;
+  top: 166px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
 .list-grid :deep(.card) {
   pointer-events: auto;
 }

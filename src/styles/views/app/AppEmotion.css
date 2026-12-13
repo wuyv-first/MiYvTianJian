@@ -49,6 +49,12 @@
   border: 2px solid #ecdcc9; color: #8a4527; font-size: 44px; line-height: 1;
   display: flex; align-items: center; justify-content: center; cursor: pointer;
   padding-bottom: 6px; box-sizing: border-box;
+  transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+.ec-arrow:active {
+  transform: scale(0.9);
+  background: #f8ecdd;
+  box-shadow: 0 4px 10px rgba(150, 100, 60, 0.16);
 }
 .ec-month-txt { font-size: 48px; color: #8a3f22; }
 
@@ -67,10 +73,16 @@
   border: 2px solid #f0e3d5; box-sizing: border-box;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 6px; font-size: 28px; color: #8a5a42;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
 }
 .ec-cell.empty { background: transparent; border-color: transparent; }
 .ec-cell.today { border-color: #d9665a; box-shadow: 0 0 0 3px rgba(217, 102, 90, 0.16); }
 .ec-cell.on { color: #6b4436; cursor: pointer; }
+.ec-cell.on:hover {
+  box-shadow: 0 6px 16px rgba(150, 100, 60, 0.14);
+  border-color: #e8d3be;
+}
+.ec-cell.on:active { transform: scale(0.94); }
 .ec-mood { font-size: 32px; }
 
 .ec-legend {

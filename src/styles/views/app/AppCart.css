@@ -97,7 +97,10 @@
   box-shadow: 0 10px 24px rgba(150, 100, 60, 0.1);
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
 }
-.ct-empty-ic { width: 200px; height: 200px; object-fit: contain; opacity: 0.85; }
+.ct-empty-ic {
+  width: 200px; height: auto; object-fit: contain; opacity: 0.9;
+  display: block; margin-bottom: 8px;
+}
 .ct-empty-t { font-size: 56px; color: #8a3f22; }
 .ct-empty-sub { font-size: 30px; color: #9a7059; }
 .ct-empty-btn {
@@ -106,6 +109,11 @@
   display: inline-flex; align-items: center; justify-content: center;
   font-size: 34px; cursor: pointer;
   box-shadow: 0 8px 18px rgba(184, 66, 47, 0.26);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.ct-empty-btn:active {
+  transform: scale(0.95);
+  box-shadow: 0 4px 10px rgba(184, 66, 47, 0.3);
 }
 
 .ct-tip {
