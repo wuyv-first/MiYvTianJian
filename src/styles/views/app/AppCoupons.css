@@ -143,6 +143,23 @@
   opacity: 0.58;
 }
 
+.cp-card.dead {
+  opacity: 0.55;
+  filter: grayscale(0.35);
+}
+
+.cp-card.invalid .cp-left {
+  background: linear-gradient(160deg, #ece6e0, #ded5cc);
+}
+
+.cp-card.invalid .cp-amt {
+  color: #9a8d82;
+}
+
+.cp-card.invalid .cp-min {
+  color: #8a7a6e;
+}
+
 .cp-left {
   width: 288px;
   align-self: stretch;
@@ -246,6 +263,13 @@
   border: 3px solid #e0cbb6;
   color: #8a5a42;
   box-shadow: none;
+}
+
+.cp-get.disabled {
+  background: #f1ece5;
+  border: 3px solid #e0d8cd;
+  color: #a2968a;
+  cursor: default;
 }
 
 .cp-empty {

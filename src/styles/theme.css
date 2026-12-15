@@ -884,6 +884,24 @@ body {
 :root[data-theme='night'] .cp-dash {
   background-image: linear-gradient(var(--n-line) 0 10px, transparent 10px 20px);
 }
+:root[data-theme='night'] .cp-card.invalid .cp-left {
+  background: linear-gradient(160deg, #3a2e28, #322721);
+}
+:root[data-theme='night'] .cp-card.invalid .cp-amt,
+:root[data-theme='night'] .cp-card.invalid .cp-min {
+  color: var(--n-ink-3);
+}
+:root[data-theme='night'] .cp-get.disabled {
+  background: var(--n-chip);
+  border-color: var(--n-line);
+  color: var(--n-ink-3);
+  box-shadow: none;
+}
+:root[data-theme='night'] .cp-empty {
+  background: var(--n-card-2);
+  border-color: var(--n-line);
+  color: var(--n-ink-2);
+}
 
 :root[data-theme='night'] .hp-note-txt,
 :root[data-theme='night'] .hp-rec-note,
