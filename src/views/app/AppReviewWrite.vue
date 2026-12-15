@@ -3,7 +3,7 @@
     <div class="rw-bg"></div>
 
     <div class="rw-head">
-      <span class="rw-back" @click="router.back()"><van-icon name="arrow-left" /></span>
+      <span class="rw-back m-tap" @click="back"><van-icon name="arrow-left" /></span>
       <span class="rw-title m-hand">写下蜜语 <i>♥</i></span>
       <span class="rw-daytag m-hand">Sweet</span>
     </div>
@@ -35,7 +35,7 @@
           <span
             v-for="n in 5"
             :key="n"
-            class="rw-star"
+            class="rw-star m-tap"
             :class="{ on: n <= it.star }"
             @click="setStar(it, n)"
           >★</span>
@@ -46,7 +46,7 @@
           <span
             v-for="m in moods"
             :key="m.key"
-            class="rw-mood"
+            class="rw-mood m-tap"
             :class="{ on: it.emotion_tag === m.key }"
             @click="toggleMood(it, m.key)"
           >{{ m.label }}</span>
@@ -63,11 +63,11 @@
         <div class="rw-photos">
           <div v-for="(p, k) in it.images" :key="p" class="rw-photo-item">
             <img :src="p" alt="" />
-            <span class="rw-photo-del" @click="removePhoto(it, k)">×</span>
+            <span class="rw-photo-del m-tap" @click="removePhoto(it, k)">×</span>
           </div>
           <div
             v-if="it.images.length < maxPhotos"
-            class="rw-photo-add"
+            class="rw-photo-add m-tap"
             :class="{ busy: it.uploading }"
             @click="pickPhoto(it)"
           >
@@ -85,10 +85,9 @@
       </div>
     </div>
 
-    <div class="rw-submit" :class="{ disabled: submitting || !items.length }" @click="submit">
+    <div class="rw-submit m-tap" :class="{ disabled: submitting || !items.length }" @click="submit">
       {{ submitting ? '提交中…' : '发布蜜语' }}
     </div>
-    <div class="rw-homebar"></div>
   </div>
 </template>
 
@@ -100,11 +99,13 @@ import { showToast, showSuccessToast } from 'vant'
 import { getOrder } from '@/api/orders'
 import { createComment } from '@/api/comments'
 import { uploadFile, getToken, clearSession } from '@/api/http'
+import { useBack } from '@/composables/useBack'
 
 import sakura from '@/assets/deco/sakura-cluster.png'
 import p1 from '@/assets/deco/h-photo1.png'
 
 const router = useRouter()
+const back = useBack()
 const route = useRoute()
 
 const items = ref([])

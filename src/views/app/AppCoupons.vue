@@ -3,7 +3,7 @@
     <div class="cp-bg"></div>
 
     <div class="cp-head">
-      <span class="cp-back" @click="router.back()"><van-icon name="arrow-left" /></span>
+      <span class="cp-back m-tap" @click="back"><van-icon name="arrow-left" /></span>
       <span class="cp-title m-hand">我的甜券</span>
       <span class="cp-daytag m-hand">Sweet <i>♥</i></span>
     </div>
@@ -13,35 +13,41 @@
       <span
         v-for="(t, i) in tabs"
         :key="t"
-        class="cp-tab"
+        class="cp-tab m-tap"
         :class="{ on: active === i }"
         @click="active = i"
       >{{ t }}</span>
     </div>
 
-    <div
-      v-for="(c, i) in list"
-      :key="c.id"
-      class="cp-card"
-      :class="{ off: c.received }"
-      :style="{ top: 402 + i * 300 + 'px' }"
-    >
-      <div class="cp-left">
-        <div class="cp-amt"><i>¥</i>{{ c.amount }}</div>
-        <div class="cp-min">{{ c.min > 0 ? `满 ${c.min} 可用` : "无门槛" }}</div>
+    <div class="cp-list">
+      <div
+        v-for="c in list"
+        :key="c.id"
+        class="cp-card"
+        :class="{ off: c.received }"
+      >
+        <div class="cp-left">
+          <div class="cp-amt"><i>¥</i>{{ c.amount }}</div>
+          <div class="cp-min">{{ c.min > 0 ? `满 ${c.min} 可用` : "无门槛" }}</div>
+        </div>
+        <div class="cp-notch top"></div>
+        <div class="cp-notch bot"></div>
+        <div class="cp-dash"></div>
+        <div class="cp-mid">
+          <div class="cp-name m-hand">{{ c.name }}</div>
+          <div class="cp-exp">有效期至 {{ c.expire }}</div>
+          <div class="cp-tagline">甜间限定 · 单笔订单限用一张</div>
+        </div>
+        <div class="cp-right">
+          <span class="cp-get m-tap" :class="{ done: c.received }" @click="receive(c)">
+            {{ c.received ? '去使用' : '领取' }}
+          </span>
+        </div>
       </div>
-      <div class="cp-notch top"></div>
-      <div class="cp-notch bot"></div>
-      <div class="cp-dash"></div>
-      <div class="cp-mid">
-        <div class="cp-name m-hand">{{ c.name }}</div>
-        <div class="cp-exp">有效期至 {{ c.expire }}</div>
-        <div class="cp-tagline">甜间限定 · 单笔订单限用一张</div>
-      </div>
-      <div class="cp-right">
-        <span class="cp-get" :class="{ done: c.received }" @click="receive(c)">
-          {{ c.received ? '去使用' : '领取' }}
-        </span>
+
+      <div v-if="!list.length" class="cp-empty">
+        <img class="cp-post" :src="postcard" alt="" />
+        <span class="m-hand">暂时没有甜券，明天再来看看吧</span>
       </div>
     </div>
 
@@ -49,8 +55,6 @@
       <img class="cp-post" :src="postcard" alt="" />
       <span class="m-hand">甜券每天更新，记得来领哦</span>
     </div>
-
-    <div class="cp-homebar"></div>
   </div>
 </template>
 
@@ -61,11 +65,13 @@ import { showSuccessToast, showToast } from 'vant'
 
 import { getAvailableCoupons, getMyCoupons, claimCoupon } from '@/api/coupons'
 import { getToken } from '@/api/http'
+import { useBack } from '@/composables/useBack'
 
 import peach from '@/assets/deco/ol-peach.png'
 import postcard from '@/assets/deco/postcard.png'
 
 const router = useRouter()
+const back = useBack()
 const tabs = ['可领券', '我的券', '已过期']
 const active = ref(0)
 

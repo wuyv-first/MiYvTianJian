@@ -103,11 +103,11 @@
 }
 
 .col-title {
-  margin: 0 0 12px;
+  margin: 0 0 8px;
   font-size: 12px;
   font-weight: 600;
   color: #6b4436;
-  padding-bottom: 8px;
+  padding-bottom: 6px;
   border-bottom: 1px solid #f3e8d9;
 }
 
@@ -158,10 +158,11 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 9px 0;
+  padding: 4px 0;
   border-bottom: 1px solid #f3e8d9;
   cursor: pointer;
   font-size: 12px;
+  line-height: 20px;
   color: #6b4436;
   transition: color 0.15s;
 }

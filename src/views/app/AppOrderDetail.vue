@@ -3,9 +3,9 @@
     <div class="dp-bg"></div>
 
     <div class="dp-head">
-      <span class="dp-back" @click="router.back()"><van-icon name="arrow-left" /></span>
+      <span class="dp-back m-tap" @click="back"><van-icon name="arrow-left" /></span>
       <span class="dp-title m-hand">订单详情 <i>♥</i></span>
-      <span class="dp-service">客服 <van-icon name="service-o" /></span>
+      <span class="dp-service m-tap" @click="toast('客服正在赶来，请稍候')">客服 <van-icon name="service-o" /></span>
     </div>
 
     <div class="dp-make">
@@ -34,7 +34,7 @@
     <img class="dp-bear" :src="bearPeach" alt="" />
 
     <div class="dp-code">
-      <div class="dp-code-lb"><span class="dp-code-ic">▤</span>{{ deliveryType === 2 ? '配送单号' : '取餐码' }}</div>
+      <div class="dp-code-lb"><van-icon class="dp-code-ic" name="qr" />{{ deliveryType === 2 ? '配送单号' : '取餐码' }}</div>
       <div class="dp-code-num m-num">{{ pickCode }}<span class="dp-code-heart">♥</span></div>
       <div class="dp-code-sub">{{ deliveryType === 2 ? '骑手送达时请留意电话' : '到店出示取餐码' }}</div>
     </div>
@@ -75,31 +75,29 @@
 
     <div class="dp-info">
       <div class="dp-info-head">订单信息</div>
-      <div class="dp-info-row"><span class="dp-info-ic">▤</span><span>订单号</span><span class="dp-info-v">{{ order?.order_no || '' }}</span></div>
-      <div class="dp-info-row"><span class="dp-info-ic">🕐</span><span>支付时间</span><span class="dp-info-v">{{ formatTime(order?.pay_time) || "未支付" }}</span></div>
-      <div class="dp-info-row"><span class="dp-info-ic">🛵</span><span>配送方式</span><span class="dp-info-v">{{ deliveryType === 2 ? '送货上门' : '到店自取' }}</span></div>
-      <div v-if="order?.appointment_time" class="dp-info-row"><span class="dp-info-ic">⏰</span><span>预约时间</span><span class="dp-info-v">{{ appointmentText }}</span></div>
-      <div class="dp-info-row"><span class="dp-info-ic">🏠</span><span>收货信息</span><span class="dp-info-v">{{ order?.receiver_name || '—' }} {{ order?.receiver_phone_mask || '' }}</span></div>
-      <div class="dp-info-row"><span class="dp-info-ic">📍</span><span>收货地址</span><span class="dp-info-v">{{ order?.receiver_address || '—' }}</span></div>
-      <div class="dp-info-row"><span class="dp-info-ic">✎</span><span>备注</span><span class="dp-info-v">{{ order?.remark || '无' }}</span></div>
+      <div class="dp-info-row"><van-icon class="dp-info-ic" name="orders-o" /><span>订单号</span><span class="dp-info-v">{{ order?.order_no || '' }}</span></div>
+      <div class="dp-info-row"><van-icon class="dp-info-ic" name="clock-o" /><span>支付时间</span><span class="dp-info-v">{{ formatTime(order?.pay_time) || "未支付" }}</span></div>
+      <div class="dp-info-row"><van-icon class="dp-info-ic" name="logistics" /><span>配送方式</span><span class="dp-info-v">{{ deliveryType === 2 ? '送货上门' : '到店自取' }}</span></div>
+      <div v-if="order?.appointment_time" class="dp-info-row"><van-icon class="dp-info-ic" name="underway-o" /><span>预约时间</span><span class="dp-info-v">{{ appointmentText }}</span></div>
+      <div class="dp-info-row"><van-icon class="dp-info-ic" name="manager-o" /><span>收货信息</span><span class="dp-info-v">{{ order?.receiver_name || '—' }} {{ order?.receiver_phone_mask || '' }}</span></div>
+      <div class="dp-info-row"><van-icon class="dp-info-ic" name="location-o" /><span>收货地址</span><span class="dp-info-v">{{ order?.receiver_address || '—' }}</span></div>
+      <div class="dp-info-row"><van-icon class="dp-info-ic" name="edit" /><span>备注</span><span class="dp-info-v">{{ order?.remark || '无' }}</span></div>
     </div>
 
 
     <div class="dp-foot">
-      <span v-if="order?.status === 'PENDING'" class="dp-btn ghost" @click="doCancel"><van-icon name="records" /> 取消订单</span>
-      <span v-else-if="order?.status === 'COMPLETED'" class="dp-btn ghost" @click="reorder"><van-icon name="shopping-cart-o" /> 再来一单</span>
+      <span v-if="order?.status === 'PENDING'" class="dp-btn ghost m-tap" @click="doCancel"><van-icon name="records" /> 取消订单</span>
+      <span v-else-if="order?.status === 'COMPLETED'" class="dp-btn ghost m-tap" @click="reorder"><van-icon name="shopping-cart-o" /> 再来一单</span>
       <span v-else-if="refundText" class="dp-btn ghost disabled">{{ refundText }}</span>
-      <span v-else-if="order?.status !== 'CANCELLED'" class="dp-btn ghost" @click="doRefund"><van-icon name="records" /> 申请退款</span>
+      <span v-else-if="order?.status !== 'CANCELLED'" class="dp-btn ghost m-tap" @click="doRefund"><van-icon name="records" /> 申请退款</span>
 
-      <span v-if="order?.status === 'PENDING'" class="dp-btn solid" @click="doPay"><van-icon name="gold-coin-o" /> 立即支付</span>
-      <span v-else-if="order?.status === 'PAID'" class="dp-btn solid" @click="toast('正在为你制作，请稍候')"><van-icon name="clock-o" /> 制作中</span>
-      <span v-else-if="order?.status === 'DELIVERING'" class="dp-btn solid" @click="doConfirm"><van-icon name="passed" /> 确认收货</span>
-      <span v-else-if="order?.status === 'COMPLETED' && canComment" class="dp-btn solid" @click="goReview"><van-icon name="edit" /> 去评价</span>
-      <span v-else-if="order?.status === 'COMPLETED'" class="dp-btn solid" @click="goReviews"><van-icon name="comment-o" /> 查看评价</span>
-      <span v-else class="dp-btn solid" @click="reorder"><van-icon name="shopping-cart-o" /> 再来一单</span>
+      <span v-if="order?.status === 'PENDING'" class="dp-btn solid m-tap" @click="doPay"><van-icon name="gold-coin-o" /> 立即支付</span>
+      <span v-else-if="order?.status === 'PAID'" class="dp-btn solid m-tap" @click="toast('正在为你制作，请稍候')"><van-icon name="clock-o" /> 制作中</span>
+      <span v-else-if="order?.status === 'DELIVERING'" class="dp-btn solid m-tap" @click="doConfirm"><van-icon name="passed" /> 确认收货</span>
+      <span v-else-if="order?.status === 'COMPLETED' && canComment" class="dp-btn solid m-tap" @click="goReview"><van-icon name="edit" /> 去评价</span>
+      <span v-else-if="order?.status === 'COMPLETED'" class="dp-btn solid m-tap" @click="goReviews"><van-icon name="comment-o" /> 查看评价</span>
+      <span v-else class="dp-btn solid m-tap" @click="reorder"><van-icon name="shopping-cart-o" /> 再来一单</span>
     </div>
-
-    <div class="dp-homebar"></div>
   </div>
 </template>
 
@@ -111,12 +109,14 @@ import { showToast, showConfirmDialog, showSuccessToast } from 'vant'
 import { getOrder, cancelOrder, payOrder, confirmOrder, applyRefund } from '@/api/orders'
 import { getToken, clearSession } from '@/api/http'
 import { useCart } from '@/composables/useCart'
+import { useBack } from '@/composables/useBack'
 
 import bearPeach from '@/assets/deco/od-bear-peach.png'
 import sakura from '@/assets/deco/sakura-cluster.png'
 import p1 from '@/assets/deco/h-photo1.png'
 
 const router = useRouter()
+const back = useBack()
 const route = useRoute()
 const order = ref(null)
 const { add } = useCart()

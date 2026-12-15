@@ -2,7 +2,7 @@
   <div class="cp">
     <div class="cp-bg"></div>
 
-    <div class="cp-back" @click="router.back()"><van-icon name="arrow-left" /></div>
+    <div class="cp-back m-tap" @click="back"><van-icon name="arrow-left" /></div>
     <div class="cp-title m-hand">蜜语<span class="cp-title-heart">♥</span></div>
     <img class="cp-deer" :src="deer" alt="" />
 
@@ -17,7 +17,7 @@
       <div v-for="(m, i) in messages" :key="i" class="cp-msg" :class="m.from === 'bot' ? 'bot' : 'me'">
         <img v-if="m.from === 'bot'" class="cp-av" :src="girl" alt="" />
         <div class="cp-msg-main">
-          <div v-if="m.image" class="cp-img" @click="preview(m.image)">
+          <div v-if="m.image" class="cp-img m-tap" @click="preview(m.image)">
             <img :src="m.image" alt="" @error="onImgError($event)" />
           </div>
           <div v-if="m.text || m.from === 'bot'" class="cp-bubble" :class="m.from === 'bot' ? 'ai' : 'user'">
@@ -28,7 +28,7 @@
           <div
             v-for="p in m.products || []"
             :key="p.id"
-            class="cp-prod"
+            class="cp-prod m-tap"
             @click="goProduct(p.id)"
           >
             <div class="cp-prod-photo">
@@ -48,13 +48,13 @@
     </div>
 
     <div v-if="!pending" class="cp-quick r1">
-      <span v-for="c in chips" :key="c" class="cp-chip" @click="quick(c)">{{ c }}</span>
+      <span v-for="c in chips" :key="c" class="cp-chip m-tap" @click="quick(c)">{{ c }}</span>
     </div>
     <div v-if="!pending" class="cp-quick r2">
       <span
         v-for="e in emotions"
         :key="e"
-        class="cp-chip"
+        class="cp-chip m-tap"
         :class="{ on: pick === e }"
         @click="quick(e)"
       >{{ e }}</span>
@@ -66,7 +66,7 @@
         <span v-if="pending.status === 'uploading'" class="cp-attach-mask">
           <van-loading size="30" color="#fdf3e7" />
         </span>
-        <span v-else class="cp-attach-del" @click="clearPending">×</span>
+        <span v-else class="cp-attach-del m-tap" @click="clearPending">×</span>
       </div>
       <div class="cp-attach-tip">
         {{ pending.status === 'uploading' ? '图片上传中，稍等一下…' : '图片准备好了，发送时会一起发出' }}
@@ -74,14 +74,14 @@
     </div>
 
     <div class="cp-inputbar">
-      <span class="cp-plus" @click="tool('更多')"><van-icon name="plus" /></span>
+      <span class="cp-plus m-tap" @click="tool('更多')"><van-icon name="plus" /></span>
       <input
         v-model="draft"
         class="cp-input"
         :placeholder="pending ? '说说这张图片…' : '说点什么...'"
         @keydown.enter="submit()"
       />
-      <span class="cp-send" :class="{ busy: sending }" @click="submit()"><van-icon name="guide-o" /></span>
+      <span class="cp-send m-tap" :class="{ busy: sending }" @click="submit()"><van-icon name="guide-o" /></span>
     </div>
 
     <div class="cp-tools">
@@ -94,23 +94,23 @@
         accept="image/*"
         @oversize="onOversize"
       >
-        <span class="cp-tool-btn" :class="{ busy: uploading }">
+        <span class="cp-tool-btn m-tap" :class="{ busy: uploading }">
           <van-loading v-if="uploading" size="36" />
           <van-icon v-else name="photo-o" />
           <em>{{ uploading ? '上传中' : '相册' }}</em>
         </span>
       </van-uploader>
-      <span @click="tool('语音')"><van-icon name="volume-o" /><em>语音</em></span>
-      <span @click="tool('推荐')"><van-icon name="like-o" /><em>推荐</em></span>
-      <span @click="tool('表情')"><van-icon name="smile-o" /><em>表情</em></span>
+      <span class="m-tap" @click="tool('语音')"><van-icon name="volume-o" /><em>语音</em></span>
+      <span class="m-tap" @click="tool('推荐')"><van-icon name="like-o" /><em>推荐</em></span>
+      <span class="m-tap" @click="tool('表情')"><van-icon name="smile-o" /><em>表情</em></span>
     </div>
 
     <nav class="cp-tabbar">
-      <div class="cp-tabitem" @click="go('/home')"><van-icon name="wap-home-o" /><span>首页</span></div>
+      <div class="cp-tabitem m-tap" @click="go('/home')"><van-icon name="wap-home-o" /><span>首页</span></div>
       <div class="cp-tabitem on"><van-icon name="chat-o" /><span>蜜语</span></div>
-      <div class="cp-tabitem" @click="go('/products')"><van-icon name="shop-o" /><span>商品</span></div>
-      <div class="cp-tabitem" @click="go('/orders')"><van-icon name="orders-o" /><span>订单</span></div>
-      <div class="cp-tabitem" @click="go('/mine')"><van-icon name="user-o" /><span>我的</span></div>
+      <div class="cp-tabitem m-tap" @click="go('/products')"><van-icon name="shop-o" /><span>商品</span></div>
+      <div class="cp-tabitem m-tap" @click="go('/orders')"><van-icon name="orders-o" /><span>订单</span></div>
+      <div class="cp-tabitem m-tap" @click="go('/mine')"><van-icon name="user-o" /><span>我的</span></div>
     </nav>
   </div>
 </template>
@@ -121,7 +121,8 @@ import { useRouter } from 'vue-router'
 import { showToast, showImagePreview } from 'vant'
 
 import { useChat } from '@/composables/useChat'
-import { uploadFile, getToken, clearSession } from '@/api/http'
+import { useBack } from '@/composables/useBack'
+import { uploadFile, isLoggedIn, clearSession } from '@/api/http'
 
 import deer from '@/assets/deco/chat-deer.png'
 import bearHead from '@/assets/deco/chat-bearheart.png'
@@ -130,6 +131,7 @@ import user from '@/assets/deco/chat-user.png'
 import drink from '@/assets/deco/chat-drink.png'
 
 const router = useRouter()
+const back = useBack()
 const { messages, draft, chips, send, sending, restore } = useChat({
   source: 'app',
   requireAuth: true,
@@ -156,7 +158,13 @@ function requireLogin() {
 
 function scrollBottom() {
   const el = chatBox.value
-  if (el) el.scrollTop = el.scrollHeight
+  if (!el) return
+  if (el.scrollHeight > el.clientHeight + 4) {
+    el.scrollTop = el.scrollHeight
+    return
+  }
+  const doc = document.scrollingElement || document.documentElement
+  window.scrollTo({ top: doc.scrollHeight, behavior: 'smooth' })
 }
 
 watch(
@@ -248,7 +256,7 @@ function readAsDataUrl(file) {
 
 async function submit() {
   if (sending.value) return
-  if (!getToken()) {
+  if (!isLoggedIn()) {
     requireLogin()
     return
   }
@@ -303,7 +311,14 @@ function goProduct(id) {
 
 onMounted(async () => {
   scrollBottom()
-  await restore()
+  if (!isLoggedIn()) {
+    clearSession()
+    showToast('请先登录后再聊')
+    router.push({ path: '/login', query: { redirect: '/chat' } })
+    return
+  }
+  const state = await restore()
+  if (state === 'unauthorized') return
   await nextTick()
   scrollBottom()
 })

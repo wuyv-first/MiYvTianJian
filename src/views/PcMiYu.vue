@@ -29,12 +29,14 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { ElMessage } from 'element-plus'
 
 import { brand, navs } from '@/data/site'
 import { features } from '@/data/features'
 
+import { isLoggedIn, clearSession } from '@/api/http'
 import { useStageScale } from '@/composables/useStageScale'
 import { useChat } from '@/composables/useChat'
 
@@ -47,8 +49,28 @@ import AppDownloadDialog from '@/components/pc/AppDownloadDialog.vue'
 
 const router = useRouter()
 const { scale, narrow } = useStageScale()
-const { messages, draft, chips, send } = useChat()
+
+function requireLogin() {
+  ElMessage({ message: '请先登录后再聊', type: 'info', plain: true })
+  router.push({ path: '/pc/login', query: { redirect: '/pc/miyu' } })
+}
+
+const { messages, draft, chips, send, restore } = useChat({
+  source: 'pc',
+  persist: true,
+  requireAuth: true,
+  onUnauthorized: () => requireLogin(),
+})
 const qrOpen = ref(false)
+
+onMounted(async () => {
+  if (!isLoggedIn()) {
+    clearSession()
+    requireLogin()
+    return
+  }
+  await restore()
+})
 
 function goNav(path) {
   if (router.currentRoute.value.path !== path) router.push(path)

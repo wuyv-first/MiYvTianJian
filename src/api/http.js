@@ -54,6 +54,24 @@ export function getRefreshToken() {
   return localStorage.getItem(REFRESH_KEY) || ''
 }
 
+export function isLoggedIn() {
+  const token = getToken()
+  if (!token) return false
+  const parts = token.split('.')
+  if (parts.length !== 3) return false
+  try {
+    const raw = parts[1].replace(/-/g, '+').replace(/_/g, '/')
+    const padded = raw + '='.repeat((4 - (raw.length % 4)) % 4)
+    const bin = atob(padded)
+    const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0))
+    const payload = JSON.parse(new TextDecoder().decode(bytes))
+    if (typeof payload.exp === 'number' && payload.exp * 1000 <= Date.now()) return false
+    return true
+  } catch {
+    return false
+  }
+}
+
 export function setRefreshToken(token) {
   if (token) localStorage.setItem(REFRESH_KEY, token)
   else localStorage.removeItem(REFRESH_KEY)

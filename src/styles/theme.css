@@ -65,6 +65,30 @@
   --m-pill-idle: #e8d7c5;
   --m-btn-disabled: #e4d8cf;
   --m-line: #e6d3c1;
+
+  --tape-stripe: repeating-linear-gradient(
+    112deg,
+    rgba(255, 255, 255, 0.34) 0 4px,
+    rgba(255, 255, 255, 0) 4px 11px
+  );
+  --tape-sheen: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.52) 0%,
+    rgba(255, 255, 255, 0.06) 46%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  --tape-fade: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(255, 255, 255, 0) 15%,
+    rgba(255, 255, 255, 0) 85%,
+    rgba(255, 255, 255, 0.5) 100%
+  );
+  --tape-pink: linear-gradient(170deg, #fce9e5 0%, #f8d6d1 52%, #f3c5be 100%);
+  --tape-sand: linear-gradient(170deg, #fbefdf 0%, #f5ddc5 55%, #eed0b0 100%);
+  --tape-shadow: 0 6px 16px rgba(150, 100, 60, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    inset 0 -1px 0 rgba(196, 140, 120, 0.2);
 }
 
 * {
@@ -118,6 +142,23 @@ body {
   --n-shadow-sm: 0 6px 14px rgba(0, 0, 0, 0.38);
   --n-tab-shadow: 0 -8px 22px rgba(0, 0, 0, 0.5);
   --n-tape: rgba(226, 196, 168, 0.2);
+  --n-tape-stripe: repeating-linear-gradient(
+    112deg,
+    rgba(255, 236, 214, 0.2) 0 4px,
+    rgba(255, 236, 214, 0) 4px 11px
+  );
+  --n-tape-fade: linear-gradient(
+    90deg,
+    rgba(255, 236, 214, 0.22) 0%,
+    rgba(255, 236, 214, 0) 16%,
+    rgba(255, 236, 214, 0) 84%,
+    rgba(255, 236, 214, 0.18) 100%
+  );
+  --n-tape-pink: linear-gradient(170deg, #64463a 0%, #583d32 52%, #4d342b 100%);
+  --n-tape-sand: linear-gradient(170deg, #5d4636 0%, #503a2c 55%, #452f24 100%);
+  --n-tape-shadow: 0 6px 16px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 226, 198, 0.24),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.34);
   --n-glow: radial-gradient(58% 30% at 80% 16%, rgba(150, 92, 52, 0.34) 0%, rgba(150, 92, 52, 0) 72%),
     radial-gradient(52% 26% at 8% 68%, rgba(120, 74, 44, 0.22) 0%, rgba(120, 74, 44, 0) 74%);
 }
@@ -332,6 +373,7 @@ body {
 :root[data-theme='night'] .mp-mood,
 :root[data-theme='night'] .op-card,
 :root[data-theme='night'] .pp-sheet,
+:root[data-theme='night'] .pp-error,
 :root[data-theme='night'] .pr-card,
 :root[data-theme='night'] .pr-tip,
 :root[data-theme='night'] .rv-sum,
@@ -357,7 +399,8 @@ body {
 :root[data-theme='night'] .mp-card-tape,
 :root[data-theme='night'] .mp-banner-tape,
 :root[data-theme='night'] .rv-card-tape {
-  background: repeating-linear-gradient(45deg, var(--n-tape) 0 12px, rgba(226, 196, 168, 0.1) 12px 24px);
+  background-image: var(--n-tape-fade), var(--n-tape-stripe), var(--n-tape-pink);
+  box-shadow: var(--n-tape-shadow);
 }
 
 :root[data-theme='night'] .mp-card,
@@ -411,11 +454,13 @@ body {
   box-shadow: var(--n-shadow-sm);
 }
 :root[data-theme='night'] .hp-note::before {
-  background: rgba(234, 176, 118, 0.22);
+  background-image: var(--n-tape-fade), var(--n-tape-stripe), var(--n-tape-sand);
+  box-shadow: var(--n-tape-shadow);
 }
 :root[data-theme='night'] .hp-rec-tape,
 :root[data-theme='night'] .dp-tape {
-  background: var(--n-tape);
+  background-image: var(--n-tape-fade), var(--n-tape-stripe), var(--n-tape-sand);
+  box-shadow: var(--n-tape-shadow);
 }
 
 :root[data-theme='night'] .hp-chip,
@@ -601,6 +646,15 @@ body {
 }
 :root[data-theme='night'] .pp-cart b {
   color: var(--n-ink-3);
+}
+:root[data-theme='night'] .pp-error-title {
+  color: var(--n-ink);
+}
+:root[data-theme='night'] .pp-error-sub {
+  color: var(--n-ink-3);
+}
+:root[data-theme='night'] .pp-error-back {
+  color: var(--n-ink-2);
 }
 :root[data-theme='night'] .pp-hero-mask {
   background:
@@ -975,4 +1029,321 @@ body {
 :root[data-theme='night'] .mp-logout-t,
 :root[data-theme='night'] .mp-logout-ic {
   color: #e08c7a;
+}
+
+:root[data-theme='night'] .st {
+  background-color: var(--n-bg);
+  background-image: var(--n-glow);
+  background-size: cover;
+  color: var(--n-ink);
+}
+:root[data-theme='night'] .st-bg {
+  background: none;
+}
+:root[data-theme='night'] .st-back {
+  background: var(--n-card);
+  border-color: var(--n-line);
+  color: var(--n-ink-2);
+  box-shadow: var(--n-shadow-sm);
+}
+:root[data-theme='night'] .st-title,
+:root[data-theme='night'] .st-name,
+:root[data-theme='night'] .st-block-title {
+  color: var(--n-ink);
+}
+:root[data-theme='night'] .st-daytag {
+  background: var(--n-note);
+  border-color: var(--n-line);
+  color: var(--n-gold);
+}
+:root[data-theme='night'] .st-daytag i {
+  color: var(--n-gold);
+}
+:root[data-theme='night'] .st-card,
+:root[data-theme='night'] .st-logout {
+  background: var(--n-card);
+  border-color: var(--n-line);
+  box-shadow: var(--n-shadow);
+}
+:root[data-theme='night'] .st-card-tape {
+  background-image: var(--n-tape-fade), var(--n-tape-stripe), var(--n-tape-pink);
+  box-shadow: var(--n-tape-shadow);
+}
+:root[data-theme='night'] .st-avatar {
+  background: var(--n-card-2);
+  border-color: var(--n-card-2);
+  box-shadow: var(--n-shadow-sm);
+}
+:root[data-theme='night'] .st-avatar-badge {
+  background: var(--n-card-2);
+  border-color: var(--n-card);
+  color: var(--n-gold);
+}
+:root[data-theme='night'] .st-pill {
+  background: var(--n-card-2);
+  border-color: var(--n-line);
+  color: var(--n-gold);
+}
+:root[data-theme='night'] .st-pill:active {
+  background: var(--n-note);
+}
+:root[data-theme='night'] .st-phone {
+  color: var(--n-ink-2);
+}
+:root[data-theme='night'] .st-phone .van-icon {
+  color: var(--n-ink-3);
+}
+:root[data-theme='night'] .st-id,
+:root[data-theme='night'] .st-block-hint,
+:root[data-theme='night'] .st-row-sub,
+:root[data-theme='night'] .st-hint {
+  color: var(--n-ink-3);
+}
+:root[data-theme='night'] .st-label,
+:root[data-theme='night'] .st-row-title,
+:root[data-theme='night'] .st-row-value {
+  color: var(--n-ink-2);
+}
+:root[data-theme='night'] .st-link {
+  background: var(--n-card);
+  border-color: var(--n-line);
+  color: var(--n-ink-2);
+  box-shadow: var(--n-shadow-sm);
+}
+:root[data-theme='night'] .st-link:active {
+  background: var(--n-card-2);
+}
+:root[data-theme='night'] .st-ic.i1,
+:root[data-theme='night'] .st-ic.i2,
+:root[data-theme='night'] .st-ic.i3,
+:root[data-theme='night'] .st-ic.i4 {
+  background: rgba(234, 176, 118, 0.14);
+}
+:root[data-theme='night'] .st-chip,
+:root[data-theme='night'] .st-seg-item {
+  background: var(--n-chip);
+  border-color: var(--n-line);
+  color: var(--n-ink-2);
+}
+:root[data-theme='night'] .st-chip:active {
+  background: var(--n-note);
+}
+:root[data-theme='night'] .st-chip.on,
+:root[data-theme='night'] .st-seg-item.on {
+  background: linear-gradient(135deg, #eab375, #d1904d);
+  border-color: transparent;
+  color: var(--n-gold-ink);
+}
+:root[data-theme='night'] .st-row {
+  border-top-color: var(--n-line-soft);
+}
+:root[data-theme='night'] .st-row-arrow {
+  color: var(--n-ink-3);
+}
+:root[data-theme='night'] .st-switch {
+  background: var(--n-line);
+}
+:root[data-theme='night'] .st-switch i {
+  background: var(--n-ink);
+  box-shadow: var(--n-shadow-sm);
+}
+:root[data-theme='night'] .st-switch.on {
+  background: var(--n-gold);
+}
+:root[data-theme='night'] .st-logout-t,
+:root[data-theme='night'] .st-logout-ic {
+  color: #e08c7a;
+}
+:root[data-theme='night'] .st-logout:hover {
+  background: var(--n-card-2);
+}
+:root[data-theme='night'] .st-homebar {
+  background: var(--n-bar);
+}
+:root[data-theme='night'] .st-form {
+  background: var(--n-card);
+}
+:root[data-theme='night'] .st-form-title {
+  color: var(--n-ink);
+}
+
+:root[data-theme='night'] .rw {
+  background-color: var(--n-bg);
+  background-image: var(--n-glow);
+  background-size: cover;
+  color: var(--n-ink);
+}
+:root[data-theme='night'] .rw-bg {
+  background: none;
+}
+:root[data-theme='night'] .rw-back {
+  background: var(--n-card);
+  border-color: var(--n-line);
+  color: var(--n-ink-2);
+  box-shadow: var(--n-shadow-sm);
+}
+:root[data-theme='night'] .rw-title {
+  color: var(--n-ink);
+}
+:root[data-theme='night'] .rw-title i {
+  color: var(--n-gold);
+}
+:root[data-theme='night'] .rw-daytag {
+  background: var(--n-note);
+  border-color: var(--n-line);
+  color: var(--n-gold);
+}
+:root[data-theme='night'] .rw-sakura {
+  opacity: 0.5;
+}
+:root[data-theme='night'] .rw-tip,
+:root[data-theme='night'] .rw-card {
+  background: var(--n-card);
+  border-color: var(--n-line);
+  box-shadow: var(--n-shadow);
+}
+:root[data-theme='night'] .rw-tip-ic {
+  background: rgba(234, 176, 118, 0.14);
+  color: var(--n-gold);
+}
+:root[data-theme='night'] .rw-tip-t,
+:root[data-theme='night'] .rw-item-name {
+  color: var(--n-ink);
+}
+:root[data-theme='night'] .rw-tip-s,
+:root[data-theme='night'] .rw-item-sub,
+:root[data-theme='night'] .rw-star-tip,
+:root[data-theme='night'] .rw-count,
+:root[data-theme='night'] .rw-photo-tip,
+:root[data-theme='night'] .rw-empty {
+  color: var(--n-ink-3);
+}
+:root[data-theme='night'] .rw-card-tape {
+  background-image: var(--n-tape-fade), var(--n-tape-stripe), var(--n-tape-sand);
+  box-shadow: var(--n-tape-shadow);
+}
+:root[data-theme='night'] .rw-photo,
+:root[data-theme='night'] .rw-photo-item {
+  background: var(--n-card-2);
+}
+:root[data-theme='night'] .rw-star {
+  color: var(--n-line);
+}
+:root[data-theme='night'] .rw-star.on {
+  color: var(--n-gold);
+}
+:root[data-theme='night'] .rw-mood {
+  background: var(--n-chip);
+  border-color: var(--n-line);
+  color: var(--n-ink-2);
+}
+:root[data-theme='night'] .rw-mood.on {
+  background: linear-gradient(135deg, #eab375, #d1904d);
+  border-color: transparent;
+  color: var(--n-gold-ink);
+}
+:root[data-theme='night'] .rw-input {
+  background: var(--n-card-2);
+  border-color: var(--n-line);
+  color: var(--n-ink-2);
+}
+:root[data-theme='night'] .rw-input::placeholder {
+  color: rgba(162, 144, 127, 0.7);
+}
+:root[data-theme='night'] .rw-submit {
+  background: linear-gradient(135deg, #eab375, #d1904d);
+  color: var(--n-gold-ink);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.42);
+}
+:root[data-theme='night'] .rw-photo-add {
+  background: var(--n-card-2);
+  border-color: var(--n-line);
+  color: var(--n-ink-3);
+}
+:root[data-theme='night'] .rw-photo-plus {
+  color: var(--n-gold);
+}
+
+:root[data-theme='night'] .rv-star {
+  color: var(--n-line);
+}
+:root[data-theme='night'] .rv-card-stars .rv-star.sm {
+  color: var(--n-line);
+}
+:root[data-theme='night'] .rv-star.on,
+:root[data-theme='night'] .rv-card-stars .rv-star.sm.on {
+  color: var(--n-gold);
+}
+:root[data-theme='night'] .rv-op,
+:root[data-theme='night'] .rv-append-time {
+  color: var(--n-ink-3);
+}
+:root[data-theme='night'] .rv-op.del {
+  color: #e08c7a;
+}
+:root[data-theme='night'] .rv-op.on,
+:root[data-theme='night'] .rv-op b {
+  color: var(--n-gold);
+}
+:root[data-theme='night'] .rv-append {
+  background: var(--n-card-2);
+  border-color: var(--n-line);
+}
+:root[data-theme='night'] .rv-append-tag {
+  background: var(--n-note);
+  color: var(--n-gold);
+}
+:root[data-theme='night'] .rv-append-text {
+  color: var(--n-ink-2);
+}
+:root[data-theme='night'] .rv-empty .m-hand {
+  color: var(--n-ink-2);
+}
+:root[data-theme='night'] .rv-ap {
+  background: var(--n-bg);
+}
+:root[data-theme='night'] .rv-ap-title {
+  color: var(--n-ink);
+}
+:root[data-theme='night'] .rv-ap-close {
+  background: var(--n-card);
+  color: var(--n-ink-3);
+}
+:root[data-theme='night'] .rv-ap-input {
+  background: var(--n-card-2);
+  border-color: var(--n-line);
+  color: var(--n-ink-2);
+}
+:root[data-theme='night'] .rv-ap-count {
+  color: var(--n-ink-3);
+}
+:root[data-theme='night'] .rv-ap-add {
+  background: var(--n-card-2);
+  border-color: var(--n-line);
+  color: var(--n-ink-3);
+}
+:root[data-theme='night'] .rv-ap-plus {
+  color: var(--n-gold);
+}
+:root[data-theme='night'] .rv-ap-submit {
+  background: linear-gradient(135deg, #eab375, #d1904d);
+  color: var(--n-gold-ink);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.42);
+}
+
+:root[data-theme='night'] .sv-empty-ic {
+  background: var(--n-card-2);
+  border-color: var(--n-line);
+  color: var(--n-gold);
+}
+:root[data-theme='night'] .sv-empty-t {
+  color: var(--n-ink-2);
+}
+:root[data-theme='night'] .sv-quick .sv-chip {
+  background: var(--n-chip);
+  border-color: var(--n-line);
+  color: var(--n-ink-2);
+}
+:root[data-theme='night'] .sv-msg-av {
+  box-shadow: var(--n-shadow-sm);
 }

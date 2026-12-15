@@ -30,6 +30,8 @@ coverage
 
 # Local UI audit screenshots
 shots/
+/*.png
+.tmp_token.txt
 
 # Cypress
 /cypress/videos/

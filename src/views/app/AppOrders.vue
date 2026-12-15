@@ -3,6 +3,7 @@
     <div class="op-bg"></div>
 
     <div class="op-head">
+      <span class="op-back m-tap" @click="back"><van-icon name="arrow-left" /></span>
       <span class="op-title m-hand">我的订单</span>
       <span class="op-daytag m-hand">Sweet Day <i>♥</i></span>
     </div>
@@ -12,17 +13,17 @@
       <span
         v-for="(t, i) in tabs"
         :key="t.label"
-        class="op-tab"
+        class="op-tab m-tap"
         :class="{ on: active === i }"
         @click="pick(i)"
       >{{ t.label }}</span>
     </div>
 
+    <div class="op-list">
     <div
-      v-for="(o, i) in shown"
+      v-for="o in shown"
       :key="o.id"
       class="op-card"
-      :style="{ top: 392 + i * 440 + 'px' }"
     >
       <div class="op-card-top">
         <span class="op-pin">📍</span>
@@ -30,7 +31,7 @@
         <span class="op-tag">自取</span>
         <span class="op-state" :class="{ red: o.raw === 'PENDING' }">{{ o.state }}</span>
       </div>
-      <div class="op-card-mid" @click="goDetail(o.id)">
+      <div class="op-card-mid m-tap" @click="goDetail(o.id)">
         <div class="op-photos"><img v-if="o.image" :src="o.image" alt="" /><img v-else :src="photos" alt="" /></div>
         <div class="op-info">
           <div class="op-item">{{ o.title }}</div>
@@ -40,22 +41,26 @@
       <div class="op-card-bot">
         <div class="op-pay">实付 <b class="m-price">¥{{ o.pay }}</b></div>
         <div class="op-btns">
-          <span class="op-btn ghost" @click="ghostAct(o)">{{ o.ghost }}</span>
-          <span class="op-btn" :class="o.state === '待支付' ? 'pay' : 'solid'" @click="mainAct(o)">{{ o.main }}</span>
+          <span class="op-btn ghost m-tap" @click="ghostAct(o)">{{ o.ghost }}</span>
+          <span class="op-btn m-tap" :class="o.state === '待支付' ? 'pay' : 'solid'" @click="mainAct(o)">{{ o.main }}</span>
         </div>
       </div>
     </div>
+    </div>
 
-    <img class="op-sakura" :src="sakura" alt="" />
-    <div class="op-timetag m-hand">Sweet<br />Time <i>♥</i></div>
-    <div class="op-homebar"></div>
+    <div class="op-empty" v-if="!shown.length">还没有相关订单，去挑一杯甜甜的吧 <span class="op-heart">♥</span></div>
+
+    <div class="op-foot">
+      <img class="op-sakura" :src="sakura" alt="" />
+      <div class="op-timetag m-hand">Sweet<br />Time <i>♥</i></div>
+    </div>
 
     <nav class="op-tabbar">
-      <div class="op-tabitem" @click="go('/home')"><van-icon name="wap-home-o" /><span>首页</span></div>
-      <div class="op-tabitem" @click="go('/chat')"><van-icon name="chat-o" /><span>蜜语</span></div>
-      <div class="op-tabitem" @click="go('/products')"><van-icon name="shop-o" /><span>商品</span></div>
+      <div class="op-tabitem m-tap" @click="go('/home')"><van-icon name="wap-home-o" /><span>首页</span></div>
+      <div class="op-tabitem m-tap" @click="go('/chat')"><van-icon name="chat-o" /><span>蜜语</span></div>
+      <div class="op-tabitem m-tap" @click="go('/products')"><van-icon name="shop-o" /><span>商品</span></div>
       <div class="op-tabitem on"><van-icon name="orders-o" /><span>订单</span></div>
-      <div class="op-tabitem" @click="go('/mine')"><van-icon name="user-o" /><span>我的</span></div>
+      <div class="op-tabitem m-tap" @click="go('/mine')"><van-icon name="user-o" /><span>我的</span></div>
     </nav>
   </div>
 </template>
@@ -68,6 +73,7 @@ import { showToast, showConfirmDialog, showSuccessToast } from 'vant'
 import { getOrders, getOrder, cancelOrder, payOrder, confirmOrder } from '@/api/orders'
 import { getToken, clearSession } from '@/api/http'
 import { useCart } from '@/composables/useCart'
+import { useBack } from '@/composables/useBack'
 
 import peach from '@/assets/deco/ol-peach.png'
 import photos from '@/assets/deco/ol-photos.png'
@@ -75,6 +81,7 @@ import sakura from '@/assets/deco/h-sakura.png'
 
 const router = useRouter()
 const route = useRoute()
+const back = useBack()
 const { add } = useCart()
 const active = ref(0)
 const orders = ref([])

@@ -3,7 +3,7 @@
     <div class="ct-bg"></div>
 
     <div class="ct-head">
-      <span class="ct-back" @click="router.back()"><van-icon name="arrow-left" /></span>
+      <span class="ct-back m-tap" @click="back"><van-icon name="arrow-left" /></span>
       <span class="ct-title m-hand">购物车</span>
       <span class="ct-daytag m-hand">Sweet <i>♥</i></span>
     </div>
@@ -11,15 +11,14 @@
 
     <div v-if="items.length" class="ct-list">
       <div
-        v-for="(it, i) in items"
+        v-for="it in items"
         :key="it.id + '-' + it.spec"
         class="ct-card"
-        :style="{ top: 344 + i * 244 + 'px' }"
       >
-        <span class="ct-check" :class="{ on: it.checked }" @click="toggle(it.id, it.spec)">
+        <span class="ct-check m-tap" :class="{ on: it.checked }" @click="toggle(it.id, it.spec)">
           <van-icon v-if="it.checked" name="success" />
         </span>
-        <div class="ct-photo" @click="goProduct(it.id)">
+        <div class="ct-photo m-tap" @click="goProduct(it.id)">
           <img v-if="it.photo" :src="it.photo" alt="" />
           <div v-else class="ct-photo-emo" :style="{ '--dot': it.dot }">
             <span v-for="n in 5" :key="n" class="ct-dot" :class="`d${n}`"></span>
@@ -28,14 +27,16 @@
         <div class="ct-info">
           <div class="ct-name m-hand" @click="goProduct(it.id)">{{ it.name }}</div>
           <div v-if="it.spec" class="ct-spec">{{ it.spec }}</div>
-          <div class="ct-price m-price"><i>¥</i>{{ it.price }}</div>
+          <div class="ct-bot">
+            <div class="ct-price m-price"><i>¥</i>{{ it.price }}</div>
+            <div class="ct-qty">
+              <span class="ct-step m-tap" @click="changeQty(it.id, it.spec, -1)"><van-icon name="minus" /></span>
+              <span class="ct-num m-num">{{ it.qty }}</span>
+              <span class="ct-step m-tap" @click="changeQty(it.id, it.spec, 1)"><van-icon name="plus" /></span>
+            </div>
+          </div>
         </div>
-        <div class="ct-qty">
-          <span class="ct-step" @click="changeQty(it.id, it.spec, -1)"><van-icon name="minus" /></span>
-          <span class="ct-num m-num">{{ it.qty }}</span>
-          <span class="ct-step" @click="changeQty(it.id, it.spec, 1)"><van-icon name="plus" /></span>
-        </div>
-        <span class="ct-del" @click="drop(it.id, it.spec)"><van-icon name="delete-o" /></span>
+        <span class="ct-del m-tap" @click="drop(it.id, it.spec)"><van-icon name="delete-o" /></span>
       </div>
     </div>
 
@@ -43,7 +44,7 @@
       <img class="ct-empty-ic" :src="postcard" alt="" />
       <div class="ct-empty-t m-hand">购物车还是空的</div>
       <div class="ct-empty-sub">去挑一杯今天的甜吧</div>
-      <span class="ct-empty-btn" @click="router.push('/products')">去逛逛</span>
+      <span class="ct-empty-btn m-tap" @click="router.push('/products')">去逛逛</span>
     </div>
 
     <div v-if="items.length" class="ct-tip">
@@ -53,7 +54,7 @@
     </div>
 
     <div v-if="items.length" class="ct-bar">
-      <span class="ct-all" @click="toggleAll">
+      <span class="ct-all m-tap" @click="toggleAll">
         <span class="ct-check" :class="{ on: allChecked }">
           <van-icon v-if="allChecked" name="success" />
         </span>
@@ -63,21 +64,30 @@
         <div class="ct-total-lb">合计</div>
         <div class="ct-total-v m-price"><i>¥</i>{{ checkedTotal }}</div>
       </div>
-      <span class="ct-pay" :class="{ off: !checkedCount }" @click="checkout">
+      <span class="ct-pay m-tap" :class="{ off: !checkedCount }" @click="checkout">
         结算({{ checkedCount }})
       </span>
     </div>
 
     <div v-if="showCheckout" class="ct-mask" @click.self="closeCheckout">
-      <div class="ct-sheet">
+      <div ref="sheetRef" class="ct-sheet" :style="{ height: sheetHeight ? sheetHeight + 'px' : 'auto' }">
+        <div
+          class="ct-grip m-tap"
+          @click="toggleSheetHeight"
+          @mousedown.prevent="onGripDown"
+          @touchstart.prevent="onGripDown"
+        >
+          <span class="ct-grip-bar"></span>
+        </div>
         <div class="ct-sheet-head">
           <span class="ct-sheet-title m-hand">确认订单</span>
-          <span class="ct-sheet-close" @click="closeCheckout"><van-icon name="cross" /></span>
+          <span class="ct-sheet-close m-tap" @click="closeCheckout"><van-icon name="cross" /></span>
         </div>
 
+        <div class="ct-sheet-body">
         <div class="ct-sheet-lb">配送方式</div>
         <div class="ct-modes">
-          <div class="ct-mode" :class="{ on: deliveryType === 1 }" @click="deliveryType = 1">
+          <div class="ct-mode m-tap" :class="{ on: deliveryType === 1 }" @click="deliveryType = 1">
             <span class="ct-mode-ic">🏪</span>
             <div class="ct-mode-txt">
               <div class="ct-mode-t">到店自取</div>
@@ -85,7 +95,7 @@
             </div>
             <span class="ct-mode-dot"></span>
           </div>
-          <div class="ct-mode" :class="{ on: deliveryType === 2 }" @click="deliveryType = 2">
+          <div class="ct-mode m-tap" :class="{ on: deliveryType === 2 }" @click="deliveryType = 2">
             <span class="ct-mode-ic">🛵</span>
             <div class="ct-mode-txt">
               <div class="ct-mode-t">送货上门</div>
@@ -95,7 +105,7 @@
           </div>
         </div>
 
-        <div v-if="deliveryType === 2" class="ct-addr" @click="pickAddress">
+        <div v-if="deliveryType === 2" class="ct-addr m-tap" @click="pickAddress">
           <span class="ct-addr-ic">📍</span>
           <div class="ct-addr-info">
             <template v-if="address">
@@ -116,7 +126,7 @@
           <span
             v-for="t in timeOptions"
             :key="t.key"
-            class="ct-time"
+            class="ct-time m-tap"
             :class="{ on: appointment === t.key }"
             @click="appointment = t.key"
           >{{ t.label }}</span>
@@ -124,18 +134,19 @@
 
         <div class="ct-sheet-lb">备注</div>
         <textarea v-model="note" class="ct-note" maxlength="100" placeholder="口味偏好、放门口…（选填）"></textarea>
+        </div>
 
+        <div class="ct-sheet-foot">
         <div class="ct-sheet-sum">
           <span class="ct-sheet-sum-lb">合计</span>
           <span class="ct-sheet-sum-v m-price">¥{{ totalPay }}</span>
         </div>
-        <span class="ct-sheet-btn" :class="{ off: submitting }" @click="submitOrder">
+        <span class="ct-sheet-btn m-tap" :class="{ off: submitting }" @click="submitOrder">
           {{ submitting ? '提交中…' : '确认下单' }}
         </span>
+        </div>
       </div>
     </div>
-
-    <div class="ct-homebar"></div>
   </div>
 </template>
 
@@ -145,6 +156,7 @@ import { useRouter } from 'vue-router'
 import { showSuccessToast, showToast } from 'vant'
 
 import { useCart } from '@/composables/useCart'
+import { useBack } from '@/composables/useBack'
 import { getToken, clearSession } from '@/api/http'
 import { createOrder } from '@/api/orders'
 import { getAddresses } from '@/api/addresses'
@@ -153,6 +165,7 @@ import peach from '@/assets/deco/ol-peach.png'
 import postcard from '@/assets/deco/postcard.png'
 
 const router = useRouter()
+const back = useBack()
 const { items, allChecked, checkedCount, checkedTotal, toggle, toggleAll, changeQty, remove, clearChecked } = useCart()
 
 const DELIVERY_FEE = 5
@@ -164,6 +177,81 @@ const deliveryType = ref(1)
 const appointment = ref('now')
 const note = ref('')
 const address = ref(null)
+const sheetHeight = ref(0)
+const sheetRef = ref(null)
+
+const SHEET_MAX_RATIO = 0.9
+const SHEET_MIN_RATIO = 0.45
+
+let dragStartY = 0
+let dragStartHeight = 0
+let dragging = false
+let dragMoved = false
+let suppressToggle = false
+
+function stageHeightPx() {
+  const el = document.querySelector('.phone-stage')
+  return el ? el.clientHeight : 1400
+}
+
+function clampSheet(h) {
+  const stage = stageHeightPx()
+  return Math.min(stage * SHEET_MAX_RATIO, Math.max(stage * SHEET_MIN_RATIO, h))
+}
+
+function applySheetHeight() {
+  sheetHeight.value = 0
+  requestAnimationFrame(() => {
+    const el = sheetRef.value
+    if (!el) return
+    const stage = stageHeightPx()
+    const natural = el.scrollHeight
+    const h = clampSheet(Math.min(natural + 8, stage * SHEET_MAX_RATIO))
+    sheetHeight.value = Math.round(h)
+  })
+}
+
+function toggleSheetHeight() {
+  if (suppressToggle) {
+    suppressToggle = false
+    return
+  }
+  const stage = stageHeightPx()
+  const expanded = sheetHeight.value > stage * 0.7
+  sheetHeight.value = Math.round(clampSheet(stage * (expanded ? 0.55 : 0.9)))
+}
+
+function onGripDown(e) {
+  dragging = true
+  dragMoved = false
+  const point = e.touches ? e.touches[0] : e
+  dragStartY = point.clientY
+  dragStartHeight = sheetHeight.value
+  window.addEventListener('mousemove', onGripMove)
+  window.addEventListener('mouseup', onGripUp)
+  window.addEventListener('touchmove', onGripMove, { passive: false })
+  window.addEventListener('touchend', onGripUp)
+}
+
+function onGripMove(e) {
+  if (!dragging) return
+  const point = e.touches ? e.touches[0] : e
+  const scale = (document.documentElement.clientWidth || window.innerWidth) / 1152
+  const delta = (dragStartY - point.clientY) / (scale || 1)
+  if (Math.abs(point.clientY - dragStartY) > 4) dragMoved = true
+  sheetHeight.value = Math.round(clampSheet(dragStartHeight + delta))
+  if (e.cancelable) e.preventDefault()
+}
+
+function onGripUp() {
+  if (dragging && dragMoved) suppressToggle = true
+  dragging = false
+  dragMoved = false
+  window.removeEventListener('mousemove', onGripMove)
+  window.removeEventListener('mouseup', onGripUp)
+  window.removeEventListener('touchmove', onGripMove)
+  window.removeEventListener('touchend', onGripUp)
+}
 
 const timeOptions = [
   { key: 'now', label: '立即' },
@@ -226,11 +314,13 @@ async function checkout() {
     address.value = readSavedAddress()
     if (!address.value) await loadDefaultAddress()
   }
+  applySheetHeight()
   showCheckout.value = true
 }
 
 function closeCheckout() {
   showCheckout.value = false
+  onGripUp()
 }
 
 function pickAddress() {

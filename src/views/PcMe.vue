@@ -124,6 +124,7 @@ const quickEntries = [
 ]
 
 const settings = [
+  { label: '个人设置', key: 'settings', path: '/pc/settings' },
   { label: '账号安全', key: 'security' },
   { label: '消息通知', key: 'notify' },
   { label: '关于蜜语甜间', key: 'about', path: '/pc/about' },

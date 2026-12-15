@@ -1,14 +1,25 @@
 <template>
-  <div class="pp">
+  <div class="pp" :class="{ 'pp-fail': loadError }">
     <div class="pp-hero-wrap">
       <img class="pp-hero" :src="hero" alt="" />
       <div class="pp-hero-mask"></div>
     </div>
 
-    <span class="pp-icon-btn pp-back" @click="router.back()"><van-icon name="arrow-left" /></span>
-    <span class="pp-icon-btn pp-share" @click="share"><van-icon name="share-o" /></span>
+    <span class="pp-icon-btn pp-back m-tap" @click="back"><van-icon name="arrow-left" /></span>
+    <span class="pp-icon-btn pp-share m-tap" @click="share"><van-icon name="share-o" /></span>
 
-    <div class="pp-sheet">
+    <div v-if="loadError" class="pp-error">
+      <div class="pp-error-ic">☕</div>
+      <div class="pp-error-title m-hand">这杯暂时没端上来</div>
+      <div class="pp-error-sub">网络好像走神了，稍等一下再试试</div>
+      <span class="pp-error-btn m-tap" :class="{ off: loadingProduct }" @click="loadProduct">
+        <van-icon :name="loadingProduct ? 'replay' : 'refresh'" />
+        {{ loadingProduct ? '重新加载中…' : '再试一次' }}
+      </span>
+      <span class="pp-error-back m-tap" @click="back">先回去逛逛</span>
+    </div>
+
+    <div v-if="!loadError" class="pp-sheet">
       <div class="pp-title-row">
         <div class="pp-name m-hand">{{ product.name }}</div>
         <div class="pp-price"><i>¥</i>{{ product.price }}</div>
@@ -38,7 +49,7 @@
             <span
               v-for="o in temps"
               :key="o"
-              class="pp-opt"
+              class="pp-opt m-tap"
               :class="{ on: temp === o }"
               @click="temp = o"
             >{{ o }}</span>
@@ -55,7 +66,7 @@
             <span
               v-for="o in sugars"
               :key="o"
-              class="pp-opt"
+              class="pp-opt m-tap"
               :class="{ on: sugar === o }"
               @click="sugar = o"
             >{{ o }}</span>
@@ -72,7 +83,7 @@
             <span
               v-for="o in adds"
               :key="o"
-              class="pp-opt"
+              class="pp-opt m-tap"
               :class="{ on: add === o }"
               @click="add = o"
             >{{ o }}</span>
@@ -179,26 +190,24 @@
           <div class="pp-c-empty-sub">喝过之后，来告诉小蜜味道如何吧</div>
         </div>
 
-        <div v-if="hasMore" class="pp-c-more" :class="{ off: loading }" @click="loadMore">
+        <div v-if="hasMore" class="pp-c-more m-tap" :class="{ off: loading }" @click="loadMore">
           <van-icon :name="loading ? 'replay' : 'arrow-down'" />
           {{ loading ? '加载中…' : '查看更多评价' }}
         </div>
       </div>
     </div>
 
-    <div class="pp-sheet-fade"></div>
+    <div v-if="!loadError" class="pp-sheet-fade"></div>
 
-    <div class="pp-bar">
-      <span class="pp-cart" @click="router.push('/cart')">
+    <div v-if="!loadError" class="pp-bar">
+      <span class="pp-cart m-tap" @click="router.push('/cart')">
         <van-icon name="shopping-cart-o" />
         <em v-if="count">{{ count }}</em>
         <b>购物车</b>
       </span>
-      <span class="pp-btn ghost" @click="addCart">加入购物车</span>
-      <span class="pp-btn solid" @click="buy">立即下单 ¥{{ product.price }}</span>
+      <span class="pp-btn ghost m-tap" @click="addCart">加入购物车</span>
+      <span class="pp-btn solid m-tap" @click="buy">立即下单 ¥{{ product.price }}</span>
     </div>
-
-    <div class="pp-homebar"></div>
   </div>
 </template>
 
@@ -208,16 +217,20 @@ import { useRoute, useRouter } from 'vue-router'
 import { showSuccessToast, showToast } from 'vant'
 
 import { useCart } from '@/composables/useCart'
+import { useBack } from '@/composables/useBack'
 import { getProduct } from '@/api/products'
 import { getComments, getCommentSummary } from '@/api/comments'
 
 import hero from '@/assets/deco/dp-hero-clean.png'
 
 const router = useRouter()
+const back = useBack()
 const route = useRoute()
 const { count, add: addToCart } = useCart()
 
 const product = ref({ id: 0, name: '', price: 0, image: '' })
+const loadError = ref(false)
+const loadingProduct = ref(false)
 const temp = ref('温')
 const sugar = ref('三分糖')
 const add = ref('奶盖')
@@ -317,7 +330,10 @@ function loadMore() {
   loadComments(product.value.id, pageNum.value + 1, true)
 }
 
-onMounted(async () => {
+async function loadProduct() {
+  if (loadingProduct.value) return
+  loadingProduct.value = true
+  loadError.value = false
   try {
     const data = await getProduct(route.params.id)
     if (!data) throw new Error('not found')
@@ -331,10 +347,14 @@ onMounted(async () => {
     loadSummary(data.id)
     loadComments(data.id)
   } catch {
-    showToast('商品不存在')
-    router.replace('/products')
+    product.value = { id: 0, name: '', price: 0, image: '' }
+    loadError.value = true
+  } finally {
+    loadingProduct.value = false
   }
-})
+}
+
+onMounted(loadProduct)
 
 function addCart() {
   addToCart(

@@ -3,16 +3,16 @@
     <div class="ec-bg"></div>
 
     <div class="ec-head">
-      <span class="ec-back" @click="router.back()"><van-icon name="arrow-left" /></span>
+      <span class="ec-back m-tap" @click="back"><van-icon name="arrow-left" /></span>
       <span class="ec-title m-hand">情绪日历</span>
       <span class="ec-daytag m-hand">Sweet <i>♥</i></span>
     </div>
     <img class="ec-sakura" :src="sakura" alt="" />
 
     <div class="ec-month">
-      <span class="ec-arrow" @click="shift(-1)">‹</span>
+      <span class="ec-arrow m-tap" @click="shift(-1)">‹</span>
       <span class="ec-month-txt m-hand">{{ year }} 年 {{ month }} 月</span>
-      <span class="ec-arrow" @click="shift(1)">›</span>
+      <span class="ec-arrow m-tap" @click="shift(1)">›</span>
     </div>
 
     <div class="ec-week">
@@ -23,7 +23,7 @@
       <div
         v-for="(d, i) in cells"
         :key="i"
-        class="ec-cell"
+        class="ec-cell m-tap"
         :class="{ empty: !d.day, today: d.day === today.day, on: d.mood }"
         :style="d.mood ? { background: moodColor[d.mood].bg } : {}"
         @click="d.day && openDay(d)"
@@ -49,8 +49,6 @@
         喝过 <b>26</b> 杯甜饮。小蜜会一直陪你，把日子过成喜欢的样子。
       </div>
     </div>
-
-    <div class="ec-homebar"></div>
   </div>
 </template>
 
@@ -59,9 +57,12 @@ import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { showToast } from 'vant'
 
+import { useBack } from '@/composables/useBack'
+
 import sakura from '@/assets/deco/sakura-cluster.png'
 
 const router = useRouter()
+const back = useBack()
 
 const weeks = ['一', '二', '三', '四', '五', '六', '日']
 const moods = [

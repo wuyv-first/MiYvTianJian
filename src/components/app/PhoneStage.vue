@@ -1,7 +1,7 @@
 <template>
   <div class="phone-root">
-    <div class="phone-wrap" :style="{ height: wrapHeight }">
-      <div ref="stageRef" class="phone-stage" :style="{ transform: `scale(${scale})` }">
+    <div class="phone-wrap">
+      <div ref="stageRef" class="phone-stage" :style="{ height: stageHeight, transform: `scale(${scale})` }">
         <slot />
       </div>
     </div>
@@ -9,54 +9,34 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import { ref, onMounted, onBeforeUnmount } from 'vue'
 
-const DESIGN_WIDTH = 1152
+const props = defineProps({
+  designWidth: { type: Number, default: 1152 },
+  designHeight: { type: Number, default: 2047 },
+})
 
 const stageRef = ref(null)
 const scale = ref(1)
-const contentHeight = ref(2047)
+const stageHeight = ref('auto')
 
-function fitWidth() {
+function fit() {
   const vw = document.documentElement.clientWidth || window.innerWidth
-  scale.value = vw / DESIGN_WIDTH
+  const vh = document.documentElement.clientHeight || window.innerHeight
+  const s = vw / props.designWidth
+  scale.value = s
+  stageHeight.value = `${Math.round(vh / s)}px`
 }
 
-function measure() {
-  if (!stageRef.value) return
-  const h = stageRef.value.scrollHeight
-  if (h && Math.abs(h - contentHeight.value) > 1) contentHeight.value = h
-}
-
-const wrapHeight = computed(() => `${Math.round(contentHeight.value * scale.value)}px`)
-
-let ro = null
-let rafId = 0
-
-function scheduleMeasure() {
-  cancelAnimationFrame(rafId)
-  rafId = requestAnimationFrame(() => {
-    measure()
-    setTimeout(measure, 120)
-  })
-}
-
-onMounted(async () => {
-  fitWidth()
-  await nextTick()
-  measure()
-  window.addEventListener('resize', fitWidth)
-  ro = new ResizeObserver(scheduleMeasure)
-  if (stageRef.value) ro.observe(stageRef.value)
-  window.addEventListener('load', scheduleMeasure)
-  document.fonts?.ready?.then(scheduleMeasure)
+onMounted(() => {
+  fit()
+  window.addEventListener('resize', fit)
+  window.addEventListener('orientationchange', fit)
 })
 
 onBeforeUnmount(() => {
-  window.removeEventListener('resize', fitWidth)
-  window.removeEventListener('load', scheduleMeasure)
-  cancelAnimationFrame(rafId)
-  ro?.disconnect()
+  window.removeEventListener('resize', fit)
+  window.removeEventListener('orientationchange', fit)
 })
 </script>
 

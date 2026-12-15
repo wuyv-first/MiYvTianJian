@@ -1,7 +1,7 @@
 import { computed, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { listChatMessages, listChatSessions, sendChatMessage } from '@/api/chat'
-import { ApiError, errorText, getToken } from '@/api/http'
+import { ApiError, errorText, isLoggedIn } from '@/api/http'
 import { initialMessages, quickChips } from '@/data/chat'
 
 const MAX_LENGTH = 500
@@ -140,7 +140,7 @@ function createState({ source, persist, requireAuth, onUnauthorized, tip }) {
       return false
     }
     if (sending.value) return false
-    if (requireAuth && !getToken()) {
+    if (requireAuth && !isLoggedIn()) {
       if (onUnauthorized) onUnauthorized()
       else tip('登录后才能和小蜜聊天哦', 'info')
       return false
@@ -239,6 +239,10 @@ function createState({ source, persist, requireAuth, onUnauthorized, tip }) {
           return
         }
       } catch (err) {
+        if (isAuthError(err)) {
+          onUnauthorized?.()
+          return
+        }
         if (err instanceof ApiError && err.code === 40403) {
           reset()
           return
@@ -253,8 +257,9 @@ function createState({ source, persist, requireAuth, onUnauthorized, tip }) {
   }
 
   async function doRestore() {
-    if (!persist || !getToken()) return
-    if (sending.value) return
+    if (!persist) return 'ok'
+    if (!isLoggedIn()) return 'guest'
+    if (sending.value) return 'ok'
 
     if (pending.value) {
       let sid = sessionId.value
@@ -266,35 +271,44 @@ function createState({ source, persist, requireAuth, onUnauthorized, tip }) {
             sid = String(latest.id)
             sessionId.value = sid
           }
-        } catch {}
+        } catch (err) {
+          if (isAuthError(err)) {
+            onUnauthorized?.()
+            return 'unauthorized'
+          }
+        }
       }
       if (sid) {
         const last = messages.value[messages.value.length - 1]
         if (!last || last.from !== 'bot' || last.text) pushBotMessage()
         await pollReply(sid)
-        return
+        return 'ok'
       }
       pending.value = false
       dropStuckPlaceholder()
       persistState()
-      return
+      return 'ok'
     }
 
     const localCached = messages.value.length > 1
 
     if (sessionId.value) {
-      if (localCached) return
+      if (localCached) return 'ok'
       try {
         const list = await listChatMessages(sessionId.value)
         if (Array.isArray(list) && list.length) adoptBackend(list)
-        return
+        return 'ok'
       } catch (err) {
+        if (isAuthError(err)) {
+          onUnauthorized?.()
+          return 'unauthorized'
+        }
         if (err instanceof ApiError && err.code === 40403) reset()
-        return
+        return 'ok'
       }
     }
 
-    if (localCached) return
+    if (localCached) return 'ok'
 
     try {
       const sessions = await listChatSessions({ pageNum: 1, pageSize: 1 })
@@ -304,14 +318,20 @@ function createState({ source, persist, requireAuth, onUnauthorized, tip }) {
         const list = await listChatMessages(sessionId.value)
         if (Array.isArray(list) && list.length) adoptBackend(list)
       }
-    } catch {}
+    } catch (err) {
+      if (isAuthError(err)) {
+        onUnauthorized?.()
+        return 'unauthorized'
+      }
+    }
+    return 'ok'
   }
 
   async function restore() {
     if (restoring) return restoring
     restoring = doRestore()
     try {
-      await restoring
+      return await restoring
     } finally {
       restoring = null
     }

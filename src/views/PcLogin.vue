@@ -73,7 +73,7 @@
 
 <script setup>
 import { ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 
 import { brand, navs } from '@/data/site'
@@ -87,6 +87,7 @@ import FeatureBar from '@/components/pc/FeatureBar.vue'
 import NarrowHint from '@/components/pc/NarrowHint.vue'
 import AppDownloadDialog from '@/components/pc/AppDownloadDialog.vue'
 
+const route = useRoute()
 const router = useRouter()
 const { scale, narrow } = useStageScale()
 const qrOpen = ref(false)
@@ -133,6 +134,11 @@ async function doLogin() {
   try {
     await login({ phone: phone.value, code: code.value, source: 'pc' })
     ElMessage.success('登录成功')
+    const redirect = route.query.redirect
+    if (typeof redirect === 'string' && redirect) {
+      router.replace(redirect)
+      return
+    }
     router.push(localStorage.getItem('miyu_nickname') ? '/pc/me' : '/pc/onboarding')
   } catch (e) {
     ElMessage.error(e.message || '登录失败')

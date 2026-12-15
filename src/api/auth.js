@@ -35,8 +35,14 @@ export function getUserStats() {
   return request('/users/me/stats')
 }
 
-export function updateMe({ nickname, avatar } = {}) {
-  return request('/users/me', { method: 'PATCH', body: { nickname, avatar } })
+export function updateMe({ nickname, avatar, sweet_pref, ice_pref, save_chat } = {}) {
+  const body = {}
+  if (nickname !== undefined) body.nickname = nickname
+  if (avatar !== undefined) body.avatar = avatar
+  if (sweet_pref !== undefined) body.sweet_pref = sweet_pref
+  if (ice_pref !== undefined) body.ice_pref = ice_pref
+  if (save_chat !== undefined) body.save_chat = save_chat
+  return request('/users/me', { method: 'PATCH', body })
 }
 
 function persistSession(data) {

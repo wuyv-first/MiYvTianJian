@@ -3,34 +3,35 @@
     <div class="ad-bg"></div>
 
     <div class="ad-head">
-      <span class="ad-back" @click="router.back()"><van-icon name="arrow-left" /></span>
+      <span class="ad-back m-tap" @click="back"><van-icon name="arrow-left" /></span>
       <span class="ad-title m-hand">{{ selectMode ? '选择地址' : '收货地址' }}</span>
       <span class="ad-daytag m-hand">Sweet <i>♥</i></span>
     </div>
     <img class="ad-peach" :src="peach" alt="" />
 
-    <div
-      v-for="(a, i) in list"
-      :key="a.id"
-      class="ad-card"
-      :class="{ on: a.isDefault }"
-      :style="{ top: 356 + i * 272 + 'px' }"
-      @click="choose(a)"
-    >
-      <div class="ad-card-tape"></div>
-      <div class="ad-radio" :class="{ on: a.isDefault }"></div>
-      <div class="ad-info">
-        <div class="ad-line1">
-          <span class="ad-name m-hand">{{ a.name }}</span>
-          <span class="ad-phone">{{ a.phone }}</span>
-          <span v-if="a.isDefault" class="ad-badge">默认</span>
+    <div class="ad-list">
+      <div
+        v-for="a in list"
+        :key="a.id"
+        class="ad-card m-tap"
+        :class="{ on: a.isDefault }"
+        @click="choose(a)"
+      >
+        <div class="ad-card-tape"></div>
+        <div class="ad-radio" :class="{ on: a.isDefault }"></div>
+        <div class="ad-info">
+          <div class="ad-line1">
+            <span class="ad-name m-hand">{{ a.name }}</span>
+            <span class="ad-phone">{{ a.phone }}</span>
+            <span v-if="a.isDefault" class="ad-badge">默认</span>
+          </div>
+          <div class="ad-detail">{{ a.region }} {{ a.detail }}</div>
         </div>
-        <div class="ad-detail">{{ a.region }} {{ a.detail }}</div>
-      </div>
-      <div class="ad-ops">
-        <span class="ad-op" @click.stop="setDefault(a)"><van-icon name="passed" /> 设为默认</span>
-        <span class="ad-op" @click.stop="edit(a)"><van-icon name="edit" /> 编辑</span>
-        <span class="ad-op del" @click.stop="remove(a)"><van-icon name="delete-o" /> 删除</span>
+        <div class="ad-ops">
+          <span class="ad-op m-tap" @click.stop="setDefault(a)"><van-icon name="passed" /> 设为默认</span>
+          <span class="ad-op m-tap" @click.stop="edit(a)"><van-icon name="edit" /> 编辑</span>
+          <span class="ad-op del m-tap" @click.stop="remove(a)"><van-icon name="delete-o" /> 删除</span>
+        </div>
       </div>
     </div>
 
@@ -40,9 +41,7 @@
       <div class="ad-empty-sub">添加一个，让甜蜜准时送到</div>
     </div>
 
-    <div class="ad-add" @click="openAdd"><van-icon name="plus" /> 新增收货地址</div>
-
-    <div class="ad-homebar"></div>
+    <div class="ad-add m-tap" @click="openAdd"><van-icon name="plus" /> 新增收货地址</div>
 
     <van-popup v-model:show="showForm" round position="bottom" :style="{ paddingBottom: '24px' }">
       <div class="ad-form">
@@ -72,6 +71,7 @@ import { showToast, showSuccessToast, showConfirmDialog } from 'vant'
 
 import { getAddresses, deleteAddress, updateAddress, createAddress } from '@/api/addresses'
 import { getToken, clearSession } from '@/api/http'
+import { useBack } from '@/composables/useBack'
 
 import peach from '@/assets/deco/peach-big.png'
 import peachBig from '@/assets/deco/peach-fruit.png'
@@ -79,6 +79,7 @@ import peachBig from '@/assets/deco/peach-fruit.png'
 const ADDRESS_KEY = 'miyu-checkout-address'
 
 const router = useRouter()
+const back = useBack()
 const route = useRoute()
 
 const list = ref([])

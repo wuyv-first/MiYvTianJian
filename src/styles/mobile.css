@@ -18,6 +18,25 @@
   letter-spacing: 0.02em;
 }
 
+.m-tap {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+  will-change: transform;
+}
+
+.m-tap:hover {
+  transform: scale(1.05) !important;
+  filter: brightness(1.05);
+  box-shadow: 0 10px 22px rgba(150, 100, 60, 0.22);
+}
+
+.m-tap:active {
+  transform: scale(0.93) !important;
+  filter: brightness(0.96);
+  box-shadow: 0 3px 8px rgba(150, 100, 60, 0.2);
+}
+
 .m-card {
   background: var(--m-card);
   border: 1px solid var(--m-line);

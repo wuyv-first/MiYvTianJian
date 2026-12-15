@@ -3,7 +3,7 @@
     <div class="sv-bg"></div>
 
     <div class="sv-head">
-      <span class="sv-back" @click="router.back()"><van-icon name="arrow-left" /></span>
+      <span class="sv-back m-tap" @click="back"><van-icon name="arrow-left" /></span>
       <span class="sv-title m-hand">联系管理员</span>
       <span class="sv-daytag m-hand">Sweet <i>♥</i></span>
     </div>
@@ -45,29 +45,27 @@
     </div>
 
     <div class="sv-quick">
-      <span v-for="q in quicks" :key="q" class="sv-chip" @click="quickSend(q)">{{ q }}</span>
+      <span v-for="q in quicks" :key="q" class="sv-chip m-tap" @click="quickSend(q)">{{ q }}</span>
     </div>
 
     <div class="sv-inputbar">
       <input v-model="input" class="sv-input" maxlength="200" placeholder="说说遇到的问题…" @keydown.enter="send" />
-      <span class="sv-send" @click="send"><van-icon name="guide-o" /></span>
+      <span class="sv-send m-tap" @click="send"><van-icon name="guide-o" /></span>
     </div>
-
-    <div class="sv-homebar"></div>
   </div>
 </template>
 
 <script setup>
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
-import { useRouter } from 'vue-router'
 import { showSuccessToast } from 'vant'
 import { useServiceStore } from '@/stores/service'
+import { useBack } from '@/composables/useBack'
 
 import deer from '@/assets/deco/chat-deer.png'
 import avatar from '@/assets/deco/deer-avatar.png'
 import userAvatar from '@/assets/deco/chat-user.png'
 
-const router = useRouter()
+const back = useBack()
 const store = useServiceStore()
 const messages = computed(() => store.messages)
 const input = ref('')
@@ -93,7 +91,13 @@ async function quickSend(t) {
 }
 function scrollBottom() {
   const el = chatBox.value
-  if (el) el.scrollTop = el.scrollHeight
+  if (!el) return
+  if (el.scrollHeight > el.clientHeight + 4) {
+    el.scrollTop = el.scrollHeight
+    return
+  }
+  const doc = document.scrollingElement || document.documentElement
+  window.scrollTo({ top: doc.scrollHeight, behavior: 'smooth' })
 }
 
 watch(
