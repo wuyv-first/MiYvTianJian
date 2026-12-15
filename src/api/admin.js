@@ -31,12 +31,21 @@ export function clearAdminSession() {
   localStorage.removeItem(ADMIN_USER_KEY)
 }
 
-function adminRequest(path, options = {}) {
+export function hasAdminSession() {
+  return !!getAdminToken() && !!getAdminUser()
+}
+
+async function adminRequest(path, options = {}) {
   const token = getAdminToken()
-  return request(path, {
-    ...options,
-    headers: token ? { Authorization: `Bearer ${token}` } : {},
-  })
+  try {
+    return await request(path, {
+      ...options,
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    })
+  } catch (e) {
+    if (e?.code === 40101 || e?.code === 40102) clearAdminSession()
+    throw e
+  }
 }
 
 export function adminLogin({ username, password }) {
@@ -44,6 +53,33 @@ export function adminLogin({ username, password }) {
     method: 'POST',
     body: { username, password },
   })
+}
+
+export function getAdminProfile() {
+  return adminRequest('/admin/me')
+}
+
+export function updateAdminProfile(realName) {
+  return adminRequest('/admin/me', { method: 'PUT', body: { real_name: realName } })
+}
+
+export function updateAdminPassword(oldPassword, newPassword) {
+  return adminRequest('/admin/me/password', {
+    method: 'PUT',
+    body: { old_password: oldPassword, new_password: newPassword },
+  })
+}
+
+export async function adminLogout() {
+  const token = getAdminToken()
+  try {
+    await request('/admin/auth/logout', {
+      method: 'POST',
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    })
+  } finally {
+    clearAdminSession()
+  }
 }
 
 export function getDashboard() {

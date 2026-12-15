@@ -4,6 +4,7 @@ import { ElMessage, ElMessageBox } from 'element-plus'
 import { Plus, User, Lock } from '@element-plus/icons-vue'
 import {
   adminLogin,
+  adminLogout,
   auditAdminComment,
   auditRefund,
   clearAdminSession,
@@ -17,6 +18,7 @@ import {
   getAdminStats,
   getAdminUser,
   getDashboard,
+  hasAdminSession,
   listAdminComments,
   listAdminConversations,
   listAdminCoupons,
@@ -50,7 +52,7 @@ import AdminChatDrawer from '@/components/admin/AdminChatDrawer.vue'
 
 import { getCategories } from '@/api/products'
 
-const logged = ref(!!getAdminUser())
+const logged = ref(hasAdminSession())
 const loginForm = ref({ username: 'admin', password: 'admin123' })
 const loginFormRef = ref(null)
 const logging = ref(false)
@@ -431,6 +433,11 @@ async function loadAll() {
     statsData.value = stats
     unread.value = Number(unreadCount || 0)
   } catch (e) {
+    if (e?.code === 40101 || e?.code === 40102) {
+      doLogout()
+      ElMessage.warning('登录已失效，请重新登录')
+      return
+    }
     ElMessage.error(e.message || '加载失败')
   } finally {
     loading.value = false
@@ -1029,7 +1036,13 @@ onMounted(() => {
     <AdminSidebar v-model:active-menu="activeMenu" :unread="unread" />
 
     <main class="adm-main">
-      <AdminTopbar :badge="badge" @open-service="activeMenu = 'service'" />
+      <AdminTopbar
+        :badge="badge"
+        :admin-user="adminUser"
+        @open-service="activeMenu = 'service'"
+        @logout="doLogout"
+        @profile-updated="onProfileUpdated"
+      />
 
       <section v-if="isService" class="adm-body">
         <section class="adm-panel">
