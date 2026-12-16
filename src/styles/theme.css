@@ -844,6 +844,71 @@ body {
   background: radial-gradient(circle, var(--n-gold) 0 42%, var(--n-card-2) 43%);
 }
 
+:root[data-theme='night'] .ad-mask {
+  background: rgba(10, 7, 5, 0.62);
+}
+:root[data-theme='night'] .ad-sheet {
+  background: var(--n-card);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.45);
+}
+:root[data-theme='night'] .ad-grip-bar {
+  background: var(--n-line);
+}
+:root[data-theme='night'] .ad-sheet-title {
+  color: var(--n-gold);
+}
+:root[data-theme='night'] .ad-sheet-close {
+  background: var(--n-card-2);
+  color: var(--n-ink-2);
+}
+:root[data-theme='night'] .ad-field {
+  border-bottom-color: var(--n-line);
+}
+:root[data-theme='night'] .ad-field-lb {
+  color: var(--n-ink-3);
+}
+:root[data-theme='night'] .ad-field-in,
+:root[data-theme='night'] .ad-field-ta {
+  background: var(--n-card-2);
+  border-color: var(--n-line);
+  color: var(--n-ink);
+}
+:root[data-theme='night'] .ad-field-in::placeholder,
+:root[data-theme='night'] .ad-field-ta::placeholder {
+  color: var(--n-ink-3);
+}
+:root[data-theme='night'] .ad-sheet-foot {
+  border-top-color: var(--n-line);
+}
+:root[data-theme='night'] .ad-sheet-btn {
+  background: linear-gradient(135deg, #eab375, #d1904d);
+  color: var(--n-gold-ink);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.42);
+}
+:root[data-theme='night'] .ad-sheet-btn.ghost {
+  background: var(--n-card-2);
+  color: var(--n-ink-2);
+  border: 2px solid var(--n-line);
+  box-shadow: none;
+}
+:root[data-theme='night'] .ad-sheet-btn.off {
+  background: var(--n-line);
+  color: var(--n-ink-3);
+  box-shadow: none;
+}
+:root[data-theme='night'] .ad-switch {
+  background: var(--n-line);
+}
+:root[data-theme='night'] .ad-switch i {
+  background: var(--n-card);
+}
+:root[data-theme='night'] .ad-switch.on {
+  background: var(--n-gold);
+}
+:root[data-theme='night'] .ad-switch.on i {
+  background: var(--n-card);
+}
+
 :root[data-theme='night'] .lg-main {
   background: linear-gradient(180deg, #eab375 0%, #d1904d 55%, #c07c3c 100%);
   box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42);
