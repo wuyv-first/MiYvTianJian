@@ -28,6 +28,14 @@
   background: linear-gradient(160deg, #fbf4ec 0%, #f6e3d0 100%);
 }
 
+.adm-boot {
+  align-items: center;
+  justify-content: center;
+  color: #a87a52;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
 .login-box {
   width: 320px;
   padding: 32px 28px 24px;
