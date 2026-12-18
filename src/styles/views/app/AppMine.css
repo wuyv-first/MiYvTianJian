@@ -30,6 +30,7 @@
   position: relative;
   margin: 0 48px;
   padding-top: 136px;
+  padding-bottom: 236px;
   display: flex;
   flex-direction: column;
   gap: 34px;
@@ -47,7 +48,7 @@
 
 .mp-card-tape {
   position: absolute;
-  right: 96px;
+  left: 60px;
   top: -26px;
   width: 250px;
   height: 62px;
@@ -70,16 +71,20 @@
   justify-content: center;
   font-size: 56px;
   color: #a8705a;
+  background: rgba(255, 250, 243, 0.86);
+  box-shadow: 0 4px 12px rgba(150, 100, 60, 0.14);
+  z-index: 10;
 }
 
 .mp-branch {
   position: absolute;
-  left: -24px;
-  top: -30px;
-  width: 210px;
-  height: 220px;
+  right: -34px;
+  top: -26px;
+  width: 150px;
+  height: 157px;
   object-fit: contain;
   pointer-events: none;
+  transform: scaleX(-1) rotate(-6deg);
 }
 
 .mp-profile {
@@ -171,7 +176,7 @@
 
 .mp-stat-l {
   font-size: 36px;
-  color: #9a7059;
+  color: #8a5a3c;
   margin-top: 12px;
 }
 
@@ -216,6 +221,12 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  color: #a2593f;
+}
+
+.mp-ic .van-icon {
+  font-size: 46px;
+  line-height: 1;
 }
 
 .mp-ic.i1 {
@@ -268,7 +279,7 @@
   padding: 0 24px;
   border-radius: 999px;
   font-size: 38px;
-  color: #9a7059;
+  color: #8a5a3c;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -305,7 +316,7 @@
   gap: 44px;
   padding-left: 12px;
   font-size: 36px;
-  color: #9a7059;
+  color: #8a5a3c;
 }
 
 .mp-mood-lb {

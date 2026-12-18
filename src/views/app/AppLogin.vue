@@ -2,6 +2,11 @@
   <div class="lg">
     <img class="lg-hero" :src="hero" alt="" />
 
+    <div class="lg-night-brand">
+      <div class="lg-night-title m-hand">蜜语甜间</div>
+      <div class="lg-night-sub m-hand">今晚也想被甜一下 <span class="lg-night-heart">♥</span></div>
+    </div>
+
     <div class="lg-body">
       <div class="lg-card">
         <div class="lg-row">
@@ -17,7 +22,7 @@
 
         <button class="lg-main m-tap" @click="doLogin">
           <span class="lg-main-t">开始一段甜</span>
-          <span class="lg-main-h">♥:</span>
+          <span class="lg-main-h">♥</span>
         </button>
 
         <div class="lg-note">未注册的手机号将自动创建账号</div>
@@ -32,10 +37,10 @@
       <div class="lg-agree">
         <span class="lg-check m-tap" :class="{ on: agreed }" @click="agreed = !agreed">
           <van-icon v-if="agreed" name="success" />
+          <i v-else class="lg-check-ghost">✓</i>
         </span>
         <div class="lg-agree-t">
-          登录即同意<span class="lg-link">《用户协议》</span><br />
-          与<span class="lg-link">《隐私政策》</span>
+          登录即同意<span class="lg-link">《用户协议》</span>与<span class="lg-link">《隐私政策》</span>
         </div>
       </div>
 

@@ -5,9 +5,7 @@
     <div class="ad-head">
       <span class="ad-back m-tap" @click="back"><van-icon name="arrow-left" /></span>
       <span class="ad-title m-hand">{{ selectMode ? '选择地址' : '收货地址' }}</span>
-      <span class="ad-daytag m-hand">Sweet <i>♥</i></span>
     </div>
-    <img class="ad-peach" :src="peach" alt="" />
 
     <div class="ad-list">
       <div
@@ -36,9 +34,18 @@
     </div>
 
     <div v-if="!list.length" class="ad-empty">
-      <img class="ad-empty-ic" :src="peachBig" alt="" />
+      <img class="ad-empty-ic" :src="bearCup" alt="" />
       <div class="m-hand">还没有收货地址哦</div>
       <div class="ad-empty-sub">添加一个，让甜蜜准时送到</div>
+      <div class="ad-tipcard">
+        <div class="ad-tipcard-t m-hand">常用地址提示</div>
+        <div class="ad-tipcard-line"></div>
+        <ul class="ad-tipcard-list">
+          <li>填写楼栋与门牌，甜饮才能准点送到</li>
+          <li>设为默认后，下单会自动选中它</li>
+          <li>临时换地点时，可在下单页再改一次</li>
+        </ul>
+      </div>
     </div>
 
     <div class="ad-add m-tap" @click="openAdd"><van-icon name="plus" /> 新增收货地址</div>
@@ -102,8 +109,7 @@ import { getAddresses, deleteAddress, updateAddress, createAddress } from '@/api
 import { getToken, clearSession } from '@/api/http'
 import { useBack } from '@/composables/useBack'
 
-import peach from '@/assets/deco/peach-big.png'
-import peachBig from '@/assets/deco/peach-fruit.png'
+import bearCup from '@/assets/deco/bear-cup.png'
 
 const ADDRESS_KEY = 'miyu-checkout-address'
 

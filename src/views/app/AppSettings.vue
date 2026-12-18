@@ -5,10 +5,8 @@
     <div class="st-head">
       <span class="st-back m-tap" @click="back"><van-icon name="arrow-left" /></span>
       <span class="st-title m-hand">个人设置</span>
-      <span class="st-daytag m-hand">Sweet <i>♥</i></span>
     </div>
 
-    <img class="st-peach" :src="peach" alt="" />
 
     <div class="st-body">
       <div class="st-card st-profile">
@@ -172,7 +170,6 @@ import { useTheme } from '@/composables/useTheme'
 import { clearChatState } from '@/composables/useChat'
 import { useBack } from '@/composables/useBack'
 
-import peach from '@/assets/deco/peach-big.png'
 import deerAvatar from '@/assets/deco/deer-avatar.png'
 
 const router = useRouter()
@@ -180,8 +177,8 @@ const back = useBack()
 const { setTheme } = useTheme()
 
 const user = ref({ id: 0, nickname: '', avatar: '', phone_mask: '' })
-const sweetPref = ref('')
-const icePref = ref('')
+const sweetPref = ref('三分糖')
+const icePref = ref('温')
 const saveChat = ref(true)
 
 const sugars = ['全糖', '三分糖', '无糖']
@@ -214,8 +211,8 @@ onMounted(async () => {
       avatar: me?.avatar || '',
       phone_mask: me?.phone_mask || '',
     }
-    sweetPref.value = me?.sweet_pref || ''
-    icePref.value = me?.ice_pref || ''
+    sweetPref.value = me?.sweet_pref || '三分糖'
+    icePref.value = me?.ice_pref || '温'
     saveChat.value = me?.save_chat !== 0
   } catch (err) {
     if (err?.code === 40101 || err?.code === 40102) {

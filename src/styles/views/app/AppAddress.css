@@ -163,7 +163,7 @@
 
 .ad-phone {
   font-size: 36px;
-  color: #9a7059;
+  color: #8a5a3c;
 }
 
 .ad-badge {
@@ -187,7 +187,7 @@
   display: flex;
   gap: 22px;
   font-size: 36px;
-  color: #9a7059;
+  color: #8a5a3c;
   margin-top: 4px;
 }
 
@@ -208,7 +208,8 @@
 
 .ad-empty {
   position: relative;
-  margin: 52px 48px 0;
+  flex: 1 0 auto;
+  margin: 52px 48px 44px;
   min-height: 620px;
   box-sizing: border-box;
   display: flex;
@@ -227,12 +228,61 @@
   width: 300px;
   height: 300px;
   object-fit: contain;
-  opacity: 0.85;
+  opacity: 0.95;
 }
 
 .ad-empty-sub {
   font-size: 36px;
-  color: #a98a76;
+  color: #8a5a3c;
+}
+
+.ad-tipcard {
+  margin-top: 22px;
+  width: 100%;
+  max-width: 600px;
+  box-sizing: border-box;
+  padding: 34px 38px 38px;
+  border-radius: 26px;
+  background: #fdf4e8;
+  border: 2px dashed #e8d2ba;
+  text-align: left;
+}
+
+.ad-tipcard-t {
+  font-size: 44px;
+  color: #8a3f22;
+}
+
+.ad-tipcard-line {
+  margin-top: 16px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, #e8d2ba 0 16px, transparent 16px 30px);
+}
+
+.ad-tipcard-list {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 34px;
+  line-height: 1.5;
+  color: #8a5a3c;
+}
+
+.ad-tipcard-list li {
+  position: relative;
+  padding-left: 30px;
+}
+
+.ad-tipcard-list li::before {
+  content: '♥';
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 24px;
+  color: #d1785f;
 }
 
 .ad-add {
@@ -347,7 +397,7 @@
   flex: 0 0 auto;
   width: 168px;
   font-size: 40px;
-  color: #9a7059;
+  color: #8a5a3c;
 }
 
 .ad-switch {
