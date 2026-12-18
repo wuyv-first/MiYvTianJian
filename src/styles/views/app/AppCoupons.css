@@ -91,7 +91,7 @@
   align-items: flex-end;
   padding: 48px 56px 0;
   font-size: 50px;
-  color: #9a7059;
+  color: #8a5a3c;
 }
 
 .cp-tab {
@@ -120,10 +120,11 @@
 
 .cp-list {
   position: relative;
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   gap: 40px;
-  padding: 44px 56px 0;
+  padding: 44px 56px;
 }
 
 .cp-card {
@@ -186,7 +187,7 @@
 
 .cp-min {
   font-size: 36px;
-  color: #9a7059;
+  color: #8a5a3c;
 }
 
 .cp-notch {
@@ -226,7 +227,7 @@
 .cp-exp {
   margin-top: 18px;
   font-size: 36px;
-  color: #9a7059;
+  color: #8a5a3c;
 }
 
 .cp-tagline {
@@ -273,6 +274,7 @@
 }
 
 .cp-empty {
+  flex: 1 0 auto;
   min-height: 520px;
   box-sizing: border-box;
   display: flex;
@@ -288,8 +290,8 @@
 }
 
 .cp-empty .cp-post {
-  width: 180px;
-  height: 180px;
+  width: 340px;
+  height: auto;
 }
 
 .cp-tip {
@@ -304,7 +306,7 @@
 }
 
 .cp-post {
-  width: 120px;
-  height: 120px;
+  width: 200px;
+  height: auto;
   object-fit: contain;
 }

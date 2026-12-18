@@ -5,9 +5,7 @@
     <div class="cp-head">
       <span class="cp-back m-tap" @click="back"><van-icon name="arrow-left" /></span>
       <span class="cp-title m-hand">我的甜券</span>
-      <span class="cp-daytag m-hand">Sweet <i>♥</i></span>
     </div>
-    <img class="cp-peach" :src="peach" alt="" />
 
     <div class="cp-tabs">
       <span
@@ -57,16 +55,11 @@
       </div>
 
       <div v-if="!list.length" class="cp-empty">
-        <img class="cp-post" :src="postcard" alt="" />
+        <img class="cp-post cp-empty-ic" :src="ticket" alt="" />
         <span class="m-hand">
           {{ active === 2 ? '还没有过期的甜券哦' : '暂时没有甜券，明天再来看看吧' }}
         </span>
       </div>
-    </div>
-
-    <div class="cp-tip">
-      <img class="cp-post" :src="postcard" alt="" />
-      <span class="m-hand">甜券每天更新，记得来领哦</span>
     </div>
   </div>
 </template>
@@ -80,8 +73,7 @@ import { getAvailableCoupons, getMyCoupons, getExpiredCoupons, claimCoupon } fro
 import { getToken } from '@/api/http'
 import { useBack } from '@/composables/useBack'
 
-import peach from '@/assets/deco/ol-peach.png'
-import postcard from '@/assets/deco/postcard.png'
+import ticket from '@/assets/deco/coupon-ticket.png'
 
 const router = useRouter()
 const back = useBack()
