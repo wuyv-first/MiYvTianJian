@@ -5,9 +5,7 @@
     <div class="ct-head">
       <span class="ct-back m-tap" @click="back"><van-icon name="arrow-left" /></span>
       <span class="ct-title m-hand">购物车</span>
-      <span class="ct-daytag m-hand">Sweet <i>♥</i></span>
     </div>
-    <img class="ct-peach" :src="peach" alt="" />
 
     <div v-if="items.length" class="ct-list">
       <div
@@ -19,7 +17,7 @@
           <van-icon v-if="it.checked" name="success" />
         </span>
         <div class="ct-photo m-tap" @click="goProduct(it.id)">
-          <img v-if="it.photo" :src="it.photo" alt="" />
+          <img v-if="photoOf(it)" :src="photoOf(it)" alt="" />
           <div v-else class="ct-photo-emo" :style="{ '--dot': it.dot }">
             <span v-for="n in 5" :key="n" class="ct-dot" :class="`d${n}`"></span>
           </div>
@@ -28,7 +26,7 @@
           <div class="ct-name m-hand" @click="goProduct(it.id)">{{ it.name }}</div>
           <div v-if="it.spec" class="ct-spec">{{ it.spec }}</div>
           <div class="ct-bot">
-            <div class="ct-price m-price"><i>¥</i>{{ it.price }}</div>
+            <div class="ct-price m-price"><i>¥</i>{{ money(it.price) }}</div>
             <div class="ct-qty">
               <span class="ct-step m-tap" @click="changeQty(it.id, it.spec, -1)"><van-icon name="minus" /></span>
               <span class="ct-num m-num">{{ it.qty }}</span>
@@ -41,7 +39,7 @@
     </div>
 
     <div v-else class="ct-empty">
-      <img class="ct-empty-ic" :src="postcard" alt="" />
+      <img class="ct-empty-ic" :src="emptyBear" alt="" />
       <div class="ct-empty-t m-hand">购物车还是空的</div>
       <div class="ct-empty-sub">去挑一杯今天的甜吧</div>
       <span class="ct-empty-btn m-tap" @click="router.push('/products')">去逛逛</span>
@@ -62,7 +60,7 @@
       </span>
       <div class="ct-total">
         <div class="ct-total-lb">合计</div>
-        <div class="ct-total-v m-price"><i>¥</i>{{ checkedTotal }}</div>
+        <div class="ct-total-v m-price"><i>¥</i>{{ money(checkedTotal) }}</div>
       </div>
       <span class="ct-pay m-tap" :class="{ off: !checkedCount }" @click="checkout">
         结算({{ checkedCount }})
@@ -106,7 +104,7 @@
         </div>
 
         <div v-if="deliveryType === 2" class="ct-addr m-tap" @click="pickAddress">
-          <span class="ct-addr-ic">📍</span>
+          <span class="ct-addr-ic"><van-icon name="location-o" /></span>
           <div class="ct-addr-info">
             <template v-if="address">
               <div class="ct-addr-line">
@@ -139,7 +137,7 @@
         <div class="ct-sheet-foot">
         <div class="ct-sheet-sum">
           <span class="ct-sheet-sum-lb">合计</span>
-          <span class="ct-sheet-sum-v m-price">¥{{ totalPay }}</span>
+          <span class="ct-sheet-sum-v m-price">¥{{ money(totalPay) }}</span>
         </div>
         <span class="ct-sheet-btn m-tap" :class="{ off: submitting }" @click="submitOrder">
           {{ submitting ? '提交中…' : '确认下单' }}
@@ -160,9 +158,28 @@ import { useBack } from '@/composables/useBack'
 import { getToken, clearSession } from '@/api/http'
 import { createOrder } from '@/api/orders'
 import { getAddresses } from '@/api/addresses'
+import { money } from '@/utils/money'
 
-import peach from '@/assets/deco/ol-peach.png'
-import postcard from '@/assets/deco/postcard.png'
+import emptyBear from '@/assets/deco/bear-cart.png'
+import p1 from '@/assets/prod/photo1.png'
+import p2 from '@/assets/prod/photo2.png'
+import p3 from '@/assets/prod/photo3.png'
+import p4 from '@/assets/prod/photo4.png'
+import p5 from '@/assets/prod/photo5.png'
+import p6 from '@/assets/prod/photo6.png'
+
+const NAME_PHOTOS = {
+  桂花乌龙拿铁: p1,
+  海盐焦糖玛奇朵: p2,
+  草莓芝士冰沙: p3,
+  满杯百香果: p4,
+  港式丝袜奶茶: p5,
+  蜂蜜柚子茶: p6,
+}
+
+function photoOf(it) {
+  return it?.photo || NAME_PHOTOS[it?.name] || ''
+}
 
 const router = useRouter()
 const back = useBack()

@@ -181,7 +181,7 @@
 
 .ct-spec {
   font-size: 36px;
-  color: #9a7059;
+  color: #8a5a3c;
 }
 
 .ct-bot {
@@ -245,7 +245,8 @@
 
 .ct-empty {
   position: relative;
-  margin: 44px 44px 0;
+  flex: 1 0 auto;
+  margin: 44px 44px 44px;
   min-height: 700px;
   box-sizing: border-box;
   background: #fdf8f1;
@@ -276,7 +277,7 @@
 
 .ct-empty-sub {
   font-size: 38px;
-  color: #9a7059;
+  color: #8a5a3c;
 }
 
 .ct-empty-btn {
@@ -353,7 +354,7 @@
 
 .ct-total-lb {
   font-size: 36px;
-  color: #9a7059;
+  color: #8a5a3c;
 }
 
 .ct-total-v {
@@ -468,7 +469,7 @@
 .ct-sheet-lb {
   margin: 34px 0 20px;
   font-size: 38px;
-  color: #9a7059;
+  color: #8a5a3c;
 }
 
 .ct-modes {
@@ -511,7 +512,7 @@
 .ct-mode-s {
   margin-top: 10px;
   font-size: 36px;
-  color: #9a7059;
+  color: #8a5a3c;
 }
 
 .ct-mode-dot {
@@ -564,7 +565,7 @@
 
 .ct-addr-line span {
   font-size: 36px;
-  color: #9a7059;
+  color: #8a5a3c;
 }
 
 .ct-addr-badge {

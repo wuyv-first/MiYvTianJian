@@ -35,9 +35,6 @@
         <van-icon :name="em.icon" />
         <span>{{ em.label }}</span>
       </button>
-      <div class="hp-note">
-        <div class="hp-note-txt m-hand">生活很甜<br />你也很棒</div>
-      </div>
     </div>
 
     <div class="hp-sec-title">
@@ -49,11 +46,11 @@
     <div v-if="rec" class="hp-rec-card m-tap" @click="goProduct(rec.id)">
       <div class="hp-rec-photo"><img v-if="rec.image" :src="rec.image" alt="" /><img v-else :src="photo1" alt="" /></div>
       <div class="hp-rec-main">
-        <div class="hp-rec-name">{{ rec.name }} <span class="hp-rec-peach">🍑</span></div>
+        <div class="hp-rec-name">{{ rec.name }} <span class="hp-rec-peach">♥</span></div>
         <div class="hp-rec-desc">{{ rec.healing_desc || rec.description || "" }}</div>
         <div class="hp-rec-line m-hand">一口蜜桃，一口温柔 <span class="hp-heart">♡</span></div>
         <div class="hp-rec-bot">
-          <div class="hp-rec-price m-price"><i>¥</i>{{ rec.price }}</div>
+          <div class="hp-rec-price m-price"><i>¥</i>{{ money(rec.price) }}</div>
           <button class="hp-rec-btn m-tap" @click.stop="goProduct(rec.id)">
             <span class="hp-btn-heart">♥</span> 去看看
           </button>
@@ -81,7 +78,7 @@
           <div class="hp-hot-name">{{ hot[0].name }}</div>
           <div class="hp-hot-desc">{{ hot[0].healing_desc || hot[0].description || "" }}</div>
           <div class="hp-hot-bot">
-            <div class="hp-hot-price m-price"><i>¥</i>{{ hot[0].price }}</div>
+            <div class="hp-hot-price m-price"><i>¥</i>{{ money(hot[0].price) }}</div>
             <span class="hp-hot-btn m-tap">去看看</span>
           </div>
         </div>
@@ -94,7 +91,7 @@
           <div class="hp-hot-name">{{ hot[1].name }}</div>
           <div class="hp-hot-desc">{{ hot[1].healing_desc || hot[1].description || "" }}</div>
           <div class="hp-hot-bot">
-            <div class="hp-hot-price m-price"><i>¥</i>{{ hot[1].price }}</div>
+            <div class="hp-hot-price m-price"><i>¥</i>{{ money(hot[1].price) }}</div>
             <span class="hp-hot-btn m-tap">去看看</span>
           </div>
         </div>
@@ -142,6 +139,7 @@ import { useRouter } from 'vue-router'
 import { getHome } from '@/api/home'
 import { getProducts } from '@/api/products'
 import { fallbackProducts } from '@/data/products'
+import { money } from '@/utils/money'
 
 import logoImg from '@/assets/deco/h-logo.png'
 import heroArt from '@/assets/deco/h-hero.png'
@@ -152,9 +150,9 @@ import rabbit from '@/assets/deco/h-rabbit.png'
 import heartSm from '@/assets/deco/h-heart-sm.png'
 import note from '@/assets/deco/h-note.png'
 import bear from '@/assets/deco/h-bear.png'
-import photo1 from '@/assets/deco/h-photo1.png'
-import photo2 from '@/assets/deco/h-photo2.png'
-import photo3 from '@/assets/deco/h-photo3.png'
+import photo1 from '@/assets/prod/photo1.png'
+import photo2 from '@/assets/prod/photo2.png'
+import photo3 from '@/assets/prod/photo3.png'
 
 const router = useRouter()
 

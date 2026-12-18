@@ -1,7 +1,8 @@
 <template>
   <div class="pp" :class="{ 'pp-fail': loadError }">
     <div class="pp-hero-wrap">
-      <img class="pp-hero" :src="hero" alt="" />
+      <img class="pp-hero-bg" :src="heroImg" alt="" />
+      <img class="pp-hero" :src="heroImg" alt="" />
       <div class="pp-hero-mask"></div>
     </div>
 
@@ -9,7 +10,7 @@
     <span class="pp-icon-btn pp-share m-tap" @click="share"><van-icon name="share-o" /></span>
 
     <div v-if="loadError" class="pp-error">
-      <div class="pp-error-ic">☕</div>
+      <div class="pp-error-ic"><van-icon name="coffee-o" /></div>
       <div class="pp-error-title m-hand">这杯暂时没端上来</div>
       <div class="pp-error-sub">网络好像走神了，稍等一下再试试</div>
       <span class="pp-error-btn m-tap" :class="{ off: loadingProduct }" @click="loadProduct">
@@ -22,7 +23,7 @@
     <div v-if="!loadError" class="pp-sheet">
       <div class="pp-title-row">
         <div class="pp-name m-hand">{{ product.name }}</div>
-        <div class="pp-price"><i>¥</i>{{ product.price }}</div>
+        <div class="pp-price"><i>¥</i>{{ money(product.price) }}</div>
       </div>
       <p class="pp-desc">{{ product.desc || '现点现做，热饮暖胃，冷饮清甜，随你心情挑一杯。' }}</p>
 
@@ -185,7 +186,7 @@
         </div>
 
         <div v-if="!summary.total" class="pp-c-empty">
-          <div class="pp-c-empty-ic">✦</div>
+          <div class="pp-c-empty-ic"><van-icon name="comment-o" /></div>
           <div class="pp-c-empty-title m-hand">还没有人留下评价</div>
           <div class="pp-c-empty-sub">喝过之后，来告诉小蜜味道如何吧</div>
         </div>
@@ -206,7 +207,7 @@
         <b>购物车</b>
       </span>
       <span class="pp-btn ghost m-tap" @click="addCart">加入购物车</span>
-      <span class="pp-btn solid m-tap" @click="buy">立即下单 ¥{{ product.price }}</span>
+      <span class="pp-btn solid m-tap" @click="buy">立即下单 ¥{{ money(product.price) }}</span>
     </div>
   </div>
 </template>
@@ -220,8 +221,30 @@ import { useCart } from '@/composables/useCart'
 import { useBack } from '@/composables/useBack'
 import { getProduct } from '@/api/products'
 import { getComments, getCommentSummary } from '@/api/comments'
+import { money } from '@/utils/money'
 
 import hero from '@/assets/deco/dp-hero-clean.png'
+import photo1 from '@/assets/prod/photo1.png'
+import photo2 from '@/assets/prod/photo2.png'
+import photo3 from '@/assets/prod/photo3.png'
+import photo4 from '@/assets/prod/photo4.png'
+import photo5 from '@/assets/prod/photo5.png'
+import photo6 from '@/assets/prod/photo6.png'
+
+const NAME_PHOTOS = {
+  桂花乌龙拿铁: photo1,
+  海盐焦糖玛奇朵: photo2,
+  草莓芝士冰沙: photo3,
+  满杯百香果: photo4,
+  港式丝袜奶茶: photo5,
+  蜂蜜柚子茶: photo6,
+}
+
+const heroImg = computed(() => {
+  const img = product.value?.image
+  if (img) return img
+  return NAME_PHOTOS[product.value?.name] || hero
+})
 
 const router = useRouter()
 const back = useBack()

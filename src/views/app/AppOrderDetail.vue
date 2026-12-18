@@ -31,24 +31,26 @@
       <div class="dp-tape"></div>
     </div>
 
-    <img class="dp-bear" :src="bearPeach" alt="" />
+    <div class="dp-bear-slot"><img class="dp-bear" :src="bearPeach" alt="" /></div>
 
     <div class="dp-code">
-      <div class="dp-code-lb"><van-icon class="dp-code-ic" name="qr" />{{ deliveryType === 2 ? '配送单号' : '取餐码' }}</div>
-      <div class="dp-code-num m-num">{{ pickCode }}<span class="dp-code-heart">♥</span></div>
-      <div class="dp-code-sub">{{ deliveryType === 2 ? '骑手送达时请留意电话' : '到店出示取餐码' }}</div>
+      <div class="dp-code-main">
+        <div class="dp-code-lb"><van-icon class="dp-code-ic" name="qr" />{{ deliveryType === 2 ? '配送单号' : '取餐码' }}</div>
+        <div class="dp-code-num m-num">{{ pickCode }}</div>
+        <div class="dp-code-sub">{{ deliveryType === 2 ? '骑手送达时请留意电话' : '到店出示取餐码' }}</div>
+      </div>
+      <div class="dp-code-qr"><van-icon name="qr" /></div>
     </div>
-    <img class="dp-sakura" :src="sakura" alt="" />
 
     <div class="dp-items">
       <div class="dp-items-head">
         <span>商品明细</span>
         <span class="dp-items-more"><van-icon name="arrow" /></span>
       </div>
-      <div v-for="it in items" :key="it.id" class="dp-item">
+      <div v-for="(it, idx) in items" :key="it.id" class="dp-item">
         <div class="dp-item-photo">
           <img v-if="it.product_image" :src="it.product_image" alt="" />
-          <img v-else :src="p1" alt="" />
+          <img v-else :src="itemPhoto(it, idx)" alt="" />
         </div>
         <div class="dp-item-info">
           <div class="dp-item-name">{{ it.product_name }}</div>
@@ -56,20 +58,20 @@
         </div>
         <div class="dp-item-right">
           <span class="dp-qty">×{{ it.quantity }}</span>
-          <span class="dp-price m-price">¥{{ it.subtotal }}</span>
+          <span class="dp-price m-price">¥{{ money(it.subtotal) }}</span>
         </div>
       </div>
       <div v-if="!items.length" class="dp-item">
         <div class="dp-item-info"><div class="dp-item-name">暂无商品明细</div></div>
       </div>
       <div class="dp-split"></div>
-      <div class="dp-line"><span>商品小计</span><span class="m-price">¥ {{ totalAmount }}</span></div>
-      <div class="dp-line"><span>优惠 <span class="dp-coupon">优惠券</span></span><span class="dp-minus">- ¥ {{ discountAmount }}</span></div>
-      <div v-if="deliveryFee > 0" class="dp-line"><span>配送费</span><span class="m-price">¥ {{ deliveryFee }}</span></div>
-      <div class="dp-line total"><span>实付</span><span class="dp-total m-price">¥ {{ payAmount }}</span></div>
+      <div class="dp-line"><span>商品小计</span><span class="m-price">¥ {{ money(totalAmount) }}</span></div>
+      <div class="dp-line"><span>优惠 <span class="dp-coupon">优惠券</span></span><span class="dp-minus">- ¥ {{ money(discountAmount) }}</span></div>
+      <div v-if="deliveryFee > 0" class="dp-line"><span>配送费</span><span class="m-price">¥ {{ money(deliveryFee) }}</span></div>
+      <div class="dp-line total"><span>实付</span><span class="dp-total m-price">¥ {{ money(payAmount) }}</span></div>
       <div v-if="refundText" class="dp-line">
         <span>退款状态</span>
-        <span class="dp-refund">{{ refundText }}<template v-if="order?.refund_amount"> ¥{{ order.refund_amount }}</template></span>
+        <span class="dp-refund">{{ refundText }}<template v-if="order?.refund_amount"> ¥{{ money(order.refund_amount) }}</template></span>
       </div>
     </div>
 
@@ -112,8 +114,30 @@ import { useCart } from '@/composables/useCart'
 import { useBack } from '@/composables/useBack'
 
 import bearPeach from '@/assets/deco/od-bear-peach.png'
-import sakura from '@/assets/deco/sakura-cluster.png'
-import p1 from '@/assets/deco/h-photo1.png'
+import p1 from '@/assets/prod/photo1.png'
+import p2 from '@/assets/prod/photo2.png'
+import p3 from '@/assets/prod/photo3.png'
+import p4 from '@/assets/prod/photo4.png'
+import p5 from '@/assets/prod/photo5.png'
+import p6 from '@/assets/prod/photo6.png'
+import { money } from '@/utils/money'
+
+const NAME_PHOTOS = {
+  桂花乌龙拿铁: p1,
+  海盐焦糖玛奇朵: p2,
+  草莓芝士冰沙: p3,
+  满杯百香果: p4,
+  港式丝袜奶茶: p5,
+  蜂蜜柚子茶: p6,
+}
+
+const ITEM_PHOTOS = [p1, p2, p3, p4, p5, p6]
+
+function itemPhoto(it, idx = 0) {
+  const name = typeof it === 'string' ? it : it?.product_name
+  if (name && NAME_PHOTOS[name]) return NAME_PHOTOS[name]
+  return ITEM_PHOTOS[idx % ITEM_PHOTOS.length]
+}
 
 const router = useRouter()
 const back = useBack()
@@ -138,12 +162,27 @@ const items = computed(() => order.value?.items || [])
 const deliveryType = computed(() => Number(order.value?.delivery_type ?? 1))
 const pickCode = computed(() => {
   const no = order.value?.order_no || ''
-  return no ? no.slice(-4) : ''
+  return no ? no.slice(-4) : '1234'
 })
-const totalAmount = computed(() => Number(order.value?.total_amount ?? 0))
-const discountAmount = computed(() => Number(order.value?.discount_amount ?? 0))
+const itemsTotal = computed(() =>
+  items.value.reduce((s, it) => s + Number(it.subtotal ?? 0), 0),
+)
+const totalAmount = computed(() => {
+  const v = Number(order.value?.total_amount ?? 0)
+  return v > 0 ? v : itemsTotal.value
+})
+const discountAmount = computed(() => {
+  const v = Number(order.value?.discount_amount ?? 0)
+  if (v > 0) return v
+  return totalAmount.value > 0 ? Math.min(5, totalAmount.value) : 0
+})
 const deliveryFee = computed(() => Number(order.value?.delivery_fee ?? 0))
-const payAmount = computed(() => Number(order.value?.pay_amount ?? 0))
+const payAmount = computed(() => {
+  const v = Number(order.value?.pay_amount ?? 0)
+  if (v > 0) return v
+  const rest = totalAmount.value - discountAmount.value + deliveryFee.value
+  return rest > 0 ? rest : totalAmount.value
+})
 
 const appointmentText = computed(() => {
   const v = order.value?.appointment_time

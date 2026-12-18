@@ -58,7 +58,7 @@
 .hp-brand-sub {
   font-size: 38px;
   line-height: 1.3;
-  color: #9a7059;
+  color: #8a5a3c;
 }
 
 .hp-tools {
@@ -68,17 +68,17 @@
 }
 
 .hp-tool {
-  width: 100px;
-  height: 100px;
+  width: 76px;
+  height: 76px;
   border-radius: 50%;
-  background: #fdf8f1;
-  border: 2px solid #e7d6c4;
+  background: transparent;
+  border: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 44px;
-  color: #7a4a32;
-  box-shadow: 0 6px 14px rgba(150, 100, 60, 0.1);
+  font-size: 40px;
+  color: #8a5a42;
+  box-shadow: none;
 }
 
 .hp-hero {
@@ -139,31 +139,31 @@
 
 .hp-chips {
   position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 26px;
-  padding: 66px 52px 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  padding: 56px 52px 0;
 }
 
 .hp-chip {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
-  height: 132px;
-  padding: 0 44px;
+  gap: 12px;
+  height: 96px;
+  padding: 0 18px;
   border-radius: 999px;
   background: #fdf8f1;
   border: 3px solid #e8d7c5;
   font-family: 'Noto Serif SC', serif;
-  font-size: 48px;
+  font-size: 40px;
   color: #7a4a32;
   white-space: nowrap;
   box-shadow: 0 6px 14px rgba(150, 100, 60, 0.08);
 }
 
 .hp-chip :deep(.van-icon) {
-  font-size: 44px;
+  font-size: 38px;
   color: #a8705a;
 }
 
@@ -180,7 +180,9 @@
 
 .hp-note {
   position: relative;
-  margin-left: auto;
+  grid-column: 1 / -1;
+  justify-self: end;
+  margin: 8px 0 0;
   width: 258px;
   height: 168px;
   background: #f4dccd;
@@ -255,7 +257,7 @@
   align-items: center;
   gap: 8px;
   font-size: 40px;
-  color: #9a7059;
+  color: #8a5a3c;
   background: #fdf8f1;
   border: 2px solid #ecdcc9;
 }
@@ -311,7 +313,7 @@
 .hp-rec-desc {
   font-size: 38px;
   line-height: 1.4;
-  color: #9a7059;
+  color: #8a5a3c;
 }
 
 .hp-rec-line {
@@ -460,7 +462,7 @@
 .hp-hot-desc {
   font-size: 36px;
   line-height: 1.34;
-  color: #9a7059;
+  color: #8a5a3c;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

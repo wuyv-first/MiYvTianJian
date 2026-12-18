@@ -5,7 +5,6 @@
     <div class="rw-head">
       <span class="rw-back m-tap" @click="back"><van-icon name="arrow-left" /></span>
       <span class="rw-title m-hand">写下蜜语 <i>♥</i></span>
-      <span class="rw-daytag m-hand">Sweet</span>
     </div>
     <img class="rw-sakura" :src="sakura" alt="" />
 
@@ -18,12 +17,12 @@
     </div>
 
     <div class="rw-list">
-      <div v-for="it in items" :key="it.id" class="rw-card">
+      <div v-for="(it, idx) in items" :key="it.id" class="rw-card">
         <div class="rw-card-tape"></div>
         <div class="rw-item">
           <div class="rw-photo">
             <img v-if="it.product_image" :src="it.product_image" alt="" />
-            <img v-else :src="p1" alt="" />
+            <img v-else :src="photoOf(it, idx)" alt="" />
           </div>
           <div class="rw-item-info">
             <div class="rw-item-name m-hand">{{ it.product_name }}</div>
@@ -102,7 +101,27 @@ import { uploadFile, getToken, clearSession } from '@/api/http'
 import { useBack } from '@/composables/useBack'
 
 import sakura from '@/assets/deco/sakura-cluster.png'
-import p1 from '@/assets/deco/h-photo1.png'
+import p1 from '@/assets/prod/photo1.png'
+import p2 from '@/assets/prod/photo2.png'
+import p3 from '@/assets/prod/photo3.png'
+import p4 from '@/assets/prod/photo4.png'
+import p5 from '@/assets/prod/photo5.png'
+import p6 from '@/assets/prod/photo6.png'
+
+const fallbackPhotos = [p1, p2, p3, p4, p5, p6]
+
+const NAME_PHOTOS = {
+  桂花乌龙拿铁: p1,
+  海盐焦糖玛奇朵: p2,
+  草莓芝士冰沙: p3,
+  满杯百香果: p4,
+  港式丝袜奶茶: p5,
+  蜂蜜柚子茶: p6,
+}
+
+function photoOf(it, idx) {
+  return NAME_PHOTOS[it?.product_name] || fallbackPhotos[idx % fallbackPhotos.length]
+}
 
 const router = useRouter()
 const back = useBack()

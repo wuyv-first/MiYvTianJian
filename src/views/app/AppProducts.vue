@@ -12,9 +12,7 @@
         <van-icon name="shopping-cart-o" />
         <em v-if="count">{{ count }}</em>
       </div>
-      <div class="pr-daytag m-hand">Sweet <i>♥</i></div>
     </div>
-    <img class="pr-peach" :src="peach" alt="" />
 
     <div class="pr-tabs">
       <span
@@ -47,7 +45,7 @@
           <div class="pr-name">{{ p.name }}</div>
           <div class="pr-desc">{{ p.desc }}</div>
           <div class="pr-bot">
-            <div class="pr-price m-price"><i>¥</i>{{ p.price }}</div>
+            <div class="pr-price m-price"><i>¥</i>{{ money(p.price) }}</div>
             <span class="pr-add m-tap" @click.stop="add(p)"><van-icon name="plus" /></span>
           </div>
         </div>
@@ -55,13 +53,13 @@
     </div>
 
     <div v-if="!shown.length" class="pr-empty">
-      <img class="pr-empty-ic" :src="postcard" alt="" />
+      <img class="pr-empty-ic" :src="bearCup" alt="" />
       <div class="m-hand">这个分类还在准备中</div>
       <div class="pr-empty-sub">小蜜正在调配方，稍后再来看看</div>
     </div>
 
     <div v-if="shown.length && shown.length <= 4" class="pr-sparse">
-      <img class="pr-sparse-ic" :src="cupSticker" alt="" />
+      <img class="pr-sparse-ic" :src="bearCup" alt="" />
       <div class="pr-sparse-txt m-hand">每一份小料都是现煮现做<br />加进杯里，才是完整的一杯 <span class="pr-heart">♥</span></div>
     </div>
 
@@ -73,7 +71,6 @@
 
     <div class="pr-foot">
       <div class="pr-foot-note m-hand">生活很甜<br />你也很棒 <span class="pr-heart">♥</span></div>
-      <img class="pr-foot-peach" :src="footPeach" alt="" />
     </div>
 
     <nav class="pr-tabbar">
@@ -95,11 +92,9 @@ import { useCart } from '@/composables/useCart'
 import { useBack } from '@/composables/useBack'
 import { getCategories, getProducts } from '@/api/products'
 import { fallbackCategories, fallbackProducts } from '@/data/products'
+import { money } from '@/utils/money'
 
-import peach from '@/assets/deco/ol-peach.png'
-import postcard from '@/assets/deco/postcard.png'
-import footPeach from '@/assets/deco/hero-art.png'
-import cupSticker from '@/assets/deco/cup-sticker.png'
+import bearCup from '@/assets/deco/bear-cup.png'
 
 const router = useRouter()
 const back = useBack()
