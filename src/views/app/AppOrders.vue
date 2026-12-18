@@ -5,9 +5,7 @@
     <div class="op-head">
       <span class="op-back m-tap" @click="back"><van-icon name="arrow-left" /></span>
       <span class="op-title m-hand">我的订单</span>
-      <span class="op-daytag m-hand">Sweet Day <i>♥</i></span>
     </div>
-    <img class="op-peach" :src="peach" alt="" />
 
     <div class="op-tabs">
       <span
@@ -26,7 +24,7 @@
       class="op-card"
     >
       <div class="op-card-top">
-        <span class="op-pin">📍</span>
+        <span class="op-pin"><van-icon name="location-o" /></span>
         <span class="op-shop">蜜语甜间·天河店</span>
         <span class="op-tag">自取</span>
         <span class="op-state" :class="{ red: o.raw === 'PENDING' }">{{ o.state }}</span>
@@ -39,7 +37,7 @@
         </div>
       </div>
       <div class="op-card-bot">
-        <div class="op-pay">实付 <b class="m-price">¥{{ o.pay }}</b></div>
+        <div class="op-pay">实付 <b class="m-price">¥{{ money(o.pay) }}</b></div>
         <div class="op-btns">
           <span class="op-btn ghost m-tap" @click="ghostAct(o)">{{ o.ghost }}</span>
           <span class="op-btn m-tap" :class="o.state === '待支付' ? 'pay' : 'solid'" @click="mainAct(o)">{{ o.main }}</span>
@@ -48,9 +46,18 @@
     </div>
     </div>
 
-    <div class="op-empty" v-if="!shown.length">还没有相关订单，去挑一杯甜甜的吧 <span class="op-heart">♥</span></div>
+    <div class="op-empty" v-if="!shown.length">
+      <img class="op-empty-ic" :src="bearEmpty" alt="" />
+      <div class="op-empty-t m-hand">还没有相关订单</div>
+      <div class="op-empty-sub">去挑一杯甜甜的吧 <span class="op-heart">♥</span></div>
+      <span class="op-empty-btn m-tap" @click="go('/products')">去逛逛</span>
+      <div class="op-empty-note">
+        <div class="op-empty-note-t m-hand">Sweet Time</div>
+        <div class="op-empty-note-s">慢慢挑，喜欢的都还来得及</div>
+      </div>
+    </div>
 
-    <div class="op-foot">
+    <div v-if="shown.length" class="op-foot">
       <img class="op-sakura" :src="sakura" alt="" />
       <div class="op-timetag m-hand">Sweet<br />Time <i>♥</i></div>
     </div>
@@ -74,10 +81,11 @@ import { getOrders, getOrder, cancelOrder, payOrder, confirmOrder } from '@/api/
 import { getToken, clearSession } from '@/api/http'
 import { useCart } from '@/composables/useCart'
 import { useBack } from '@/composables/useBack'
+import { money } from '@/utils/money'
 
-import peach from '@/assets/deco/ol-peach.png'
 import photos from '@/assets/deco/ol-photos.png'
 import sakura from '@/assets/deco/h-sakura.png'
+import bearEmpty from '@/assets/deco/bear-empty-cup.png'
 
 const router = useRouter()
 const route = useRoute()

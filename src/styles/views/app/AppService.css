@@ -76,14 +76,7 @@
 }
 
 .sv-deer {
-  position: absolute;
-  right: -10px;
-  top: 140px;
-  width: 220px;
-  height: 220px;
-  object-fit: contain;
-  opacity: 0.9;
-  pointer-events: none;
+  display: none;
 }
 
 .sv-admin {
@@ -123,7 +116,7 @@
 .sv-admin-sub {
   margin-top: 14px;
   font-size: 36px;
-  color: #9a7059;
+  color: #8a5a3c;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -229,14 +222,43 @@
 }
 
 .sv-empty {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 200px;
+  position: relative;
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 24px;
+  padding: 40px 0 20px;
+}
+
+.sv-empty-note {
+  margin-top: 20px;
+  width: 520px;
+  box-sizing: border-box;
+  padding: 30px 34px;
+  border-radius: 22px;
+  background: #fdf4e9;
+  border: 2px dashed #e8d2ba;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 32px;
+  line-height: 1.5;
+  color: #8a6a56;
+}
+
+.sv-empty-note-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.sv-empty-note-row i {
+  flex: 0 0 auto;
+  font-style: normal;
+  font-size: 26px;
+  color: #d1785f;
 }
 
 .sv-empty-ic {
@@ -260,7 +282,7 @@
 
 .sv-empty-sub {
   font-size: 36px;
-  color: #a98a76;
+  color: #8a5a3c;
 }
 
 .sv-quick {

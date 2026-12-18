@@ -5,9 +5,7 @@
     <div class="rv-head">
       <span class="rv-back m-tap" @click="back"><van-icon name="arrow-left" /></span>
       <span class="rv-title m-hand">我的评价</span>
-      <span class="rv-daytag m-hand">Sweet <i>♥</i></span>
     </div>
-    <img class="rv-sakura" :src="sakura" alt="" />
 
     <div class="rv-sum">
       <div class="rv-sum-left">
@@ -17,9 +15,11 @@
         </div>
         <div class="rv-sum-sub">共 <b>{{ list.length }}</b> 条甜蜜记录</div>
       </div>
-      <div class="rv-sum-right">
-        <span v-for="(t, i) in tags" :key="t" class="rv-tag m-tap" :class="{ on: activeTag === i }" @click="activeTag = i">{{ t }}</span>
-      </div>
+      <div class="rv-sum-note m-hand">每一条蜜语<br />都会被认真读到 <span class="rv-sum-heart">♥</span></div>
+    </div>
+
+    <div class="rv-tags">
+      <span v-for="(t, i) in tags" :key="t" class="rv-tag m-tap" :class="{ on: activeTag === i }" @click="activeTag = i">{{ t }}</span>
     </div>
 
     <div class="rv-list">
@@ -68,7 +68,7 @@
       </div>
 
       <div v-if="!shown.length" class="rv-empty">
-        <img class="rv-empty-ic" :src="postcard" alt="" />
+        <img class="rv-empty-ic" :src="emptyWrite" alt="" />
         <div class="m-hand">这个分类还没有评价</div>
         <div class="rv-empty-sub">去喝一杯，然后告诉小蜜味道如何</div>
       </div>
@@ -127,8 +127,7 @@ import { getMyComments, deleteComment, likeComment, unlikeComment, appendComment
 import { uploadFile } from '@/api/http'
 import { useBack } from '@/composables/useBack'
 
-import sakura from '@/assets/deco/sakura-branch.png'
-import postcard from '@/assets/deco/postcard.png'
+import emptyWrite from '@/assets/deco/bear-write.png'
 
 const back = useBack()
 

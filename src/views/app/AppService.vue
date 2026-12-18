@@ -5,9 +5,7 @@
     <div class="sv-head">
       <span class="sv-back m-tap" @click="back"><van-icon name="arrow-left" /></span>
       <span class="sv-title m-hand">联系管理员</span>
-      <span class="sv-daytag m-hand">Sweet <i>♥</i></span>
     </div>
-    <img class="sv-deer" :src="deer" alt="" />
 
     <div class="sv-admin">
       <img class="sv-avatar" :src="avatar" alt="" />
@@ -22,7 +20,7 @@
 
     <div class="sv-chat" ref="chatBox">
       <div class="sv-tip">今天 14:20 · 门店服务会话</div>
-      <div class="sv-fill"></div>
+      <div v-if="messages.length" class="sv-fill"></div>
       <div
         v-for="m in messages"
         :key="m.id"
@@ -38,9 +36,14 @@
       </div>
 
       <div v-if="!messages.length" class="sv-empty">
-        <div class="sv-empty-ic">✉</div>
+        <div class="sv-empty-ic"><van-icon name="envelop-o" /></div>
         <div class="sv-empty-t m-hand">还没有对话哦</div>
         <div class="sv-empty-sub">有问题随时找店长，我们都在</div>
+        <div class="sv-empty-note">
+          <div class="sv-empty-note-row"><i>♥</i><span>少放糖、换配料，都可以直接说</span></div>
+          <div class="sv-empty-note-row"><i>♥</i><span>配送慢或撒了杯，拍张照更快处理</span></div>
+          <div class="sv-empty-note-row"><i>♥</i><span>营业时间 09:00 - 21:00，看到就回</span></div>
+        </div>
       </div>
     </div>
 
@@ -61,7 +64,6 @@ import { showSuccessToast } from 'vant'
 import { useServiceStore } from '@/stores/service'
 import { useBack } from '@/composables/useBack'
 
-import deer from '@/assets/deco/chat-deer.png'
 import avatar from '@/assets/deco/deer-avatar.png'
 import userAvatar from '@/assets/deco/chat-user.png'
 

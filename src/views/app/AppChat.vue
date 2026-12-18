@@ -4,18 +4,16 @@
 
     <div class="cp-back m-tap" @click="back"><van-icon name="arrow-left" /></div>
     <div class="cp-title m-hand">蜜语<span class="cp-title-heart">♥</span></div>
-    <img class="cp-deer" :src="deer" alt="" />
 
     <div class="cp-banner">
       <span class="cp-banner-ic">❀</span>
       <span class="m-hand">今天也在，慢慢说就好</span>
       <span class="cp-banner-heart">♥</span>
     </div>
-    <img class="cp-bearhead" :src="bearHead" alt="" />
 
     <div ref="chatBox" class="cp-chat">
       <div v-for="(m, i) in messages" :key="i" class="cp-msg" :class="m.from === 'bot' ? 'bot' : 'me'">
-        <img v-if="m.from === 'bot'" class="cp-av" :src="girl" alt="" />
+        <img v-if="m.from === 'bot'" class="cp-av" :src="deer" alt="" />
         <div class="cp-msg-main">
           <div v-if="m.image" class="cp-img m-tap" @click="preview(m.image)">
             <img :src="m.image" alt="" @error="onImgError($event)" />
@@ -37,13 +35,25 @@
             </div>
             <div class="cp-prod-info">
               <div class="cp-prod-name">{{ p.name }}</div>
-              <div class="cp-prod-price m-price">¥{{ p.price }}</div>
+              <div class="cp-prod-price m-price">¥{{ money(p.price) }}</div>
               <div class="cp-prod-note">{{ p.healing_desc || p.description || '一杯温柔，给今天的你' }} <span class="cp-heart">♥</span></div>
             </div>
             <span class="cp-prod-cart"><van-icon name="shopping-cart-o" /></span>
           </div>
         </div>
         <img v-if="m.from === 'me'" class="cp-av" :src="user" alt="" />
+      </div>
+
+      <div v-if="showGuide" class="cp-guide">
+        <div class="cp-guide-title m-hand">今天想聊点什么？</div>
+        <div class="cp-guide-sub">说说心情、口味或者今天的天气，我都在听</div>
+        <div class="cp-guide-list">
+          <div v-for="g in guideCards" :key="g.t" class="cp-guide-card m-tap" @click="quick(g.q)">
+            <span class="cp-guide-ic">{{ g.ic }}</span>
+            <span class="cp-guide-txt">{{ g.t }}</span>
+          </div>
+        </div>
+        <img v-if="showGuide" class="cp-guide-bear" :src="bearHead" alt="" />
       </div>
     </div>
 
@@ -116,17 +126,17 @@
 </template>
 
 <script setup>
-import { nextTick, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { showToast, showImagePreview } from 'vant'
 
 import { useChat } from '@/composables/useChat'
 import { useBack } from '@/composables/useBack'
 import { uploadFile, isLoggedIn, clearSession } from '@/api/http'
+import { money } from '@/utils/money'
 
 import deer from '@/assets/deco/chat-deer.png'
 import bearHead from '@/assets/deco/chat-bearheart.png'
-import girl from '@/assets/deco/chat-girl.png'
 import user from '@/assets/deco/chat-user.png'
 import drink from '@/assets/deco/chat-drink.png'
 
@@ -145,6 +155,14 @@ const uploading = ref(false)
 const pending = ref(null)
 const pick = ref('')
 const emotions = ['治愈低落', '缓解压力', '抚平烦躁', '不想说话']
+
+const showGuide = computed(() => messages.value.length <= 1)
+
+const guideCards = [
+  { ic: '☺', t: '说说今天的心情', q: '今天有点累，想喝点甜的' },
+  { ic: '❀', t: '帮我挑一杯', q: '推荐一款适合现在的饮品吧' },
+  { ic: '♥', t: '想低糖一点', q: '有没有低糖又好喝的？' },
+]
 
 let loginTimer = null
 function requireLogin() {

@@ -61,17 +61,7 @@
 }
 
 .cp-deer {
-  position: absolute;
-  left: 952px;
-  top: 130px;
-  width: 138px;
-  height: 138px;
-  border-radius: 50%;
-  border: 6px solid #fdf6ec;
-  object-fit: cover;
-  box-shadow: 0 8px 18px rgba(150, 100, 60, 0.18);
-  z-index: 5;
-  pointer-events: none;
+  display: none;
 }
 
 .cp-banner {
@@ -105,12 +95,13 @@
 
 .cp-bearhead {
   position: absolute;
-  left: 748px;
-  top: 316px;
-  width: 178px;
-  height: 144px;
+  right: 26px;
+  bottom: -26px;
+  width: 150px;
+  height: 122px;
   object-fit: contain;
-  z-index: 5;
+  z-index: 3;
+  opacity: 0.92;
   pointer-events: none;
 }
 
@@ -152,6 +143,84 @@
 
 .cp-msg.me .cp-msg-main {
   align-items: flex-end;
+}
+
+.cp-guide {
+  position: relative;
+  margin: 6px 0 20px 120px;
+  padding: 38px 40px 34px;
+  box-sizing: border-box;
+  border-radius: 32px;
+  background: #fdf6ec;
+  border: 3px dashed #e8d0b8;
+  box-shadow: 0 10px 22px rgba(150, 100, 60, 0.08);
+}
+
+.cp-guide-title,
+.cp-guide-sub {
+  padding-right: 160px;
+}
+
+.cp-guide-title {
+  font-size: 46px;
+  color: #7a3f27;
+  letter-spacing: 0.04em;
+}
+
+.cp-guide-sub {
+  margin-top: 12px;
+  font-size: 34px;
+  line-height: 1.5;
+  color: #a8795e;
+}
+
+.cp-guide-list {
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cp-guide-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 30px;
+  border-radius: 24px;
+  background: #fdf1e2;
+  border: 2px solid #eedcc8;
+  font-size: 36px;
+  color: #7a4630;
+}
+
+.cp-guide-ic {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #f6dcd2;
+  color: #c1634d;
+  font-size: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cp-guide-txt {
+  flex: 1;
+  min-width: 0;
+}
+
+.cp-guide-bear {
+  position: absolute;
+  right: 22px;
+  top: 14px;
+  width: 148px;
+  height: 120px;
+  object-fit: contain;
+  opacity: 0.94;
+  pointer-events: none;
+  z-index: 2;
 }
 
 .cp-av {
@@ -493,7 +562,7 @@
 .cp-tools em {
   font-style: normal;
   font-size: 36px;
-  color: #9a7059;
+  color: #8a5a3c;
   line-height: 1.2;
 }
 

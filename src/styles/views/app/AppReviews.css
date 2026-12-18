@@ -74,17 +74,6 @@
   color: #e2746a;
 }
 
-.rv-sakura {
-  position: absolute;
-  right: -20px;
-  top: 130px;
-  width: 240px;
-  height: 240px;
-  object-fit: contain;
-  opacity: 0.85;
-  pointer-events: none;
-}
-
 .rv-sum {
   position: relative;
   margin: 44px 48px 0;
@@ -132,7 +121,7 @@
 .rv-sum-sub {
   margin-top: 18px;
   font-size: 36px;
-  color: #9a7059;
+  color: #8a5a3c;
 }
 
 .rv-sum-sub b {
@@ -143,9 +132,43 @@
   flex: 1;
   min-width: 0;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 20px;
   padding-top: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.rv-sum-right::-webkit-scrollbar {
+  height: 0;
+}
+
+.rv-sum-note {
+  flex: 1;
+  text-align: right;
+  font-size: 44px;
+  line-height: 1.42;
+  color: #a2472e;
+}
+
+.rv-sum-heart {
+  color: #d1785f;
+}
+
+.rv-tags {
+  position: relative;
+  margin: 28px 48px 0;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 20px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.rv-tags::-webkit-scrollbar {
+  height: 0;
 }
 
 .rv-tag {
@@ -156,6 +179,8 @@
   border: 3px solid #eedcc8;
   display: inline-flex;
   align-items: center;
+  flex: 0 0 auto;
+  white-space: nowrap;
   font-size: 36px;
   color: #8a5a42;
   box-shadow: 0 5px 12px rgba(150, 100, 60, 0.09);
@@ -169,6 +194,7 @@
 
 .rv-list {
   position: relative;
+  flex: 1 1 auto;
   margin: 40px 48px 0;
   display: flex;
   flex-direction: column;
@@ -228,7 +254,7 @@
 .rv-time {
   margin-top: 12px;
   font-size: 36px;
-  color: #a98a76;
+  color: #8a5a3c;
 }
 
 .rv-card-stars {
@@ -264,7 +290,7 @@
   display: flex;
   gap: 40px;
   font-size: 36px;
-  color: #9a7059;
+  color: #8a5a3c;
   flex-wrap: wrap;
 }
 
@@ -325,7 +351,7 @@
 
 .rv-append-time {
   font-size: 36px;
-  color: #a98a76;
+  color: #8a5a3c;
 }
 
 .rv-append-text {
@@ -374,7 +400,7 @@
   align-items: center;
   justify-content: center;
   font-size: 48px;
-  color: #a98a76;
+  color: #8a5a3c;
   background: #fdf8f1;
 }
 
@@ -399,7 +425,7 @@
   margin-top: 12px;
   text-align: right;
   font-size: 36px;
-  color: #a98a76;
+  color: #8a5a3c;
 }
 
 .rv-ap-photos {
@@ -448,7 +474,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  color: #a98a76;
+  color: #8a5a3c;
 }
 
 .rv-ap-add.busy {
@@ -484,11 +510,13 @@
 }
 
 .rv-empty {
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 26px;
-  padding: 120px 0 80px;
+  padding: 60px 0 100px;
 }
 
 .rv-empty-ic {
@@ -508,5 +536,5 @@
 .rv-empty-sub {
   font-size: 36px;
   line-height: 1.4;
-  color: #a98a76;
+  color: #8a5a3c;
 }
