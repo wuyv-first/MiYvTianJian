@@ -17,6 +17,19 @@
         <span>{{ m.text }}</span>
         <IconHeart v-if="m.heart" class="ico-heart" />
       </div>
+
+      <div v-if="full && !hasUserMsg" class="chat-empty">
+        <div class="chat-empty-t">今天想聊点什么？</div>
+        <button
+          v-for="q in guides"
+          :key="q"
+          class="chat-empty-card"
+          type="button"
+          @click="onAction(q)"
+        >
+          <span class="chat-empty-dot"></span>{{ q }}
+        </button>
+      </div>
     </div>
 
     <div class="input">
@@ -51,7 +64,7 @@
 </template>
 
 <script setup>
-import { nextTick, ref, watch } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import IconHeart from '@/components/icons/IconHeart.vue'
 import chatPeach from '@/assets/bg/chat-peach.png'
 import chatFlower from '@/assets/bg/chat-flower.png'
@@ -65,6 +78,10 @@ const props = defineProps({
 })
 
 const emit = defineEmits(['update:modelValue', 'send', 'enter'])
+
+const guides = ['说说今天的心情', '帮我挑一杯', '想低糖一点']
+
+const hasUserMsg = computed(() => props.messages.some((m) => m.from === 'me'))
 
 const listRef = ref(null)
 

@@ -52,7 +52,7 @@
   left: 88px;
   top: 112px;
   width: 400px;
-  height: 336px;
+  height: 380px;
   border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 12px 32px rgba(160, 110, 80, 0.18);
@@ -88,8 +88,8 @@
   right: 88px;
   top: 112px;
   width: 400px;
-  height: 336px;
-  padding: 26px 28px 26px;
+  height: 380px;
+  padding: 16px 26px 16px;
   border-radius: 16px;
   background: rgba(253, 246, 236, 0.94);
   border: 1px solid #f0e3d6;
@@ -109,15 +109,15 @@
 }
 
 .d-desc {
-  margin: 12px 0 0;
+  margin: 8px 0 0;
   font-size: 12px;
   line-height: 18px;
-  color: #a3928a;
+  color: #8a5a3c;
   letter-spacing: 0.3px;
 }
 
 .d-price {
-  margin: 18px 0 0;
+  margin: 12px 0 0;
   display: flex;
   align-items: baseline;
   color: #c64c3c;
@@ -134,9 +134,9 @@
 }
 
 .d-meta {
-  margin-top: 20px;
+  margin-top: 12px;
   display: flex;
-  gap: 16px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
@@ -158,9 +158,79 @@
   height: 13px;
 }
 
+.d-spec {
+  margin-top: 10px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  background: #fdf6ec;
+  border: 1px solid #f2e5d6;
+}
+
+.spec-row {
+  margin: 0 0 4px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 11px;
+  line-height: 15px;
+}
+
+.spec-row:last-child {
+  margin-bottom: 0;
+}
+
+.spec-k {
+  flex: 0 0 auto;
+  color: #8a5a3c;
+  letter-spacing: 0.5px;
+}
+
+.spec-v {
+  color: #6b4436;
+}
+
+.d-review {
+  margin-top: 8px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  background: #fdf3e6;
+  border: 1px solid #f0e3d2;
+}
+
+.review-head {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.review-score {
+  font-size: 15px;
+  font-weight: 700;
+  color: #c64c3c;
+}
+
+.review-star {
+  font-size: 10.5px;
+  color: #e0a15c;
+  letter-spacing: 1px;
+}
+
+.review-count {
+  font-size: 10.5px;
+  color: #8a5a3c;
+}
+
+.review-quote {
+  margin: 6px 0 0;
+  font-size: 11px;
+  line-height: 16px;
+  color: #7b4a36;
+}
+
 .d-actions {
   margin-top: auto;
-  padding-top: 22px;
+  padding-top: 10px;
   display: flex;
   gap: 12px;
   border-top: 1px dashed #efe0cf;

@@ -60,6 +60,16 @@
   position: relative;
 }
 
+.step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 13.5px;
+  top: 30px;
+  width: 1px;
+  height: 49px;
+  background: #e6d4bd;
+}
+
 .s-num {
   width: 28px;
   height: 28px;

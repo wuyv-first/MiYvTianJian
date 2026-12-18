@@ -38,6 +38,8 @@
           />
         </div>
 
+        <img class="side-sticker" :src="stickerCol" alt="" />
+
         <FeatureBar :features="features" />
       </StageCanvas>
     </div>
@@ -65,6 +67,8 @@ import ProductCard from '@/components/pc/ProductCard.vue'
 import FeatureBar from '@/components/pc/FeatureBar.vue'
 import NarrowHint from '@/components/pc/NarrowHint.vue'
 import AppDownloadDialog from '@/components/pc/AppDownloadDialog.vue'
+
+import stickerCol from '@/assets/deco/pc-sticker-col.png'
 
 const router = useRouter()
 const { scale, narrow } = useStageScale()

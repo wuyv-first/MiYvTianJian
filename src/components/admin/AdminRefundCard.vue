@@ -38,8 +38,8 @@
 </template>
 
 <script setup>
-import refundThumb1 from '@/assets/deco/h-photo1.png'
-import refundThumb2 from '@/assets/deco/h-photo2.png'
+import refundThumb1 from '@/assets/prod/photo1.png'
+import refundThumb2 from '@/assets/prod/photo2.png'
 
 defineProps({
   refunds: { type: Array, required: true },

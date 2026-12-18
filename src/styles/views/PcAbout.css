@@ -180,7 +180,7 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   align-items: center;
-  padding: 8px 12px;
+  padding: 20px 32px 24px;
 }
 
 .s-item {

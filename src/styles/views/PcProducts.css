@@ -63,3 +63,16 @@
 .list-grid :deep(.card) {
   pointer-events: auto;
 }
+
+.side-sticker {
+  position: absolute;
+  left: 748px;
+  top: 248px;
+  width: 138px;
+  height: auto;
+  transform: rotate(2deg);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 8px 14px rgba(160, 110, 80, 0.14));
+}

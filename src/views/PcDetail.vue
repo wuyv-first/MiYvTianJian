@@ -56,6 +56,21 @@
             </span>
           </div>
 
+          <div class="d-spec">
+            <p class="spec-row"><span class="spec-k">规格</span><span class="spec-v">{{ product.spec }}</span></p>
+            <p class="spec-row"><span class="spec-k">甜度</span><span class="spec-v">标准 / 三分 / 无糖</span></p>
+            <p class="spec-row"><span class="spec-k">温度</span><span class="spec-v">热饮 / 常温 / 少冰</span></p>
+          </div>
+
+          <div class="d-review">
+            <p class="review-head">
+              <span class="review-score">4.9</span>
+              <span class="review-star">★★★★★</span>
+              <span class="review-count">128 条评价</span>
+            </p>
+            <p class="review-quote">“焦糖香很足，三分糖刚刚好，喝完心情都变甜了。”</p>
+          </div>
+
           <div class="d-actions">
             <el-button class="btn-primary" @click="orderApp">
               请用 APP 下单
@@ -110,6 +125,7 @@ const product = ref({
   price: '0.00',
   photo: '',
   tag: '今日推荐',
+  spec: '中杯 500ml',
 })
 
 function mapProduct(p) {
@@ -120,6 +136,7 @@ function mapProduct(p) {
     price: Number(p.price ?? 0).toFixed(2),
     photo: p.image || p.cover || '',
     tag: '今日推荐',
+    spec: p.spec || '中杯 500ml',
   }
 }
 

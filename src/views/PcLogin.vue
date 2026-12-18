@@ -16,6 +16,21 @@
           <svg class="wave" viewBox="0 0 330 10" fill="none" stroke="currentColor" stroke-width="1.2">
             <path d="M2 6c14-5 26 4 40 0s26 4 40 0 26 4 40 0 26 4 40 0 26 4 40 0 26 4 40 0 26 4 40 0 26 4 40 0" />
           </svg>
+
+          <div class="login-pick">
+            <p class="pick-head">今日推荐</p>
+            <div class="pick-row">
+              <span class="pick-name">桂花乌龙拿铁</span>
+              <span class="pick-note">慢下来 · 这一杯只为你</span>
+              <span class="pick-price">¥22.00</span>
+            </div>
+            <div class="pick-row">
+              <span class="pick-name">草莓芝士冰沙</span>
+              <span class="pick-note">甜到心窝 · 快乐加倍</span>
+              <span class="pick-price">¥27.00</span>
+            </div>
+            <p class="pick-foot">登录后可在 APP 内下单，门店现做现取</p>
+          </div>
         </div>
 
         <div class="login-card">

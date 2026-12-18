@@ -133,10 +133,10 @@
   right: 18px;
   bottom: 17px;
   height: 23px;
-  border: 1px solid #f0e0d2;
+  border: 1px solid #d98d7c;
   border-radius: 12px;
-  background: #fbf1e7;
-  color: #a4806a;
+  background: #fff8f2;
+  color: #a0452f;
   font-family: inherit;
   font-size: 10px;
   letter-spacing: 0.3px;
@@ -151,10 +151,10 @@
 }
 
 .order:hover {
-  background: #f6e7d8;
-  border-color: #e8d3bd;
-  color: #a0452f;
-  box-shadow: 0 3px 9px rgba(160, 110, 80, 0.12);
+  background: #fbe6dc;
+  border-color: #c9765f;
+  color: #8f3a25;
+  box-shadow: 0 3px 9px rgba(160, 110, 80, 0.14);
 }
 
 .order:active {
