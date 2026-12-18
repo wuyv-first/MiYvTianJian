@@ -129,9 +129,9 @@ body {
   --n-line: #3d2e25;
   --n-line-soft: #32261f;
   --n-ink: #f2e7d8;
-  --n-ink-2: #c9b5a1;
-  --n-ink-3: #a2907f;
-  --n-gold: #eab076;
+  --n-ink-2: #d9b8a0;
+  --n-ink-3: #b09a86;
+  --n-gold: #f0b860;
   --n-gold-2: #d1904d;
   --n-gold-ink: #2a1b11;
   --n-note: #3a2b21;
@@ -210,16 +210,21 @@ body {
 :root[data-theme='night'] .pp-back,
 :root[data-theme='night'] .pp-share,
 :root[data-theme='night'] .hp-tool,
-:root[data-theme='night'] .cp-plus {
+:root[data-theme='night'] .cp-plus,
+:root[data-theme='night'] .cp-back,
+:root[data-theme='night'] .dp-back,
+:root[data-theme='night'] .op-back,
+:root[data-theme='night'] .hp-hot-more,
+:root[data-theme='night'] .dp-service {
   background: var(--n-card);
   border-color: var(--n-line);
   color: var(--n-ink-2);
   box-shadow: var(--n-shadow-sm);
 }
-:root[data-theme='night'] .cp-back,
-:root[data-theme='night'] .dp-back,
 :root[data-theme='night'] .mp-gear {
   color: var(--n-ink-2);
+  background: rgba(60, 45, 35, 0.88);
+  box-shadow: var(--n-shadow-sm);
 }
 
 :root[data-theme='night'] .ad-title,
@@ -318,6 +323,43 @@ body {
   color: var(--n-ink-2);
 }
 
+:root[data-theme='night'] .ad-empty,
+:root[data-theme='night'] .pr-sparse,
+:root[data-theme='night'] .cp-empty {
+  background: rgba(42, 33, 27, 0.75);
+  border-color: var(--n-line);
+}
+
+:root[data-theme='night'] .ad-tipcard {
+  background: var(--n-card-2);
+  border-color: var(--n-line);
+}
+:root[data-theme='night'] .ad-tipcard-t {
+  color: var(--n-gold);
+}
+:root[data-theme='night'] .ad-tipcard-line {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--n-line) 0 16px,
+    transparent 16px 30px
+  );
+}
+:root[data-theme='night'] .ad-tipcard-list {
+  color: var(--n-ink-2);
+}
+:root[data-theme='night'] .ad-tipcard-list li::before {
+  color: var(--n-gold);
+}
+
+:root[data-theme='night'] .sv-empty-note {
+  background: var(--n-card-2);
+  border-color: var(--n-line);
+  color: var(--n-ink-2);
+}
+:root[data-theme='night'] .sv-empty-note-row i {
+  color: var(--n-gold);
+}
+
 :root[data-theme='night'] .rv-time,
 :root[data-theme='night'] .rv-empty-sub,
 :root[data-theme='night'] .ad-empty-sub,
@@ -365,6 +407,7 @@ body {
 :root[data-theme='night'] .cp-banner,
 :root[data-theme='night'] .cp-bubble,
 :root[data-theme='night'] .cp-prod,
+:root[data-theme='night'] .cp-guide,
 :root[data-theme='night'] .ec-sum,
 :root[data-theme='night'] .ec-cell,
 :root[data-theme='night'] .hp-rec-card,
@@ -388,6 +431,20 @@ body {
   background: var(--n-card);
   border-color: var(--n-line);
   box-shadow: var(--n-shadow);
+}
+
+:root[data-theme='night'] .dp-code-qr {
+  background: var(--n-card-2);
+  border-color: var(--n-line);
+  color: var(--n-gold);
+}
+
+:root[data-theme='night'] .dp-step-line {
+  background: rgba(234, 176, 118, 0.3);
+}
+
+:root[data-theme='night'] .dp-bear-slot .dp-bear {
+  filter: brightness(0.46) sepia(0.38) hue-rotate(-8deg) saturate(0.86);
 }
 
 :root[data-theme='night'] .ad-card.on {
@@ -552,6 +609,9 @@ body {
 :root[data-theme='night'] .ec-sum-txt b,
 :root[data-theme='night'] .mp-tag b,
 :root[data-theme='night'] .pp-price,
+:root[data-theme='night'] .pr-price,
+:root[data-theme='night'] .hp-rec-price,
+:root[data-theme='night'] .hp-hot-price,
 :root[data-theme='night'] .cp-amt,
 :root[data-theme='night'] .cp-prod-price,
 :root[data-theme='night'] .rv-score,
@@ -657,9 +717,7 @@ body {
   color: var(--n-ink-2);
 }
 :root[data-theme='night'] .pp-hero-mask {
-  background:
-    linear-gradient(180deg, rgba(20, 12, 8, 0.42) 0%, rgba(20, 12, 8, 0) 32%),
-    linear-gradient(180deg, rgba(28, 20, 15, 0) 58%, rgba(28, 20, 15, 0.92) 100%);
+  background: linear-gradient(180deg, rgba(20, 12, 8, 0) 0%, rgba(20, 12, 8, 0) 58%, rgba(20, 12, 8, 0.36) 82%, rgba(20, 12, 8, 0.9) 100%);
 }
 :root[data-theme='night'] .pp-sheet-fade {
   background: linear-gradient(to bottom, rgba(28, 20, 15, 0), rgba(28, 20, 15, 0.96));
@@ -823,16 +881,135 @@ body {
   --ec-sweet: #5a332f;
   --ec-happy: #55432b;
   --ec-calm: #2f4436;
-  --ec-low: #363250;
+  --ec-low: #3a3550;
 }
+:root[data-theme='night'] .ec-note {
+  background: var(--n-card);
+  border-color: var(--n-line);
+  box-shadow: var(--n-shadow-sm);
+}
+:root[data-theme='night'] .ec-note-tape {
+  background: var(--n-tape);
+  box-shadow: none;
+}
+:root[data-theme='night'] .ec-note-head {
+  color: var(--n-gold);
+}
+:root[data-theme='night'] .ec-note-line {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--n-line) 0 22px,
+    transparent 22px 40px
+  );
+}
+:root[data-theme='night'] .ec-note-tip {
+  color: var(--n-ink-2);
+}
+:root[data-theme='night'] .ec-note-input {
+  background: var(--n-card-2);
+  border-color: var(--n-line);
+  color: var(--n-ink);
+}
+:root[data-theme='night'] .ec-note-input::placeholder {
+  color: var(--n-ink-2);
+}
+:root[data-theme='night'] .ec-note-input:focus {
+  border-color: var(--n-gold);
+  background: var(--n-card-2);
+}
+:root[data-theme='night'] .ec-mood-opt {
+  color: var(--n-ink);
+}
+:root[data-theme='night'] .ec-mood-opt.on {
+  border-color: var(--n-gold);
+  box-shadow: 0 0 0 3px rgba(234, 176, 118, 0.18);
+}
+:root[data-theme='night'] .ec-note-dot {
+  background: var(--n-gold-2);
+}
+:root[data-theme='night'] .ec-sheet {
+  background: var(--n-card);
+}
+:root[data-theme='night'] .ec-sheet-title {
+  color: var(--n-gold);
+}
+:root[data-theme='night'] .ec-sheet-chip {
+  color: var(--n-ink);
+}
+:root[data-theme='night'] .ec-sheet-chip.empty {
+  background: var(--n-card-2);
+  color: var(--n-ink-2);
+}
+:root[data-theme='night'] .ec-sheet-txt {
+  color: var(--n-ink);
+}
+:root[data-theme='night'] .ec-sheet-ops .van-button {
+  border-color: var(--n-line);
+  background: var(--n-card-2);
+  color: var(--n-ink);
+}
+:root[data-theme='night'] .ec-sheet-ops .van-button--primary {
+  border-color: transparent;
+  background: linear-gradient(180deg, var(--n-gold) 0%, var(--n-gold-2) 100%);
+  color: var(--n-gold-ink);
+}
+:root[data-theme='night'] .ec-note-btn {
+  background: linear-gradient(180deg, var(--n-gold) 0%, var(--n-gold-2) 100%);
+  color: var(--n-gold-ink);
+  box-shadow: var(--n-shadow-sm);
+}
+:root[data-theme='night'] .ec-note-btn i {
+  color: rgba(42, 27, 17, 0.7);
+}
+:root[data-theme='night'] .cp-guide {
+  background: var(--n-card);
+  border-color: var(--n-line);
+  box-shadow: var(--n-shadow-sm);
+}
+:root[data-theme='night'] .cp-guide-title {
+  color: var(--n-gold);
+}
+:root[data-theme='night'] .cp-guide-sub {
+  color: var(--n-ink-2);
+}
+:root[data-theme='night'] .cp-guide-card {
+  background: var(--n-card-2);
+  border-color: var(--n-line);
+  color: var(--n-ink);
+}
+:root[data-theme='night'] .cp-guide-ic {
+  background: rgba(234, 176, 118, 0.16);
+  color: var(--n-gold);
+}
+
+:root[data-theme='night'] .rv-sum-note {
+  color: var(--n-gold);
+}
+:root[data-theme='night'] .rv-sum-heart {
+  color: var(--n-gold-2);
+}
+:root[data-theme='night'] .rv-tag {
+  background: var(--n-card-2);
+  border-color: var(--n-line);
+  color: var(--n-ink-2);
+  box-shadow: none;
+}
+:root[data-theme='night'] .rv-tag.on {
+  background: linear-gradient(180deg, var(--n-gold) 0%, var(--n-gold-2) 100%);
+  border-color: transparent;
+  color: var(--n-gold-ink);
+}
+
 :root[data-theme='night'] .ec-cell.on {
   border-color: rgba(234, 176, 118, 0.3);
 }
 :root[data-theme='night'] .ec-mood {
-  filter: brightness(1.5) saturate(1.2);
+  filter: none;
+  color: var(--n-gold);
 }
 :root[data-theme='night'] .ec-lg i {
-  filter: brightness(1.25);
+  filter: none;
+  color: var(--n-gold);
 }
 
 :root[data-theme='night'] .ad-radio {
@@ -927,6 +1104,9 @@ body {
   background: var(--n-gold);
   border-color: var(--n-gold);
 }
+:root[data-theme='night'] .lg-check-ghost {
+  color: rgba(234, 176, 118, 0.45);
+}
 :root[data-theme='night'] .lg-link,
 :root[data-theme='night'] .lg-heart {
   color: var(--n-gold);
@@ -966,6 +1146,16 @@ body {
   background: var(--n-card-2);
   border-color: var(--n-line);
   color: var(--n-ink-2);
+}
+:root[data-theme='night'] .op-empty {
+  background: rgba(42, 33, 27, 0.75);
+  border-color: var(--n-line);
+}
+:root[data-theme='night'] .op-empty-t {
+  color: var(--n-ink);
+}
+:root[data-theme='night'] .op-empty-sub {
+  color: var(--n-ink-3);
 }
 
 :root[data-theme='night'] .hp-note-txt,
@@ -1342,6 +1532,7 @@ body {
   background: var(--n-card-2);
   border-color: var(--n-line);
   color: var(--n-ink-3);
+  box-shadow: inset 0 0 0 6px var(--n-card-2), inset 0 0 0 9px rgba(234, 179, 117, 0.24);
 }
 :root[data-theme='night'] .rw-photo-plus {
   color: var(--n-gold);
@@ -1429,4 +1620,266 @@ body {
 }
 :root[data-theme='night'] .sv-msg-av {
   box-shadow: var(--n-shadow-sm);
+}
+:root[data-theme='night'] .sv-avatar,
+:root[data-theme='night'] .sv-msg-av,
+:root[data-theme='night'] .st-avatar img[src*='deer-avatar'] {
+  content: url('../assets/deco-night/deer-avatar.png');
+}
+
+:root[data-theme='night'] .hp-hero-art,
+:root[data-theme='night'] .pr-foot-peach,
+:root[data-theme='night'] .pr-sparse-ic,
+:root[data-theme='night'] .rv-empty-ic,
+:root[data-theme='night'] .pr-empty-ic,
+:root[data-theme='night'] .ct-empty-ic,
+:root[data-theme='night'] .cp-post,
+:root[data-theme='night'] .cp-empty-ic,
+:root[data-theme='night'] .op-empty-ic,
+:root[data-theme='night'] .op-photos img,
+:root[data-theme='night'] .ad-empty-ic,
+:root[data-theme='night'] .mp-cup,
+:root[data-theme='night'] .hp-hot-sakura {
+  filter: brightness(0.46) sepia(0.38) hue-rotate(-8deg) saturate(0.86);
+}
+
+:root[data-theme='night'] .pp-hero {
+  filter: brightness(0.84) saturate(0.95);
+}
+
+:root[data-theme='night'] .pp-hero-bg {
+  filter: blur(90px) saturate(1.2) brightness(0.6);
+}
+
+:root[data-theme='night'] .op-empty-note {
+  background: var(--n-card-2);
+  border-color: var(--n-line);
+}
+:root[data-theme='night'] .op-empty-note-t {
+  color: var(--n-gold);
+}
+:root[data-theme='night'] .op-empty-note-s {
+  color: var(--n-ink-2);
+}
+
+:root[data-theme='night'] .pr-photo img,
+:root[data-theme='night'] .hp-rec-photo img,
+:root[data-theme='night'] .hp-hot-photo img,
+:root[data-theme='night'] .ct-photo img,
+:root[data-theme='night'] .dp-item-photo img,
+:root[data-theme='night'] .cp-prod-photo img,
+:root[data-theme='night'] .rw-photo img,
+:root[data-theme='night'] .rw-photo-item img,
+:root[data-theme='night'] .pp-c-img,
+:root[data-theme='night'] .rv-photo,
+:root[data-theme='night'] .rv-img,
+:root[data-theme='night'] .rv-append-img,
+:root[data-theme='night'] .rv-ap-photo img {
+  filter: brightness(0.46) sepia(0.38) hue-rotate(-8deg) saturate(0.86);
+}
+
+:root[data-theme='night'] .pr-peach {
+  filter: brightness(0.38) sepia(0.42) hue-rotate(-8deg) saturate(0.8);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 16%),
+    linear-gradient(to left, transparent 0%, #000 12%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 16%),
+    linear-gradient(to left, transparent 0%, #000 12%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+:root[data-theme='night'] .lg-hero {
+  content: url('../assets/deco-night/lg-hero.png');
+  filter: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+:root[data-theme='night'] .lg-night-brand {
+  position: absolute;
+  top: 150px;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+:root[data-theme='night'] .ct-peach,
+:root[data-theme='night'] .cp-peach,
+:root[data-theme='night'] .op-peach,
+:root[data-theme='night'] .st-peach,
+:root[data-theme='night'] .ad-peach {
+  filter: brightness(0.55) sepia(0.26) hue-rotate(-8deg) saturate(0.86);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 13%),
+    linear-gradient(to top, transparent 0%, #000 13%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 13%),
+    linear-gradient(to top, transparent 0%, #000 13%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+:root[data-theme='night'] .rv-sakura,
+:root[data-theme='night'] .hp-rec-sakura,
+:root[data-theme='night'] .hp-foot-sakura,
+:root[data-theme='night'] .rw-sakura,
+:root[data-theme='night'] .ec-sakura,
+:root[data-theme='night'] .dp-sakura,
+:root[data-theme='night'] .hp-rabbit,
+:root[data-theme='night'] .hp-bear,
+:root[data-theme='night'] .hp-foot-heart,
+:root[data-theme='night'] .hp-foot-note,
+:root[data-theme='night'] .hp-logo,
+:root[data-theme='night'] .mp-branch,
+:root[data-theme='night'] .mp-deer-sm,
+:root[data-theme='night'] .sv-deer,
+:root[data-theme='night'] .cp-deer,
+:root[data-theme='night'] .cp-bearhead,
+:root[data-theme='night'] .cp-av,
+:root[data-theme='night'] .mp-avatar {
+  filter: brightness(0.55) sepia(0.26) hue-rotate(-8deg) saturate(0.86);
+}
+
+:root[data-theme='night'] .cp-av {
+  border: 4px solid rgba(234, 176, 118, 0.5);
+  background: #3a2b21;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+}
+
+:root[data-theme='night'] .cp-bearhead {
+  opacity: 0.72;
+}
+
+:root[data-theme='night'] .cp-guide-bear {
+  filter: brightness(0.5) sepia(0.3) hue-rotate(-8deg) saturate(0.9);
+  opacity: 0.92;
+}
+
+:root[data-theme='night'] .dp-bear {
+  filter: brightness(0.46) sepia(0.38) hue-rotate(-8deg) saturate(0.86);
+  -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 14%);
+  mask-image: linear-gradient(to left, transparent 0%, #000 14%);
+}
+
+:root[data-theme='night'] .op-sakura {
+  filter: brightness(0.55) sepia(0.26) hue-rotate(-8deg) saturate(0.86);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 13%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 13%);
+}
+
+/* 夜间贴纸：改用夜间专用图，白描边已在图上处理掉，不再叠加压暗滤镜 */
+:root[data-theme='night'] .hp-logo,
+:root[data-theme='night'] .hp-hero-art,
+:root[data-theme='night'] .hp-rec-sakura,
+:root[data-theme='night'] .hp-foot-sakura,
+:root[data-theme='night'] .hp-hot-sakura,
+:root[data-theme='night'] .hp-hot-heart,
+:root[data-theme='night'] .hp-rabbit,
+:root[data-theme='night'] .hp-foot-heart,
+:root[data-theme='night'] .hp-foot-note,
+:root[data-theme='night'] .hp-bear,
+:root[data-theme='night'] .mp-avatar,
+:root[data-theme='night'] .mp-deer-sm,
+:root[data-theme='night'] .mp-cup,
+:root[data-theme='night'] .mp-branch,
+:root[data-theme='night'] .pr-empty-ic,
+:root[data-theme='night'] .pr-sparse-ic,
+:root[data-theme='night'] .ad-empty-ic,
+:root[data-theme='night'] .ct-empty-ic,
+:root[data-theme='night'] .empty-art,
+:root[data-theme='night'] .op-empty-ic,
+:root[data-theme='night'] .rv-empty-ic,
+:root[data-theme='night'] .cp-post,
+:root[data-theme='night'] .cp-empty-ic,
+:root[data-theme='night'] .dp-bear,
+:root[data-theme='night'] .dp-bear-slot .dp-bear,
+:root[data-theme='night'] .op-sakura,
+:root[data-theme='night'] .rv-sakura,
+:root[data-theme='night'] .rw-sakura,
+:root[data-theme='night'] .ec-sakura,
+:root[data-theme='night'] .cp-guide-bear,
+:root[data-theme='night'] .side-cup,
+:root[data-theme='night'] .side-sticker {
+  filter: none;
+  opacity: 1;
+}
+
+:root[data-theme='night'] .hp-logo {
+  content: url('../assets/deco-night/h-logo.png');
+}
+:root[data-theme='night'] .hp-hero-art {
+  content: url('../assets/deco-night/h-hero.png');
+}
+:root[data-theme='night'] .hp-rec-sakura,
+:root[data-theme='night'] .hp-foot-sakura,
+:root[data-theme='night'] .op-sakura {
+  content: url('../assets/deco-night/h-sakura.png');
+}
+:root[data-theme='night'] .hp-hot-sakura {
+  content: url('../assets/deco-night/h-sakura-card.png');
+}
+:root[data-theme='night'] .hp-hot-heart {
+  content: url('../assets/deco-night/h-heart.png');
+}
+:root[data-theme='night'] .hp-rabbit {
+  content: url('../assets/deco-night/h-rabbit.png');
+}
+:root[data-theme='night'] .hp-foot-heart {
+  content: url('../assets/deco-night/h-heart-sm.png');
+}
+:root[data-theme='night'] .hp-foot-note {
+  content: url('../assets/deco-night/h-note.png');
+}
+:root[data-theme='night'] .hp-bear {
+  content: url('../assets/deco-night/h-bear.png');
+}
+:root[data-theme='night'] .mp-avatar {
+  content: url('../assets/deco-night/mine-deer.png');
+}
+:root[data-theme='night'] .mp-deer-sm {
+  content: url('../assets/deco-night/mine-deer-sm.png');
+}
+:root[data-theme='night'] .mp-cup {
+  content: url('../assets/deco-night/mine-cup.png');
+}
+:root[data-theme='night'] .mp-branch {
+  content: url('../assets/deco-night/mine-branch.png');
+}
+:root[data-theme='night'] .pr-empty-ic,
+:root[data-theme='night'] .pr-sparse-ic,
+:root[data-theme='night'] .ad-empty-ic {
+  content: url('../assets/deco-night/bear-cup.png');
+}
+:root[data-theme='night'] .ct-empty-ic {
+  content: url('../assets/deco-night/bear-cart.png');
+}
+:root[data-theme='night'] .empty-art,
+:root[data-theme='night'] .op-empty-ic {
+  content: url('../assets/deco-night/bear-empty-cup.png');
+}
+:root[data-theme='night'] .rv-empty-ic {
+  content: url('../assets/deco-night/bear-write.png');
+}
+:root[data-theme='night'] .cp-post,
+:root[data-theme='night'] .cp-empty-ic {
+  content: url('../assets/deco-night/coupon-ticket.png');
+}
+:root[data-theme='night'] .dp-bear,
+:root[data-theme='night'] .dp-bear-slot .dp-bear {
+  content: url('../assets/deco-night/od-bear-peach.png');
+}
+:root[data-theme='night'] .rv-sakura,
+:root[data-theme='night'] .rw-sakura,
+:root[data-theme='night'] .ec-sakura {
+  content: url('../assets/deco-night/sakura-cluster.png');
+}
+:root[data-theme='night'] .cp-guide-bear {
+  content: url('../assets/deco-night/chat-bearheart.png');
+}
+:root[data-theme='night'] .side-cup {
+  content: url('../assets/deco-night/admin-cup.png');
+}
+:root[data-theme='night'] .side-sticker {
+  content: url('../assets/deco-night/pc-sticker-col.png');
 }
