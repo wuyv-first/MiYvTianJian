@@ -8,7 +8,7 @@
 
     <nav class="side-menu">
       <div
-        v-for="m in menus"
+        v-for="m in visibleMenus"
         :key="m.key"
         class="side-item"
         :class="{ on: activeMenu === m.key }"
@@ -25,14 +25,22 @@
 </template>
 
 <script setup>
+import { computed } from 'vue'
 import { adminMenus as menus, adminIconMap as iconMap } from '@/data/admin'
 import sideArt from '@/assets/deco/admin-side-art.png'
 import cupIcon from '@/assets/deco/admin-cup.png'
 
-defineProps({
+const STAFF_MENUS = ['dashboard', 'orders', 'reviews', 'refunds', 'service']
+
+const props = defineProps({
   activeMenu: { type: String, required: true },
   unread: { type: Number, default: 0 },
+  role: { type: String, default: 'OWNER' },
 })
+
+const visibleMenus = computed(() =>
+  props.role === 'OWNER' ? menus : menus.filter((m) => STAFF_MENUS.includes(m.key)),
+)
 
 defineEmits(['update:activeMenu'])
 </script>

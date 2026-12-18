@@ -71,13 +71,14 @@
 </template>
 
 <script setup>
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
 import { brand, navs } from '@/data/site'
 import { features } from '@/data/features'
 import { logout, getMe, getUserStats } from '@/api/auth'
+import { isAdminOwner, verifyAdminSession } from '@/api/admin'
 
 import { useStageScale } from '@/composables/useStageScale'
 import { clearSession } from '@/api/http'
@@ -95,8 +96,14 @@ const qrOpen = ref(false)
 const nickname = ref('')
 const uid = ref(0)
 const stats = ref({ orders: 0, comments: 0, coupons: 0, points: 0 })
+const ownerVerified = ref(false)
 
 onMounted(async () => {
+  if (isAdminOwner()) {
+    ownerVerified.value = !!(await verifyAdminSession())
+  } else {
+    ownerVerified.value = false
+  }
   try {
     const me = await getMe()
     nickname.value = me?.nickname || ''
@@ -115,22 +122,27 @@ onMounted(async () => {
 })
 
 const quickEntries = [
-  { label: '我的订单', path: '/pc/orders', bg: '#fde2dd', color: '#b0453a', svg: '<rect x="4" y="6" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 4h6v3H7z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 11h6M7 14h4" stroke="currentColor" stroke-width="1.5"/>' },
-  { label: '收货地址', bg: '#fef3d6', color: '#a98220', svg: '<path d="M10 2C6.6 2 4 4.6 4 8c0 5 6 12 6 12s6-7 6-12c0-3.4-2.6-6-6-6zm0 8a2 2 0 110-4 2 2 0 010 4z" fill="none" stroke="currentColor" stroke-width="1.5"/>' },
-  { label: '优惠券', bg: '#fde9d8', color: '#c07d3a', svg: '<path d="M3 9a3 3 0 013-3h12a3 3 0 013 3v2a2 2 0 000 4v2a3 3 0 01-3 3H6a3 3 0 01-3-3v-2a2 2 0 000-4V9z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 10v4" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2"/>' },
-  { label: '我的评价', bg: '#e8f4e8', color: '#4a8a4a', svg: '<path d="M5 5h10v10H5l-3 3z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 9h4M8 12h3" stroke="currentColor" stroke-width="1.5"/>' },
-  { label: '智能陪聊', path: '/pc/miyu', bg: '#e2e9f4', color: '#4a6a8a', svg: '<path d="M4 6h12v8H8l-4 4V6z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="10" r="1" fill="currentColor"/><circle cx="11" cy="10" r="1" fill="currentColor"/><circle cx="14" cy="10" r="1" fill="currentColor"/>' },
-  { label: '会员中心', bg: '#efe4d8', color: '#8a5a48', svg: '<path d="M6 3l3 6 6-6-1.5 14H7.5z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 17h12" stroke="currentColor" stroke-width="1.5"/>' },
+  { label: '我的订单', path: '/pc/orders', bg: '#fbe6dc', color: '#b0453a', svg: '<rect x="4" y="6" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 4h6v3H7z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 11h6M7 14h4" stroke="currentColor" stroke-width="1.5"/>' },
+  { label: '收货地址', bg: '#fbe6dc', color: '#b0453a', svg: '<path d="M10 2C6.6 2 4 4.6 4 8c0 5 6 12 6 12s6-7 6-12c0-3.4-2.6-6-6-6zm0 8a2 2 0 110-4 2 2 0 010 4z" fill="none" stroke="currentColor" stroke-width="1.5"/>' },
+  { label: '优惠券', bg: '#fbe6dc', color: '#b0453a', svg: '<path d="M3 9a3 3 0 013-3h12a3 3 0 013 3v2a2 2 0 000 4v2a3 3 0 01-3 3H6a3 3 0 01-3-3v-2a2 2 0 000-4V9z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 10v4" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2"/>' },
+  { label: '我的评价', bg: '#fbe6dc', color: '#b0453a', svg: '<path d="M5 5h10v10H5l-3 3z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 9h4M8 12h3" stroke="currentColor" stroke-width="1.5"/>' },
+  { label: '智能陪聊', path: '/pc/miyu', bg: '#fbe6dc', color: '#b0453a', svg: '<path d="M4 6h12v8H8l-4 4V6z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="10" r="1" fill="currentColor"/><circle cx="11" cy="10" r="1" fill="currentColor"/><circle cx="14" cy="10" r="1" fill="currentColor"/>' },
+  { label: '会员中心', bg: '#fbe6dc', color: '#b0453a', svg: '<path d="M6 3l3 6 6-6-1.5 14H7.5z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 17h12" stroke="currentColor" stroke-width="1.5"/>' },
 ]
 
-const settings = [
-  { label: '个人设置', key: 'settings', path: '/pc/settings' },
-  { label: '账号安全', key: 'security' },
-  { label: '消息通知', key: 'notify' },
-  { label: '关于蜜语甜间', key: 'about', path: '/pc/about' },
-  { label: '商家管理后台', key: 'merchant', path: '/pc/merchant' },
-  { label: '意见反馈', key: 'feedback' },
-]
+const settings = computed(() => {
+  const base = [
+    { label: '个人设置', key: 'settings', path: '/pc/settings' },
+    { label: '账号安全', key: 'security' },
+    { label: '消息通知', key: 'notify' },
+    { label: '关于蜜语甜间', key: 'about', path: '/pc/about' },
+  ]
+  if (ownerVerified.value) {
+    base.push({ label: '商家管理后台', key: 'merchant', path: '/admin' })
+  }
+  base.push({ label: '意见反馈', key: 'feedback' })
+  return base
+})
 
 function goNav(path) { router.push(path) }
 function onEntry(e) {

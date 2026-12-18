@@ -136,7 +136,7 @@
               </span>
               <span class="l-lbl">联系店长</span>
             </div>
-            <div class="link" @click="router.push('/pc/merchant')">
+            <div v-if="adminSession" class="link" @click="router.push('/admin')">
               <span class="l-ico" style="background: #efe4d8; color: #8a5a48">
                 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
                   <path d="M4 8h12l-1 9H5z" />
@@ -168,6 +168,7 @@ import { ElMessage, ElMessageBox } from 'element-plus'
 import { brand, navs } from '@/data/site'
 import { features } from '@/data/features'
 import { getMe, updateMe, logout } from '@/api/auth'
+import { isAdminOwner, verifyAdminSession } from '@/api/admin'
 import { isLoggedIn, clearSession, uploadFile } from '@/api/http'
 import { useTheme } from '@/composables/useTheme'
 import { clearChatState } from '@/composables/useChat'
@@ -194,6 +195,7 @@ const sugars = ['全糖', '三分糖', '无糖']
 const ices = ['热', '温', '冰']
 
 const themeMode = ref(localStorage.getItem('miyu-theme') || 'auto')
+const adminSession = ref(false)
 
 const themeOptions = [
   { key: 'day', label: '白天' },
@@ -209,6 +211,11 @@ onMounted(async () => {
     ElMessage.warning('请先登录')
     router.replace('/pc/login?redirect=/pc/settings')
     return
+  }
+  if (isAdminOwner()) {
+    adminSession.value = !!(await verifyAdminSession())
+  } else {
+    adminSession.value = false
   }
   try {
     const me = await getMe()

@@ -31,8 +31,37 @@ export function clearAdminSession() {
   localStorage.removeItem(ADMIN_USER_KEY)
 }
 
-export function hasAdminSession() {
-  return !!getAdminToken() && !!getAdminUser()
+export const ADMIN_ROLES = ['OWNER']
+
+export function isAdminOwner() {
+  const user = getAdminUser()
+  return !!getAdminToken() && !!user && ADMIN_ROLES.includes(user.role)
+}
+
+export async function verifyAdminSession() {
+  if (!getAdminToken()) {
+    clearAdminSession()
+    return null
+  }
+  try {
+    const data = await adminRequest('/admin/me')
+    const user = {
+      userId: data.user_id ?? data.userId,
+      shopId: data.shop_id ?? data.shopId,
+      username: data.username,
+      realName: data.real_name ?? data.realName,
+      role: data.role,
+    }
+    if (!user.role) {
+      clearAdminSession()
+      return null
+    }
+    setAdminUser(user)
+    return user
+  } catch {
+    clearAdminSession()
+    return null
+  }
 }
 
 async function adminRequest(path, options = {}) {

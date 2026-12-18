@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import AppLayout from '@/layouts/AppLayout.vue'
+import { ADMIN_ROLES, verifyAdminSession } from '@/api/admin'
 
 const routes = [
   { path: '/pc', name: 'pc', component: () => import('@/views/PcDay.vue') },
@@ -12,7 +13,7 @@ const routes = [
   { path: '/pc/orders', name: 'pc-orders', component: () => import('@/views/PcOrders.vue') },
   { path: '/pc/login', name: 'pc-login', component: () => import('@/views/PcLogin.vue') },
   { path: '/pc/onboarding', name: 'pc-onboarding', component: () => import('@/views/PcOnboarding.vue') },
-  { path: '/pc/merchant', name: 'pc-merchant', component: () => import('@/views/PcMerchant.vue') },
+  { path: '/pc/merchant', redirect: '/admin' },
   { path: '/admin', name: 'admin', component: () => import('@/views/AdminMerchant.vue') },
 
   {
@@ -48,6 +49,11 @@ const router = createRouter({
   },
 })
 
-router.beforeEach(() => true)
+router.beforeEach(async (to) => {
+  if (to.path !== '/admin') return true
+  const user = await verifyAdminSession()
+  if (user && ADMIN_ROLES.includes(user.role)) return true
+  return { path: '/pc/me', replace: true }
+})
 
 export default router

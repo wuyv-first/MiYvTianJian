@@ -1,4 +1,5 @@
 ﻿import { request, setToken, setRefreshToken, clearSession, getRefreshToken } from './http'
+import { clearAdminSession, setAdminToken, setAdminUser } from './admin'
 
 export function sendSmsCode({ phone, scene }) {
   return request('/auth/sms-code', { method: 'POST', body: { phone, scene } })
@@ -24,7 +25,10 @@ export function refreshAccessToken(refreshToken = getRefreshToken()) {
 }
 
 export function logout() {
-  return request('/auth/logout', { method: 'POST' }).finally(clearSession)
+  return request('/auth/logout', { method: 'POST' }).finally(() => {
+    clearSession()
+    clearAdminSession()
+  })
 }
 
 export function getMe() {
@@ -48,5 +52,17 @@ export function updateMe({ nickname, avatar, sweet_pref, ice_pref, save_chat } =
 function persistSession(data) {
   if (data?.access_token) setToken(data.access_token)
   if (data?.refresh_token) setRefreshToken(data.refresh_token)
+  if (data?.admin_access_token) {
+    setAdminToken(data.admin_access_token)
+    setAdminUser({
+      userId: data.admin_user_id,
+      shopId: data.admin_shop_id,
+      username: data.admin_username,
+      realName: data.admin_real_name,
+      role: data.admin_role,
+    })
+  } else {
+    clearAdminSession()
+  }
   return data
 }

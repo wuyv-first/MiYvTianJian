@@ -18,7 +18,6 @@ import {
   getAdminStats,
   getAdminUser,
   getDashboard,
-  hasAdminSession,
   listAdminComments,
   listAdminConversations,
   listAdminCoupons,
@@ -40,6 +39,7 @@ import {
   updateAdminProduct,
   updateProductStock,
   uploadAdminProductImage,
+  verifyAdminSession,
 } from '@/api/admin'
 
 import AdminSidebar from '@/components/admin/AdminSidebar.vue'
@@ -52,12 +52,13 @@ import AdminChatDrawer from '@/components/admin/AdminChatDrawer.vue'
 
 import { getCategories } from '@/api/products'
 
-const logged = ref(hasAdminSession())
-const loginForm = ref({ username: 'admin', password: 'admin123' })
+const logged = ref(false)
+const booting = ref(true)
+const loginForm = ref({ username: '', password: '' })
 const loginFormRef = ref(null)
 const logging = ref(false)
 const loginRules = {
-  username: [{ required: true, message: '请填写商家账号', trigger: 'blur' }],
+  username: [{ required: true, message: '请填写登录账号', trigger: 'blur' }],
   password: [{ required: true, message: '请填写登录密码', trigger: 'blur' }],
 }
 const adminUser = ref(getAdminUser())
@@ -989,13 +990,31 @@ async function advance(item, fromKey) {
   }
 }
 
-onMounted(() => {
-  if (logged.value) loadAll()
+onMounted(async () => {
+  const verified = await verifyAdminSession()
+  booting.value = false
+  if (!verified) {
+    logged.value = false
+    adminUser.value = null
+    return
+  }
+  adminUser.value = verified
+  logged.value = true
+  await loadAll()
 })
+
+function onProfileUpdated(profile) {
+  if (!profile) return
+  adminUser.value = { ...adminUser.value, ...profile }
+}
 </script>
 
 <template>
-  <div v-if="!logged" class="adm adm-login">
+  <div v-if="booting" class="adm adm-boot">
+    <span>正在验证身份…</span>
+  </div>
+
+  <div v-else-if="!logged" class="adm adm-login">
     <div class="login-box">
       <p class="login-title">蜜语甜间·商家后台</p>
       <p class="login-sub">甜 在 每 一 刻</p>
@@ -1003,7 +1022,7 @@ onMounted(() => {
         <el-form-item prop="username">
           <el-input
             v-model="loginForm.username"
-            placeholder="商家账号"
+            placeholder="登录账号"
             size="large"
             :prefix-icon="User"
             clearable
@@ -1028,12 +1047,12 @@ onMounted(() => {
           @click="doLogin"
         >{{ logging ? '登录中…' : '登录' }}</el-button>
       </el-form>
-      <p class="login-tip">默认账号 admin / admin123</p>
+      <p class="login-tip">仅限蜜语甜间授权商家账号登录</p>
     </div>
   </div>
 
   <div v-else class="adm">
-    <AdminSidebar v-model:active-menu="activeMenu" :unread="unread" />
+    <AdminSidebar v-model:active-menu="activeMenu" :unread="unread" :role="adminUser?.role || 'OWNER'" />
 
     <main class="adm-main">
       <AdminTopbar
