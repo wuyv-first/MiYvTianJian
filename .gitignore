@@ -53,6 +53,13 @@ __screenshots__/
 .trae/
 .tmp_lg4j/
 
+# 本地临时脚本与产物（分析、截图、对比用，非运行代码）
+.tmp_*
+__pycache__/
+all/
+mistake/
+mistake-fixed/
+
 # 设计参考与交付物素材（体积大，非运行代码）
 .ref/
 MiYv/**/*.png

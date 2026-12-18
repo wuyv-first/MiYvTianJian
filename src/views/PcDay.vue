@@ -2,20 +2,16 @@
   <div class="page">
     <div v-if="!narrow" class="viewport">
       <StageCanvas :scale="scale">
-        <transition name="pop">
-          <NoticeBar v-if="noticeOpen" @close="noticeOpen = false" />
-        </transition>
-
         <SiteHeader
           :brand="brand"
           :navs="navs"
           :active-path="activePath"
-          :lifted="!noticeOpen"
+          :lifted="true"
           @nav="goNav"
           @open-qr="qrOpen = true"
         />
 
-        <HeroBlock :hero="hero" :lifted="!noticeOpen" />
+        <HeroBlock :hero="hero" :lifted="true" />
 
         <ChatPanel
           v-model="draft"
@@ -68,7 +64,6 @@ import { useChat } from '@/composables/useChat'
 import { useProductFilter } from '@/composables/useProductFilter'
 
 import StageCanvas from '@/components/pc/StageCanvas.vue'
-import NoticeBar from '@/components/pc/NoticeBar.vue'
 import SiteHeader from '@/components/pc/SiteHeader.vue'
 import HeroBlock from '@/components/pc/HeroBlock.vue'
 import ChatPanel from '@/components/pc/ChatPanel.vue'
@@ -87,10 +82,10 @@ const { messages, draft, chips, send } = useChat()
 const { filters, products, pickFilter } = useProductFilter()
 
 const hero = ref(defaultHero)
-const noticeOpen = ref(true)
 const qrOpen = ref(false)
 
 onMounted(async () => {
+  ElMessage({ message: 'PC 端仅支持浏览与对话，下单请使用手机 APP', type: 'info', plain: true })
   try {
     const data = await getHome()
     if (data?.greeting) {
