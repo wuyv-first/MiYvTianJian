@@ -7,6 +7,8 @@ import { initialMessages, quickChips } from '@/data/chat'
 const MAX_LENGTH = 500
 const REPLY_POLL_TIMES = 8
 const REPLY_POLL_GAP = 2500
+const RETRY_POLL_TIMES = 5
+const RETRY_POLL_GAP = 1500
 const PERSIST_THROTTLE = 1200
 const STREAM_TIMEOUT = 120000
 
@@ -25,9 +27,18 @@ if (typeof window !== 'undefined') {
   })
 }
 
+function isPageLeave() {
+  return leaving
+}
+
 function isInterrupted(err) {
-  if (leaving) return true
+  if (isPageLeave()) return true
   if (err?.name === 'AbortError') return true
+  return false
+}
+
+function isNetworkFailure(err) {
+  if (err?.name === 'AbortError') return false
   return !(err instanceof ApiError) || err.code === -1 || err.code === -2
 }
 
@@ -59,6 +70,7 @@ function createState({ source, persist, requireAuth, onUnauthorized, tip }) {
   const sending = ref(false)
   const sessionId = ref(saved?.sessionId ? String(saved.sessionId) : '')
   const pending = ref(Boolean(saved?.pending))
+  const failedSession = ref(saved?.failedSession ? String(saved.failedSession) : '')
   const chips = computed(() => quickChips)
 
   let restoring = null
@@ -82,6 +94,7 @@ function createState({ source, persist, requireAuth, onUnauthorized, tip }) {
           sessionId: sessionId.value,
           messages: messages.value.slice(-80),
           pending: pending.value,
+          failedSession: failedSession.value,
         }),
       )
     } catch {}
@@ -112,7 +125,7 @@ function createState({ source, persist, requireAuth, onUnauthorized, tip }) {
 
   function dropStuckPlaceholder() {
     const last = messages.value[messages.value.length - 1]
-    if (last?.from === 'bot' && !last.text) messages.value.pop()
+    if (last?.from === 'bot' && !last.text && !last.failed) messages.value.pop()
   }
 
   function adoptBackend(list) {
@@ -124,8 +137,142 @@ function createState({ source, persist, requireAuth, onUnauthorized, tip }) {
   function reset() {
     sessionId.value = ''
     pending.value = false
+    failedSession.value = ''
     messages.value = initialMessages.map((m) => ({ ...m }))
     persistState()
+  }
+
+  function newSession() {
+    reset()
+    return true
+  }
+
+  function lastIndex(from) {
+    for (let i = messages.value.length - 1; i >= 0; i -= 1) {
+      if (messages.value[i].from === from) return i
+    }
+    return -1
+  }
+
+  async function switchSession(id) {
+    if (!persist) return false
+    if (sending.value) return false
+    if (restoring) await restoring
+    const sid = String(id)
+    try {
+      const list = await listChatMessages(sid)
+      sessionId.value = sid
+      failedSession.value = ''
+      if (Array.isArray(list) && list.length) {
+        adoptBackend(list)
+      } else {
+        pending.value = false
+        messages.value = initialMessages.map((m) => ({ ...m }))
+        persistState()
+      }
+      return true
+    } catch (err) {
+      if (isAuthError(err)) {
+        onUnauthorized?.()
+        return false
+      }
+      tip(err?.message || '会话加载失败，请稍后重试', 'warning')
+      return false
+    }
+  }
+
+  function findAskIndex(list, askText) {
+    for (let i = list.length - 1; i >= 0; i -= 1) {
+      const m = list[i]
+      if (m?.role !== 'user') continue
+      if (!askText) return i
+      if ((m.content || '') === askText) return i
+    }
+    return -1
+  }
+
+  async function fetchLatestReply(sid, askText) {
+    for (let i = 0; i < RETRY_POLL_TIMES; i += 1) {
+      try {
+        const list = await listChatMessages(sid)
+        if (Array.isArray(list) && list.length) {
+          const askIdx = findAskIndex(list, askText)
+          if (askIdx >= 0) {
+            const reply = list.slice(askIdx + 1).find((m) => m.role === 'assistant' && m.content)
+            if (reply) return { list, pending: false }
+          } else if (i >= 1) {
+            return { list: null, pending: false }
+          }
+        } else if (i >= 1) {
+          return { list: null, pending: false }
+        }
+      } catch (err) {
+        if (isAuthError(err)) {
+          onUnauthorized?.()
+          return { list: null, pending: false }
+        }
+        if (err instanceof ApiError && err.code === 40403) return { list: null, pending: false }
+      }
+      if (i < RETRY_POLL_TIMES - 1) await new Promise((r) => setTimeout(r, RETRY_POLL_GAP))
+    }
+    return { list: null, pending: true }
+  }
+
+  async function retry() {
+    if (sending.value) return false
+    if (restoring) await restoring
+    const idx = lastIndex('bot')
+    const failedMsg = idx >= 0 ? messages.value[idx] : null
+    if (!failedMsg?.failed) return false
+
+    const userIdx = lastIndex('me')
+    const userMsg = userIdx >= 0 ? messages.value[userIdx] : null
+
+    sending.value = true
+    try {
+      const sid = failedSession.value || sessionId.value
+      if (sid && userMsg) {
+        const { list, pending: stillRunning } = await fetchLatestReply(sid, userMsg.text || '')
+        if (list) {
+          sessionId.value = sid
+          failedSession.value = ''
+          adoptBackend(list)
+          return 'recovered'
+        }
+        if (stillRunning) return 'waiting'
+      }
+
+      if (!userMsg) return false
+      const failedIdx = lastIndex('bot')
+      if (failedIdx >= 0) messages.value.splice(failedIdx, 1)
+      messages.value.splice(messages.value.indexOf(userMsg), 1)
+      failedSession.value = ''
+      persistState()
+      sending.value = false
+      const resent = await send(userMsg.text, { image: userMsg.image })
+      return resent ? 'resent' : false
+    } finally {
+      sending.value = false
+    }
+  }
+
+  function rollback() {
+    if (sending.value) return false
+    const idx = lastIndex('bot')
+    if (idx < 0 || !messages.value[idx].failed) return false
+    messages.value.splice(idx, 1)
+    const userIdx = lastIndex('me')
+    let restored = ''
+    if (userIdx >= 0) {
+      const userMsg = messages.value[userIdx]
+      restored = userMsg.text || ''
+      messages.value.splice(userIdx, 1)
+      if (!userMsg.image && userMsg.text) draft.value = userMsg.text
+    }
+    failedSession.value = ''
+    pending.value = false
+    persistState()
+    return restored
   }
 
   async function send(text, options = {}) {
@@ -213,8 +360,10 @@ function createState({ source, persist, requireAuth, onUnauthorized, tip }) {
         scheduleRecover()
         return false
       }
-      botMsg.text = err?.message || errorText(err instanceof ApiError ? err.code : -1)
+      botMsg.text = isNetworkFailure(err) ? '请求失败，请检查网络后重试' : err?.message || errorText(err instanceof ApiError ? err.code : -1)
       botMsg.heart = false
+      botMsg.failed = true
+      failedSession.value = sessionId.value
       pending.value = false
       tip(botMsg.text, 'warning')
       persistState()
@@ -337,7 +486,21 @@ function createState({ source, persist, requireAuth, onUnauthorized, tip }) {
     }
   }
 
-  return { messages, draft, chips, send, sending, sessionId, pending, restore, reset }
+  return {
+    messages,
+    draft,
+    chips,
+    send,
+    sending,
+    sessionId,
+    pending,
+    restore,
+    reset,
+    retry,
+    rollback,
+    newSession,
+    switchSession,
+  }
 }
 
 export function clearChatState(source = 'app') {
@@ -373,5 +536,9 @@ export function useChat(options = {}) {
     pending: state.pending,
     restore: state.restore,
     reset: state.reset,
+    retry: state.retry,
+    rollback: state.rollback,
+    newSession: state.newSession,
+    switchSession: state.switchSession,
   }
 }
