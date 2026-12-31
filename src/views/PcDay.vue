@@ -40,6 +40,11 @@
           @open="goDetail(p.id)"
         />
 
+        <div v-if="!products.length" class="empty-cards">
+          <span class="empty-icon">🍃</span>
+          <p class="empty-text">{{ loading ? '正在为你挑选…' : '这个分类还没有上新，换个口味看看吧' }}</p>
+        </div>
+
         <FeatureBar :features="features" />
       </StageCanvas>
     </div>
@@ -79,7 +84,7 @@ const router = useRouter()
 
 const { scale, narrow } = useStageScale()
 const { messages, draft, chips, send } = useChat()
-const { filters, products, pickFilter } = useProductFilter()
+const { filters, products, pickFilter, loading } = useProductFilter()
 
 const hero = ref(defaultHero)
 const qrOpen = ref(false)

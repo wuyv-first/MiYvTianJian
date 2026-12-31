@@ -103,7 +103,7 @@ function displayPrice(price) {
 export function toCardProduct(p) {
   return {
     id: p.id,
-    photo: p.cover || p.image,
+    photo: p.image || p.cover,
     tag: p.tag || (p.emotionTags && p.emotionTags.length ? p.emotionTags[0] : DEFAULT_TAG),
     name: p.name,
     desc: p.tagline || p.description || p.healingDesc || '',

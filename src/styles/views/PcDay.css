@@ -27,3 +27,35 @@
   opacity: 0;
   transform: translateY(-8px);
 }
+
+.empty-cards {
+  position: absolute;
+  left: 381px;
+  top: 285px;
+  width: 567px;
+  height: 215px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 12px;
+  background: #fffdf9;
+  border: 1px dashed #e3c9ad;
+  box-shadow: 0 4px 14px rgba(160, 110, 80, 0.06);
+  box-sizing: border-box;
+}
+
+.empty-icon {
+  font-size: 28px;
+  line-height: 1;
+  opacity: 0.85;
+}
+
+.empty-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 19px;
+  color: #8a6f60;
+  letter-spacing: 0.4px;
+}
