@@ -1,0 +1,370 @@
+.cs {
+  position: relative;
+  width: 1152px;
+  height: 100%;
+  box-sizing: border-box;
+  padding-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background-color: #fbf1e4;
+  background-image: url('@/assets/deco/paper-phone.png');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  font-family: 'Noto Serif SC', serif;
+  color: #6b4436;
+  user-select: none;
+}
+
+.cs-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 14% at 90% 6%, rgba(250, 226, 208, 0.6) 0%, rgba(250, 226, 208, 0) 72%),
+    radial-gradient(34% 12% at 6% 60%, rgba(252, 236, 220, 0.55) 0%, rgba(252, 236, 220, 0) 74%);
+}
+
+.cs-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 124px 56px 0;
+}
+
+.cs-back {
+  flex: 0 0 auto;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background: #fdf8f1;
+  color: #5c3a2b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 62px;
+  box-shadow: 0 8px 18px rgba(150, 100, 60, 0.16);
+}
+
+.cs-title {
+  font-size: 92px;
+  line-height: 1;
+  color: #8a3f22;
+}
+
+.cs-sub {
+  position: relative;
+  padding: 18px 56px 0;
+  font-size: 42px;
+  color: #8a5a3c;
+}
+
+.cs-sum {
+  display: flex;
+  gap: 22px;
+  padding: 40px 44px 0;
+}
+
+.cs-sum-main {
+  flex: 1.35;
+  box-sizing: border-box;
+  border-radius: 40px;
+  padding: 36px 40px;
+  background: linear-gradient(150deg, #f9e3cd 0%, #f6dcc4 45%, #f3d6bd 100%);
+  box-shadow: 0 12px 28px rgba(150, 100, 60, 0.16);
+}
+
+.cs-sum-lbl {
+  font-size: 38px;
+  color: #8a5a3c;
+}
+
+.cs-sum-num {
+  margin-top: 14px;
+  font-size: 84px;
+  line-height: 1;
+  font-weight: 700;
+  color: #a2472e;
+  letter-spacing: 1px;
+}
+
+.cs-sum-side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.cs-sum-mini {
+  flex: 1;
+  box-sizing: border-box;
+  border-radius: 32px;
+  padding: 22px 30px;
+  background: #fdf8f1;
+  border: 3px solid #ecdcc9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.cs-mini-lbl {
+  font-size: 36px;
+  color: #8a5a3c;
+}
+
+.cs-mini-num {
+  font-size: 50px;
+  font-weight: 700;
+  color: #a2472e;
+}
+
+.cs-tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 44px;
+  padding: 46px 56px 0;
+  font-size: 46px;
+  color: #8a5a3c;
+}
+
+.cs-tab {
+  position: relative;
+  padding-bottom: 14px;
+  cursor: pointer;
+  transition: color 0.16s ease;
+}
+
+.cs-tab.on {
+  color: #b0382c;
+  font-weight: 600;
+}
+
+.cs-tab.on::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  background: #c8503c;
+  border-radius: 999px;
+}
+
+.cs-list {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding: 42px 44px 56px;
+}
+
+.cs-prod {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  box-sizing: border-box;
+  border-radius: 36px;
+  padding: 28px 34px;
+  background: #fdf8f1;
+  border: 3px solid #ecdcc9;
+  box-shadow: 0 12px 26px rgba(150, 100, 60, 0.1);
+}
+
+.cs-prod-img {
+  width: 132px;
+  height: 132px;
+  border-radius: 24px;
+  object-fit: cover;
+  background: #f7ece0;
+  flex: 0 0 auto;
+}
+
+.cs-prod-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cs-prod-name {
+  font-size: 46px;
+  color: #4b2f22;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cs-prod-meta {
+  margin-top: 12px;
+  font-size: 36px;
+  color: #8a5a3c;
+}
+
+.cs-prod-bar {
+  width: 190px;
+  height: 10px;
+  border-radius: 999px;
+  background: #f2e3d2;
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+
+.cs-prod-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #e8a87c, #c8503c);
+}
+
+.cs-prod-amt {
+  flex: 0 0 auto;
+  font-size: 48px;
+  font-weight: 700;
+  color: #a2472e;
+  min-width: 170px;
+  text-align: right;
+}
+
+.cs-day {
+  box-sizing: border-box;
+  border-radius: 40px;
+  padding: 30px 36px 34px;
+  background: #fdf8f1;
+  border: 3px solid #ecdcc9;
+  box-shadow: 0 12px 26px rgba(150, 100, 60, 0.1);
+}
+
+.cs-day-head {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 22px;
+  border-bottom: 2px dashed #eedfce;
+}
+
+.cs-day-date {
+  font-size: 48px;
+  font-weight: 600;
+  color: #5c3a2b;
+}
+
+.cs-day-week {
+  font-size: 36px;
+  color: #a3928a;
+}
+
+.cs-day-total {
+  margin-left: auto;
+  font-size: 50px;
+  font-weight: 700;
+  color: #a2472e;
+}
+
+.cs-day-items {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-top: 22px;
+}
+
+.cs-day-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.cs-day-item-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 42px;
+  color: #6b4436;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cs-day-item-qty {
+  flex: 0 0 auto;
+  font-size: 36px;
+  color: #8a5a3c;
+}
+
+.cs-day-item-amt {
+  flex: 0 0 auto;
+  min-width: 170px;
+  text-align: right;
+  font-size: 42px;
+  font-weight: 600;
+  color: #a2593f;
+}
+
+.cs-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 90px 0 40px;
+}
+
+.cs-empty-ic {
+  width: 300px;
+}
+
+.cs-empty-t {
+  font-size: 56px;
+  color: #8a3f22;
+}
+
+.cs-empty-sub {
+  font-size: 40px;
+  color: #8a5a3c;
+}
+
+.cs-empty-btn {
+  margin-top: 14px;
+  height: 96px;
+  padding: 0 56px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: #c8503c;
+  color: #fff6ee;
+  font-size: 42px;
+  box-shadow: 0 10px 22px rgba(160, 70, 50, 0.26);
+}
+
+.cs-tabbar {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  width: 100%;
+  height: 176px;
+  background: #fdf8f1;
+  border-top-left-radius: 40px;
+  border-top-right-radius: 40px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 -8px 22px rgba(150, 100, 60, 0.08);
+  z-index: 20;
+}
+
+.cs-tabitem {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 36px;
+  color: #8a5a3c;
+}
+
+.cs-tabitem .van-icon {
+  font-size: 52px;
+}
+
+.cs-tabitem.on {
+  color: #b0382c;
+  font-weight: 600;
+}

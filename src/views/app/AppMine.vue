@@ -29,30 +29,35 @@
         <div class="mp-menu-item m-tap" @click="go('/orders')">
           <span class="mp-ic i1"><van-icon name="orders-o" /></span><span>我的订单</span>
         </div>
+        <div class="mp-menu-item m-tap" @click="go('/consumption')">
+          <span class="mp-ic i4"><van-icon name="bill-o" /></span><span>消费账单</span>
+        </div>
+      </div>
+      <div class="mp-menu-row">
         <div class="mp-menu-item m-tap" @click="go('/cart')">
           <span class="mp-ic i2"><van-icon name="shopping-cart-o" /></span><span>购物车</span>
         </div>
-      </div>
-      <div class="mp-menu-row">
         <div class="mp-menu-item m-tap" @click="go('/coupons')">
           <span class="mp-ic i2"><van-icon name="coupon-o" /></span><span>优惠券</span>
         </div>
+      </div>
+      <div class="mp-menu-row">
         <div class="mp-menu-item m-tap" @click="go('/address')">
           <span class="mp-ic i3"><van-icon name="location-o" /></span><span>收货地址</span>
         </div>
-      </div>
-      <div class="mp-menu-row">
         <div class="mp-menu-item m-tap" @click="go('/reviews')">
           <span class="mp-ic i4"><van-icon name="comment-o" /></span><span>我的评价</span>
         </div>
+      </div>
+      <div class="mp-menu-row">
         <div class="mp-menu-item m-tap" @click="go('/emotion')">
           <span class="mp-ic i5"><van-icon name="calendar-o" /></span><span>情绪日历</span>
         </div>
-      </div>
-      <div class="mp-menu-row">
         <div class="mp-menu-item m-tap" @click="go('/service')">
           <span class="mp-ic i6"><van-icon name="service-o" /></span><span>联系管理员</span>
         </div>
+      </div>
+      <div class="mp-menu-row">
         <div class="mp-menu-item m-tap" @click="go('/products')">
           <span class="mp-ic i1"><van-icon name="shop-o" /></span><span>去挑一杯</span>
         </div>

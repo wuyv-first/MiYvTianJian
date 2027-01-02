@@ -123,6 +123,7 @@ onMounted(async () => {
 
 const quickEntries = [
   { label: '我的订单', path: '/pc/orders', bg: '#fbe6dc', color: '#b0453a', svg: '<rect x="4" y="6" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 4h6v3H7z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 11h6M7 14h4" stroke="currentColor" stroke-width="1.5"/>' },
+  { label: '消费账单', path: '/pc/consumption', bg: '#fbe6dc', color: '#b0453a', svg: '<path d="M4 4h12v13H4z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 8h6M7 11h6M7 14h4" stroke="currentColor" stroke-width="1.3"/>' },
   { label: '收货地址', bg: '#fbe6dc', color: '#b0453a', svg: '<path d="M10 2C6.6 2 4 4.6 4 8c0 5 6 12 6 12s6-7 6-12c0-3.4-2.6-6-6-6zm0 8a2 2 0 110-4 2 2 0 010 4z" fill="none" stroke="currentColor" stroke-width="1.5"/>' },
   { label: '优惠券', bg: '#fbe6dc', color: '#b0453a', svg: '<path d="M3 9a3 3 0 013-3h12a3 3 0 013 3v2a2 2 0 000 4v2a3 3 0 01-3 3H6a3 3 0 01-3-3v-2a2 2 0 000-4V9z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 10v4" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2"/>' },
   { label: '我的评价', bg: '#fbe6dc', color: '#b0453a', svg: '<path d="M5 5h10v10H5l-3 3z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 9h4M8 12h3" stroke="currentColor" stroke-width="1.5"/>' },
